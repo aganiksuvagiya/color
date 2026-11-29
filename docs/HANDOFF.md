@@ -89,8 +89,8 @@ npm run indexnow -- /path   # tell Bing/Yandex a page changed, after deploying
 
 ## 7. State on 2026-11-29
 
-- **Live:** worker `5e42b30d`, `develop` = `origin/develop` = `5f56c0a` ("Color-blind check on color combination pages").
-- **Branches:** `develop` (production), `week-4` (current work branch, in worktree `.claude/worktrees/awesome-maxwell-fb0b96`; only a live note in `docs/GROWTH-PLAN.md` was uncommitted there), older `week-1..3`, `feature/*`, `upgrade/next-16` (all merged). `main` is old and not used for deploys.
+- **Live:** worker `5e42b30d`, built from `5f56c0a` ("Color-blind check on color combination pages"). `develop` = `origin/develop` = `90e54e0`, which only adds docs on top (this handoff, the SEO audit, `docs/claude-memory/`, new-laptop setup).
+- **Branches:** `develop` (production), `week-4` (current work branch). On 2026-11-29 `week-4` was fast-forwarded to `90e54e0`, then got one docs commit (the live notes in `docs/GROWTH-PLAN.md` and this state update) and was pushed. So `week-4` is one docs commit ahead of `develop` and can fast-forward into it; nothing is left uncommitted. Older `week-1..3`, `feature/*`, `upgrade/next-16` (all merged). `main` is old and not used for deploys.
 - **Sitemap:** 314 URLs, all return 200 and serve from cache (`HIT`), checked 2026-11-29.
 - **Traffic (Search Console):** August 2026 peak 228 clicks / 14.9K impressions a month (mostly `/best-colors-for/*` at positions 5 to 8). Drop on Oct 19, 2026 (site-quality demotion after many template pages, plus noindexing of meaning pages). Late Oct to late Nov: about 13 to 20 clicks a month, almost all the brand query "hueflow". Daily impressions rose from about 8 to 28 after the Nov 14 rewrites. GA4 Oct 30 to Nov 26: 157 sessions, 11 from chatgpt.com.
 - **Why few users (research 2026-11-27):** no launch/distribution yet, only 1 external link (new domain, registered 2026-06-24), the Oct 19 drop, head terms owned by big brands, a shared name ("Hueflow" games/apps rank for the brand), few trust signals (no person author).

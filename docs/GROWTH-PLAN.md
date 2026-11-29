@@ -829,7 +829,7 @@ The full research (6 parts: keywords, palette tools, color reference sites, conv
     - **Not done:**
       - A person as author, which waits on the owner's name and bio.
       - Blog share images.
-  - **Color-blind check on combination pages, 2026-11-27 (owner: "Ha, sharu karo"; uncommitted, not deployed).** Gap from docs/COMPETITOR-RESEARCH-2026-11.md: the color-blind view is HueFlow's own hook, so the pairing pages now show it too.
+  - **Color-blind check on combination pages, 2026-11-27 (owner: "Ha, sharu karo"; live 2026-11-27 after "Ha, deploy karo", commit `5f56c0a`, worker `5e42b30d`; all 17 pages checked live, IndexNow 200 for the 17 URLs).** Gap from docs/COMPETITOR-RESEARCH-2026-11.md: the color-blind view is HueFlow's own hook, so the pairing pages now show it too.
     - New section "How <A> and <B> Look with Color Blindness" on all 17 /color-combinations pages, after the palettes:
       - The CSS named pair (for example purple #800080 and gold #FFD700) as seen with normal vision, protanopia, deuteranopia and tritanopia, with the ΔE between the two colors and a verdict: easy to tell apart (40+), closer but still distinct (20–39), hard to tell apart (under 20).
       - A one-paragraph summary built from those numbers. Example: green-and-red, where protanopia brings green #008000 and red #FF0000 to ΔE 10.
