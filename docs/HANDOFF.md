@@ -130,7 +130,27 @@ Crawled all 314 sitemap URLs on hueflow.site (one request at a time), plus the 1
 
 **Off-page (the real bottleneck):** only one external link was found in Search Console (Nov 27). Launch posts and directory listings matter more than any fix above.
 
-## 10. How to start in a new session
+## 10. Moving to a new laptop
+
+Everything in the code and docs is on GitHub (`develop`, plus every work branch; all local branches were checked on 2026-11-29 and their commits are in `develop`). What is **not** in git, on purpose:
+
+- **Secrets:** `.env.local` and `.dev.vars` (Google OAuth, NextAuth secret, Supabase service-role key). Never commit them. Copy them to the new laptop through a password manager or an encrypted USB, not through git, email or chat. Production uses Cloudflare secrets (`wrangler secret put ...`), which stay in the Cloudflare account. `.env.local.example` is also ignored, and it holds real-looking values, so treat it as a secret too.
+- **`videos/`** (about 72 MB, the HyperFrames video projects, ignored here and versioned only on `feature/video`). Copy the folder if you need the renders.
+- **`.claude/settings.local.json`** (local Claude permissions) and `.claude/worktrees/` (temporary).
+
+Setup on the new laptop:
+
+```bash
+git clone https://github.com/aganiksuvagiya/color.git
+cd color
+git checkout develop
+npm install
+npx wrangler login
+```
+
+Then copy `.env.local` and `.dev.vars` into the project folder, run `npm run dev`, and check `npx wrangler whoami` shows the HueFlow Cloudflare account before any deploy. Sign in to GitHub (for `git push`) and to Search Console / GA4 in the browser.
+
+## 11. How to start in a new session
 
 1. Read this file, then the newest notes in `docs/GROWTH-PLAN.md`.
 2. `git fetch && git status`; confirm which branch the owner wants (usually a fresh `week-N` from `develop`).
