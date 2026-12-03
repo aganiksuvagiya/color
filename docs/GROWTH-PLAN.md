@@ -806,6 +806,13 @@ The full research (6 parts: keywords, palette tools, color reference sites, conv
       2. With a HEX: write `guide` (2 look paragraphs, 4 where-to-use lines, 4 palettes, 6 pairings, cover) like the paint picks. Without one, leave `guide` out: the roundup still updates and the guide page stays off.
       3. Set `COTY_AS_OF` to the day, add any other new brand picks, `npx tsc --noEmit`, check both pages locally.
       4. Ask the owner, then commit, deploy from develop, IndexNow for `/blog/color-of-the-year-2027`, `/blog/pantone-color-of-the-year-2027` and `/blog`, and request indexing for both (Test live URL first).
+    - **Pantone revealed, live 2026-12-03 (owner: "Haa, check karo", then "Haa, commit+deploy").** Branch `week-5` from `develop` `125d38f`; commit `b86ce95`, fast-forwarded into `develop` and pushed; worker `db485ee9`.
+      - **Pick:** PANTONE 14-4812 Aqua Splash, a blue-green aqua. The press release is dated Dec 1, 2026, ahead of the Dec 3 Miami event. Its code is one number off Aqua Sky (14-4811), the 2003 pick.
+      - **No HEX:** pantone.com's color finder shows "#XXXXXX" behind Pantone Connect, and neither the press release nor the Color of the Year page gives one. Third-party sites list #85CED1 (TCX) and #85D0D1 (TPG), but there's no official source, so `hex` stays empty and the guide page stays off (404, not in the sitemap). The roundup says why the HEX is blank.
+      - **Other picks:** no new brand picks found between Nov 26 and Dec 3, so the list is 20 with Pantone and `COTY_AS_OF` is 2026-12-03.
+      - **Code:** `updated` is now the later of `announcedIso` and `COTY_AS_OF`, so a day-after edit shows its own date. The `/blog` card (static, in `lib/seo/tool-pages.ts`) has the new title and excerpt.
+      - **Live check:** 200, `x-opennext-cache: HIT`, index, title "Color of the Year 2027: Pantone's Aqua Splash and Every Other Pick", `dateModified` 2026-12-03, new `/blog` card. IndexNow 200 for the roundup and `/blog`. Search Console "Request indexing" waits for the owner's yes.
+      - **If Pantone or a source we can cite publishes a HEX later:** add `hex` and `hexSource` (fix `allCoty2027Picks`, which marks any Pantone HEX as "official"), write `guide`, deploy, and IndexNow `/blog/pantone-color-of-the-year-2027`.
   - **Page trust fixes from the competitor research, 2026-11-27 (owner: "Ha, sharu karo"; live 2026-11-27 after "Ha, deploy karo", commit `d32d71a`, worker `b88eee3a`).** Research in docs/COMPETITOR-RESEARCH-2026-11.md, items 5–7.
     - **Visible dates:**
       - The per-page date map moved from `lib/seo/sitemaps.ts` to `lib/seo/content-dates.ts`.
