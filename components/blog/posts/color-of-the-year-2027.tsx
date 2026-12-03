@@ -194,7 +194,11 @@ export function ColorOfTheYear2027Post() {
                 </>
               ) : null}
             </p>
-          ) : null}
+          ) : (
+            <p>
+              Pantone doesn&apos;t give a free screen value for {pantone.name}. Its HEX sits behind Pantone Connect, the paid app, so we&apos;ve left it blank instead of guessing. If you need it on a screen, match it by eye against Pantone&apos;s own swatch, and check text contrast once you&apos;ve picked a value.
+            </p>
+          )}
         </>
       ) : (
         <p>

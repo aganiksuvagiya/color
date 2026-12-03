@@ -1314,8 +1314,8 @@ export const blogPageContent = {
       cover: ["#0F172A", "#3B82F6", "#22C55E", "#FACC15", "#A855F7"],
     },
     {
-      title: "Color of the Year 2027: Every Pick So Far",
-      excerpt: "Every pick so far, from Sherwin-Williams Celery and Benjamin Moore Webster Green to Rust-Oleum Mauve Classic, side by side with HEX codes, plus Pantone's past colors.",
+      title: "Color of the Year 2027: Pantone's Aqua Splash and Every Other Pick",
+      excerpt: "Pantone picked Aqua Splash (14-4812). Here it is next to Sherwin-Williams Celery, Benjamin Moore Webster Green and the other 2027 picks, with HEX codes and Pantone's past colors.",
       category: "Trends",
       readTime: "11 min",
       href: "/blog/color-of-the-year-2027",

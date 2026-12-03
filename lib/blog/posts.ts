@@ -103,7 +103,8 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
     dek: "Paint brands and trend forecasters have named their 2027 colors. Here is every pick announced so far, what they have in common, and the codes you need to use them on a screen.",
     category: "Trends",
     published: "2026-10-23",
-    updated: pantone ? pantone.announcedIso : COTY_AS_OF,
+    // The later of the reveal and our last check, so a day-after edit still shows its own date.
+    updated: pantone && pantone.announcedIso > COTY_AS_OF ? pantone.announcedIso : COTY_AS_OF,
     readMinutes: 11,
     cover: pantone?.hex ? [pantone.hex, "#E0DDBD", "#64806C", "#7A8F97", "#A6613C"] : ["#E0DDBD", "#64806C", "#615E50", "#7A8F97", "#A6613C"],
     keywords: [

@@ -49,13 +49,25 @@ export type PantonePick = {
 };
 
 /** The day the list below was last checked against the brands' announcements. */
-export const COTY_AS_OF = "2026-11-26";
+export const COTY_AS_OF = "2026-12-03";
 
 /**
- * Pantone's 2027 Color of the Year. null until Pantone announces it (Pantone's Color of the Year
- * page lists a 2027 event in Miami on December 3, 2026). Copy the shape of PantonePick above.
+ * Pantone's 2027 Color of the Year, from Pantone's press release of December 1, 2026. Pantone keeps
+ * the screen value behind Pantone Connect (its free color-finder page shows "#XXXXXX"), so there is
+ * no `hex` here and the guide page stays off until there is an official value to cite.
  */
-export const PANTONE_2027: PantonePick | null = null;
+export const PANTONE_2027: PantonePick | null = {
+  name: "Aqua Splash",
+  code: "PANTONE 14-4812",
+  announced: "Dec 1, 2026",
+  announcedIso: "2026-12-01",
+  look: "A light, clear aqua that sits halfway between blue and green. Its code is one number off Aqua Sky (14-4811), Pantone's 2003 pick.",
+  family: "blue",
+  source: {
+    title: "Pantone Color of the Year 2027: PANTONE 14-4812 Aqua Splash (Pantone press release)",
+    url: "https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2027-aqua-splash",
+  },
+};
 
 export const PANTONE_GUIDE_SLUG = "pantone-color-of-the-year-2027";
 
