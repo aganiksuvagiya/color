@@ -7,6 +7,7 @@ export type ToolPageSeoConfig = {
     | "design-tokens"
     | "image-colors"
     | "website-color-extractor"
+    | "text-to-color-palette"
     | "animation"
     | "contrast-fixer"
     | "image-recolor"
@@ -610,6 +611,96 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       { title: "Design tokens generator", href: "/tools/design-tokens" },
       { title: "Tailwind scale generator", href: "/tools/tailwind-scale" },
       { title: "Brand colors hub", href: "/brand-colors" },
+    ],
+  },
+  "text-to-color-palette": {
+    slug: "text-to-color-palette",
+    path: "/tools/text-to-color-palette",
+    title: "Text to Color Palette Generator: Palettes From a Description",
+    description:
+      "Describe your brand or website and get six color palettes (minimal, luxury, modern, corporate, playful, elegant) with background, text and button HEX codes.",
+    keywords: [
+      "text to color palette",
+      "color palette from text",
+      "color palette from description",
+      "website color palette generator",
+      "brand color palette generator",
+      "color scheme generator by industry",
+      "website color scheme ideas",
+      "luxury color palette",
+      "real estate website colors",
+    ],
+    answer:
+      "Type a short description of your brand, website or mood, and HueFlow's Text to Color Palette Generator turns the industry, mood and color words in it into one website palette in each of six styles: minimal, luxury, modern, corporate, playful and elegant. Each palette has a background, surface, text, primary and accent color, and every text color is checked for WCAG contrast.",
+    audience: "Founders, designers and developers who need a starting color scheme for a new website, landing page or brand and want to compare a few styles before choosing one.",
+    useCases: [
+      "Get color ideas for a new website from one line, like a premium real estate site or an organic coffee shop",
+      "See the same brand in six styles before picking a direction",
+      "Hand a developer ready CSS variables for background, text, button and accent colors",
+      "Find a starting palette, then fine-tune it in the HueFlow generator",
+    ],
+    howToSteps: [
+      "Describe your brand, website or mood in a few words, for example Premium luxury real estate website.",
+      "Keep all six styles selected, or tap a style to leave it out.",
+      "Press Generate palettes. Each palette is painted on a small website preview.",
+      "Copy the HEX codes or CSS variables, press Generate again for new versions, or open a palette in the generator to edit it.",
+    ],
+    explainerHeading: "How the text to color palette generator works",
+    explainer: [
+      {
+        title: "It reads the words you type",
+        body: "HueFlow looks for the industry (real estate, coffee, fintech, yoga and about 25 more), color words like navy or gold, and mood words like dark, soft or bold. Name two colors, like navy and gold, and the first becomes the main color and the second the accent.",
+      },
+      {
+        title: "Each style has its own rules",
+        body: "Minimal keeps to whites and one quiet color, luxury uses deep darks with metallic accents, modern adds one vivid pop, corporate leans on steady blues, playful turns up saturation and elegant softens everything.",
+      },
+      {
+        title: "Every color has a job",
+        body: "Each palette fills the five roles a website needs: the page background, a surface for cards and sections, the text color, a primary color for buttons and links, and an accent for badges and highlights.",
+      },
+      {
+        title: "Text is checked for contrast",
+        body: "HueFlow measures each text color against its background. Below 7:1 it's darkened or lightened until it passes, and it's never left under the 4.5:1 WCAG AA minimum. Button labels get the most readable color too.",
+      },
+    ],
+    faq: [
+      {
+        question: "How do I turn a description into a color palette?",
+        answer:
+          "Type a few words about your brand or website, like Organic coffee shop, and press Generate palettes. You get one palette per style with a clear job for every color and HEX codes to copy.",
+      },
+      {
+        question: "Does it use AI?",
+        answer:
+          "No. It doesn't send your words to an AI model. It matches them to color choices for each industry, color and mood, then applies fixed rules for each style, so it's instant, free and works the same every time.",
+      },
+      {
+        question: "Which palette styles can I choose?",
+        answer: "Minimal, luxury, modern, corporate, playful and elegant. All six are on by default. Tap a style to leave it out.",
+      },
+      {
+        question: "What colors suit a luxury real estate website?",
+        answer:
+          "Most use a deep navy, charcoal or forest green with gold, bronze or champagne accents and plenty of ivory or white space. Type your exact business into the generator to compare six versions side by side.",
+      },
+      {
+        question: "Are the palettes accessible?",
+        answer:
+          "The text color in each palette reaches at least 4.5:1 against the background (WCAG AA), and 7:1 (AAA) where the hue allows. Button label colors are chosen for contrast as well. Check your final design with the contrast checker too.",
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. It's free, needs no account and runs in your browser, so nothing you type is sent anywhere.",
+      },
+    ],
+    relatedLinks: [
+      { title: "Color palette generator", href: "/color-palette-generator" },
+      { title: "Website color extractor", href: "/tools/website-color-extractor" },
+      { title: "Contrast checker", href: "/tools/contrast" },
+      { title: "Best colors for real estate websites", href: "/best-colors-for/real-estate-websites" },
+      { title: "Best colors for luxury brand websites", href: "/best-colors-for/luxury-brand-websites" },
+      { title: "Color palettes library", href: "/color-palettes" },
     ],
   },
   animation: {

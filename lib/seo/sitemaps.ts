@@ -45,6 +45,7 @@ export const staticPages = [
   page("/color-name-finder", "monthly", 0.82),
   page("/tools/animation", "monthly", 0.76),
   page("/tools/website-color-extractor", "monthly", 0.86),
+  page("/tools/text-to-color-palette", "monthly", 0.88),
   page("/tools/contrast-fixer", "monthly", 0.76),
   page("/tools/design-tokens", "monthly", 0.76),
   page("/tools/image-colors", "monthly", 0.76),

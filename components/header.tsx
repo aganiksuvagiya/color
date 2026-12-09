@@ -16,6 +16,7 @@ const MAIN_LINKS = [
 ];
 
 const TOOL_LINKS = [
+  { href: "/tools/text-to-color-palette", label: "Text to Palette" },
   { href: "/color-picker", label: "Color Picker" },
   { href: "/tools/gradient", label: "Gradient Generator" },
   { href: "/tools/contrast", label: "Contrast Checker" },
