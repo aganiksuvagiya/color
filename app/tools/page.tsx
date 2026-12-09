@@ -5,10 +5,21 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Free Color Tools: Palette, Contrast, Gradient & More",
   alternates: { canonical: "/tools" },
-  description: "Free online color tools for designers and developers: palette generator, color picker, contrast checker, gradient generator, color converter, image color extractor and more.",
+  description: "Free online color tools for designers and developers: palette generator, color picker, contrast checker, gradient generator, color converter, image and website color extractors and more.",
 };
 
 const tools = [
+  {
+    href: "/tools/website-color-extractor",
+    title: "Website Color Extractor",
+    description: "Enter any URL to get its palette, primary and secondary colors, and text, button and background colors.",
+    icon: (
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    ),
+    tag: "New",
+  },
   {
     href: "/random-color-generator",
     title: "Random Color Generator",
@@ -166,16 +177,6 @@ const tools = [
       </svg>
     ),
     tag: "Accessibility",
-  },
-  {
-    href: "/tools/brand-analyzer",
-    title: "Brand Color Analyzer",
-    description: "Analyze any brand's color palette and get insights on its psychology.",
-    icon: (
-      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
-        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
-      </svg>
-    ),
   },
   {
     href: "/tools/design-tokens",

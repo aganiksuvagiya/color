@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { findNamedColorByHex } from "@/lib/color-names";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
 
 /** Same hover pattern as the palette pages: the hovered color widens and a dark pill shows its HEX. */
 export function PaletteColorStrip({ colors, linkToColors }: { colors: string[]; linkToColors?: boolean }) {
@@ -28,9 +29,10 @@ export function PaletteColorStrip({ colors, linkToColors }: { colors: string[]; 
     <div className="flex h-24 w-full overflow-hidden rounded-2xl ring-1 ring-black/[0.07]">
       {colors.map((hex, i) => {
         const copied = copiedHex === hex;
-        // Only named colors have a /colors page - arbitrary hex slugs 404, so those
-        // swatches fall back to copy-on-click instead of linking to a dead URL.
-        const named = linkToColors ? findNamedColorByHex(hex) : undefined;
+        // Only named colors with an indexable /colors page get a link (arbitrary hex slugs 404, and
+        // template color pages are noindex); other swatches copy their hex on click instead.
+        const found = linkToColors ? findNamedColorByHex(hex) : undefined;
+        const named = found && colorPageHref(found.slug) ? found : undefined;
         const base = "group/swatch relative min-w-0 flex-1 transition-[flex] duration-300 hover:z-10 hover:flex-[2.4]";
 
         const pill = (

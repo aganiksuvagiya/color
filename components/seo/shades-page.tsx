@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { getContrastRatio } from "@/lib/accessibility";
 import { SwatchStrip, useCopy } from "@/components/seo/swatch-strip";
 import type { Shade, ShadeFaq, ShadePalette } from "@/lib/shades-data";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
 
 type LinkItem = { title: string; href: string };
 type FamilyChip = { slug: string; name: string; hex: string; href: string };
@@ -235,7 +236,7 @@ export function ShadesPageView({
                             <button onClick={() => copy(value)} className="transition hover:text-[#1c1712]" aria-label={`Copy ${value}`} title={`Copy ${value}`}>
                               <CopyIcon />
                             </button>
-                            {s.colorSlug ? (
+                            {s.colorSlug && colorPageHref(s.colorSlug) ? (
                               <Link prefetch={false} href={`/colors/${s.colorSlug}`} className="transition hover:text-[#1c1712]" aria-label={`View ${s.name}`} title={`View ${s.name}`}>
                                 <EyeIcon />
                               </Link>

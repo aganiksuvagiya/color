@@ -9,6 +9,7 @@ import { buildPageMetadata } from "@/lib/seo/page-utils";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
 import { resolveShade } from "@/lib/shades-data";
+import { isColorPageIndexable } from "@/lib/seo/indexable-colors";
 
 export const revalidate = false;
 
@@ -56,7 +57,7 @@ export default function ColorCodesPage() {
           title,
           description,
           url,
-          items: families.flatMap((f) => f.colors).map((c) => ({ title: `${c.name} ${c.hex}`, href: `/colors/${c.slug}` })),
+          items: families.flatMap((f) => f.colors).filter((c) => isColorPageIndexable(c.slug)).map((c) => ({ title: `${c.name} ${c.hex}`, href: `/colors/${c.slug}` })),
         })}
       />
       <StructuredData data={buildFaqSchema(faq)} />

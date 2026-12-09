@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
 import { useEffect, useRef, useState } from "react";
 
 import { Header } from "@/components/header";
@@ -153,16 +154,22 @@ export function ColorsHubView({
                         </span>
                       </button>
                       <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
-                        <Link prefetch={false} href={`/colors/${c.slug}`} className="truncate text-[13px] font-medium text-[#1c1712]/85 transition hover:text-[#c2410c]">
-                          {c.name}
-                        </Link>
+                        {colorPageHref(c.slug) ? (
+                          <Link prefetch={false} href={`/colors/${c.slug}`} className="truncate text-[13px] font-medium text-[#1c1712]/85 transition hover:text-[#c2410c]">
+                            {c.name}
+                          </Link>
+                        ) : (
+                          <span className="truncate text-[13px] font-medium text-[#1c1712]/85">{c.name}</span>
+                        )}
                         <span className="flex shrink-0 items-center gap-2 text-[#1c1712]/60">
                           <button onClick={() => copy(value)} className="transition hover:text-[#1c1712]" aria-label={`Copy ${value}`} title={`Copy ${value}`}>
                             <CopyIcon />
                           </button>
-                          <Link prefetch={false} href={`/colors/${c.slug}`} className="transition hover:text-[#1c1712]" aria-label={`Open ${c.name}`} title={`Open ${c.name}`}>
-                            <EyeIcon />
-                          </Link>
+                          {colorPageHref(c.slug) && (
+                            <Link prefetch={false} href={`/colors/${c.slug}`} className="transition hover:text-[#1c1712]" aria-label={`Open ${c.name}`} title={`Open ${c.name}`}>
+                              <EyeIcon />
+                            </Link>
+                          )}
                         </span>
                       </div>
                     </li>
@@ -188,10 +195,17 @@ export function ColorsHubView({
               {all.map((c) => (
                 <tr key={c.slug} className="border-b border-black/[0.04] last:border-0">
                   <td className="px-5 py-2.5">
-                    <Link prefetch={false} href={`/colors/${c.slug}`} className="flex items-center gap-3 hover:text-[#c2410c]">
-                      <span className="h-7 w-7 shrink-0 rounded-md ring-1 ring-inset ring-black/[0.08]" style={{ backgroundColor: c.hex }} />
-                      <span className="font-medium">{c.name}</span>
-                    </Link>
+                    {colorPageHref(c.slug) ? (
+                      <Link prefetch={false} href={`/colors/${c.slug}`} className="flex items-center gap-3 hover:text-[#c2410c]">
+                        <span className="h-7 w-7 shrink-0 rounded-md ring-1 ring-inset ring-black/[0.08]" style={{ backgroundColor: c.hex }} />
+                        <span className="font-medium">{c.name}</span>
+                      </Link>
+                    ) : (
+                      <span className="flex items-center gap-3">
+                        <span className="h-7 w-7 shrink-0 rounded-md ring-1 ring-inset ring-black/[0.08]" style={{ backgroundColor: c.hex }} />
+                        <span className="font-medium">{c.name}</span>
+                      </span>
+                    )}
                   </td>
                   {(["hex", "rgb", "hsl"] as Format[]).map((f) => (
                     <td key={f} className="px-5 py-2.5">

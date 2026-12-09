@@ -22,6 +22,7 @@ import {
 } from "@/lib/seo/schema";
 import { indexableRobots, siteConfig } from "@/lib/seo/site-config";
 import { namedColors } from "@/lib/color-names";
+import { isIndexableColorHref } from "@/lib/seo/indexable-colors";
 
 export function buildPageMetadata({
   title,
@@ -91,7 +92,7 @@ function getHubDirectory(path: string, featuredHrefs: Set<string>): HubDirectory
     const links = namedColors
       .filter((color) => path === "/colors" || (isColorMeaningAuthored(color.slug) && !isRedirectedColorMeaning(color.slug)))
       .map((color) => ({ title: color.name, href: `${path}/${color.slug}`, hex: color.hex }))
-      .filter((link) => !featuredHrefs.has(link.href));
+      .filter((link) => !featuredHrefs.has(link.href) && isIndexableColorHref(link.href));
     return {
       heading: path === "/colors" ? "All named colors A-Z" : "All color meanings A-Z",
       links: byName(links),
@@ -109,11 +110,13 @@ function getHubDirectory(path: string, featuredHrefs: Set<string>): HubDirectory
 }
 
 export function renderHub(path: string) {
-  const hub = getHubByPath(path);
+  const found = getHubByPath(path);
 
-  if (!hub) {
+  if (!found) {
     notFound();
   }
+  // Noindexed template color pages stay reachable by URL but get no hub links (2026-12-09).
+  const hub = { ...found, featuredLinks: found.featuredLinks.filter((link) => isIndexableColorHref(link.href)) };
 
   const url = `${siteConfig.domain}${hub.path}`;
   const directory = getHubDirectory(hub.path, new Set(hub.featuredLinks.map((l) => l.href)));

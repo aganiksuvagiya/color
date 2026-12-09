@@ -9,6 +9,7 @@ import { buildHubMetadata } from "@/lib/seo/page-utils";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildFaqSchema, buildSpeakableSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
 import { getShadeFamily, resolveShade } from "@/lib/shades-data";
+import { isColorPageIndexable } from "@/lib/seo/indexable-colors";
 
 export const metadata: Metadata = buildHubMetadata("/colors");
 export const revalidate = false;
@@ -50,7 +51,7 @@ export default function ColorsPage() {
           title,
           description,
           url,
-          items: families.flatMap((f) => f.colors).map((c) => ({ title: c.name, href: `/colors/${c.slug}` })),
+          items: families.flatMap((f) => f.colors).filter((c) => isColorPageIndexable(c.slug)).map((c) => ({ title: c.name, href: `/colors/${c.slug}` })),
         })}
       />
       <StructuredData

@@ -10,6 +10,7 @@ import { useCopy } from "@/components/seo/swatch-strip";
 import { FORMAT_LABEL, formatters, parseHex, parseHsl, parseRgb, rgbToHex, type ColorFormat, type RGB } from "@/lib/color-convert";
 import { findNamedColorByHex, getClosestNamedColors, namedColors, type NamedColor } from "@/lib/color-names";
 import { toolPageContent } from "@/lib/seo/tool-pages";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
 
 const FORMATS: ColorFormat[] = ["hex", "rgb", "hsl", "cmyk", "oklch"];
 const EXAMPLES = ["#E8531F", "#0F766E", "#7C3AED", "#FACC15", "#14B8A6", "#EC4899", "#1D4ED8", "#9CA3AF"];
@@ -130,7 +131,9 @@ export function ColorNameFinder() {
                       ) : (
                         <>{hex} is closest to {closest.name} ({closest.hex}), a difference of {diff} out of 441 in RGB distance. </>
                       )}
-                      <Link prefetch={false} href={`/colors/${closest.slug}`} className="font-semibold text-[#c2410c] hover:underline">See the {closest.name} color page →</Link>
+                      {colorPageHref(closest.slug) && (
+                        <Link prefetch={false} href={`/colors/${closest.slug}`} className="font-semibold text-[#c2410c] hover:underline">See the {closest.name} color page →</Link>
+                      )}
                     </p>
                   </>
                 ) : (
@@ -164,15 +167,26 @@ export function ColorNameFinder() {
             <div className="w-full px-6 pb-12 sm:px-8 lg:px-12">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c2410c]">Similar named colors</p>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {similar.map((c) => (
-                  <Link prefetch={false} key={c.slug} href={`/colors/${c.slug}`} className="group overflow-hidden rounded-xl ring-1 ring-black/[0.07] transition hover:ring-black/30">
-                    <span className="block h-16" style={{ backgroundColor: c.hex }} />
-                    <span className="block px-3 py-2.5">
-                      <span className="block truncate text-[13px] font-semibold group-hover:text-[#c2410c]">{c.name}</span>
-                      <span className="block font-mono text-[11px] text-[#1c1712]/60">{c.hex}</span>
-                    </span>
-                  </Link>
-                ))}
+                {similar.map((c) => {
+                  const inner = (
+                    <>
+                      <span className="block h-16" style={{ backgroundColor: c.hex }} />
+                      <span className="block px-3 py-2.5">
+                        <span className="block truncate text-[13px] font-semibold group-hover:text-[#c2410c]">{c.name}</span>
+                        <span className="block font-mono text-[11px] text-[#1c1712]/60">{c.hex}</span>
+                      </span>
+                    </>
+                  );
+                  return colorPageHref(c.slug) ? (
+                    <Link prefetch={false} key={c.slug} href={`/colors/${c.slug}`} className="group overflow-hidden rounded-xl ring-1 ring-black/[0.07] transition hover:ring-black/30">
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div key={c.slug} className="overflow-hidden rounded-xl ring-1 ring-black/[0.07]">
+                      {inner}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

@@ -6,7 +6,7 @@ export type ToolPageSeoConfig = {
     | "tailwind"
     | "design-tokens"
     | "image-colors"
-    | "brand-analyzer"
+    | "website-color-extractor"
     | "animation"
     | "contrast-fixer"
     | "image-recolor"
@@ -513,61 +513,103 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
     relatedLinks: [
       { title: "SVG image recolor", href: "/tools/image-recolor" },
       { title: "Gradient generator", href: "/tools/gradient" },
-      { title: "Brand color analyzer", href: "/tools/brand-analyzer" },
+      { title: "Website color extractor", href: "/tools/website-color-extractor" },
       { title: "Palettes hub", href: "/palettes" },
       { title: "Luxury brand color strategy", href: "/guides/luxury-brand-color-strategy" },
       { title: "Best colors for photography websites", href: "/best-colors-for/photography-websites" },
     ],
   },
-  "brand-analyzer": {
-    slug: "brand-analyzer",
-    path: "/tools/brand-analyzer",
-    title: "Brand Color Analyzer: Find the Colors a Website Uses",
+  "website-color-extractor": {
+    slug: "website-color-extractor",
+    path: "/tools/website-color-extractor",
+    title: "Website Color Extractor: Get Any Site's Colors & HEX Codes",
     description:
-      "Enter a website URL to extract its brand colors and dominant tones. A free brand color analyzer for competitor research, inspiration and brand audits.",
+      "Enter any website URL to extract its color palette: primary and secondary brand colors, text, button and background colors with HEX codes. Free, no signup.",
     keywords: [
-      "brand color analyzer",
       "website color extractor",
-      "competitor brand color analysis",
       "extract colors from website",
-      "brand palette audit tool",
-      "get brand colors from url",
-      "competitor color palette tool",
-      "website screenshot color extractor",
-      "brand color audit checker",
+      "color palette from website",
+      "website color picker",
+      "find website colors",
+      "what colors does a website use",
+      "get hex codes from website",
+      "website color scheme finder",
+      "brand colors from url",
+      "brand color analyzer",
+      "competitor brand color analysis",
     ],
     answer:
-      "HueFlow's Brand Color Analyzer helps teams inspect real websites, identify dominant brand colors, and benchmark palette choices for redesigns, audits, or category research.",
-    audience: "Agencies, startups, and marketers comparing brand systems in competitive US categories.",
+      "Enter a website address and HueFlow's Website Color Extractor reads the page's HTML and CSS, measures which colors fill its backgrounds, text and buttons, and returns the complete palette with the primary and secondary brand colors and every HEX code.",
+    audience: "Designers, developers and marketers who want the exact colors of a live site for a redesign, a competitor audit, a pitch or a style guide.",
     useCases: [
-      "Analyze competitor palettes before a redesign",
-      "Benchmark category color trends for SaaS or ecommerce",
-      "Extract visible brand colors from live websites",
+      "Find a competitor's primary and secondary brand colors",
+      "Copy the exact text, button and background colors of a site you like",
+      "Turn a client's current site colors into CSS variables or Tailwind tokens before a redesign",
+      "See whether a site's text and button colors pass WCAG contrast",
     ],
     howToSteps: [
-      "Enter a website URL to analyze.",
-      "Review the captured screenshot and extracted palette.",
-      "Check dominant color percentages for visual balance.",
-      "Reuse the findings in palette planning, audits, or positioning work.",
+      "Type or paste a website address, like stripe.com, and press Extract colors.",
+      "Review the complete palette and the primary, secondary and accent picks, each with the reason it was chosen.",
+      "Check the text, button and background colors, with the WCAG contrast of each text and button pair.",
+      "Copy any HEX code, or export the colors as CSS variables, Tailwind tokens or JSON.",
+    ],
+    explainerHeading: "How the website color extractor works",
+    explainer: [
+      {
+        title: "It reads the real page",
+        body: "HueFlow fetches the page's HTML and the stylesheets it links, then rebuilds the page in a locked sandbox inside your browser. None of the site's scripts run, and the sandbox can't load anything else from the internet.",
+      },
+      {
+        title: "It measures where each color is used",
+        body: "Backgrounds are weighted by how much of the page they cover, text colors by how many characters use them, and buttons by how many share the same style. A color used once in a footer doesn't outrank the main background.",
+      },
+      {
+        title: "It explains the brand picks",
+        body: "The primary color is the one with the strongest brand signals: filled buttons, links, the logo, large colored sections, the theme-color tag or a CSS variable named --primary or --brand. Each pick lists the signals behind it.",
+      },
+      {
+        title: "What it can't see",
+        body: "Colors inside photos, videos and canvas drawings aren't counted, and content that only appears after JavaScript runs may be missing. Sites behind bot protection can't be read at all.",
+      },
     ],
     faq: [
       {
-        question: "How does website color analysis help branding?",
+        question: "How do I find out what colors a website uses?",
         answer:
-          "It helps teams understand category norms, spot overused color patterns, and identify opportunities to differentiate a brand more clearly.",
+          "Paste the site's address into the Website Color Extractor. It returns the complete palette with HEX codes, the colors used for text, buttons and backgrounds, and its best pick for the primary and secondary brand colors.",
       },
       {
-        question: "Should teams copy competitor colors?",
+        question: "How does it decide the primary and secondary colors?",
         answer:
-          "No. The better use is pattern recognition. Teams can learn what signals trust or urgency in a category, then build a more distinctive system.",
+          "It scores every color by brand signals: how many buttons it fills, whether links and the logo use it, how much of the page it covers, the page's theme-color tag and CSS variables named --primary, --secondary or --brand. The highest score becomes primary and the next clearly different color becomes secondary.",
+      },
+      {
+        question: "Why are some colors missing?",
+        answer:
+          "The extractor reads HTML and CSS without running the site's JavaScript, so colors inside images and videos, and content that scripts draw later, aren't included. Apps that build the whole page with JavaScript give fewer results.",
+      },
+      {
+        question: "Why does it say a site blocks automated visits?",
+        answer:
+          "Some sites use bot protection, such as Cloudflare challenges, that turns away any visit that isn't a full browser. HueFlow can't read those pages and doesn't try to get around the protection.",
+      },
+      {
+        question: "Is the website color extractor free?",
+        answer: "Yes. It's free and needs no account. If one connection sends a lot of requests in a minute, it asks you to wait a moment.",
+      },
+      {
+        question: "Can I use a competitor's colors for my own brand?",
+        answer:
+          "Colors themselves aren't owned, but copying a competitor's whole palette can confuse customers and blur your brand. Use the results to understand what's common in your category, then build your own palette in the generator.",
       },
     ],
     relatedLinks: [
-      { title: "Brand colors hub", href: "/brand-colors" },
-      { title: "Best colors for SaaS websites", href: "/best-colors-for/saas-websites" },
-      { title: "SaaS vs fintech brand colors", href: "/comparisons/saas-vs-fintech-brand-colors" },
       { title: "Image color extractor", href: "/tools/image-colors" },
-      { title: "SVG image recolor", href: "/tools/image-recolor" },
+      { title: "Color palette generator", href: "/color-palette-generator" },
+      { title: "Contrast checker", href: "/tools/contrast" },
+      { title: "Design tokens generator", href: "/tools/design-tokens" },
+      { title: "Tailwind scale generator", href: "/tools/tailwind-scale" },
+      { title: "Brand colors hub", href: "/brand-colors" },
     ],
   },
   animation: {
@@ -716,7 +758,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
     relatedLinks: [
       { title: "Image color extractor", href: "/tools/image-colors" },
       { title: "Color picker", href: "/color-picker" },
-      { title: "Brand color analyzer", href: "/tools/brand-analyzer" },
+      { title: "Website color extractor", href: "/tools/website-color-extractor" },
       { title: "Palettes hub", href: "/palettes" },
       { title: "Palette visualizer", href: "/tools/palette-visualizer" },
     ],

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
 import { useState } from "react";
 
 import { Header } from "@/components/header";
@@ -134,10 +135,17 @@ export function ColorCodesView({
                     {f.colors.map((c) => (
                       <tr key={c.slug} className="border-b border-black/[0.05] last:border-0 hover:bg-[#fafafa]">
                         <td className="px-5 py-2.5">
-                          <Link prefetch={false} href={`/colors/${c.slug}`} className="flex items-center gap-3 transition hover:text-[#c2410c]">
-                            <span className="h-6 w-6 shrink-0 rounded-md ring-1 ring-black/10" style={{ backgroundColor: c.hex }} />
-                            <span className="font-semibold">{c.name}</span>
-                          </Link>
+                          {colorPageHref(c.slug) ? (
+                            <Link prefetch={false} href={`/colors/${c.slug}`} className="flex items-center gap-3 transition hover:text-[#c2410c]">
+                              <span className="h-6 w-6 shrink-0 rounded-md ring-1 ring-black/10" style={{ backgroundColor: c.hex }} />
+                              <span className="font-semibold">{c.name}</span>
+                            </Link>
+                          ) : (
+                            <span className="flex items-center gap-3">
+                              <span className="h-6 w-6 shrink-0 rounded-md ring-1 ring-black/10" style={{ backgroundColor: c.hex }} />
+                              <span className="font-semibold">{c.name}</span>
+                            </span>
+                          )}
                         </td>
                         {CODE_COLUMNS.map((col) => {
                           const value = col.key === "hex" ? c.hex.toUpperCase() : c[col.key];

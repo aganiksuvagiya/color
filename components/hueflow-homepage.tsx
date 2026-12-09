@@ -96,8 +96,8 @@ const FOR_YOU = [
   {
     title: "Brands",
     body: "Explore palettes that communicate the right personality, or analyze the colors a brand already uses.",
-    href: "/tools/brand-analyzer",
-    cta: "Analyze a brand",
+    href: "/tools/website-color-extractor",
+    cta: "Get a website's colors",
   },
 ];
 
@@ -202,9 +202,11 @@ const WHY_ACCENTS = ["#E8531F", "#1D4E89", "#3F6B3A", "#8B4A9C"];
 
 const BASE_SWATCHES = ["#E8531F", "#1D4E89", "#3F6B3A", "#8B4A9C", "#B9924A", "#0D0D0D"];
 
+// Scroll reveals only slide: Google's renderer doesn't scroll, so an opacity fade left most of the
+// homepage at opacity 0 in the page it indexed (URL Inspection, 2026-12-09).
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const } },
+  hidden: { y: 20 },
+  show: { y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
 const stagger: Variants = {
@@ -893,8 +895,8 @@ export function HueFlowHomePage() {
             {FOR_YOU.map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 16 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ delay: index * 0.06, duration: 0.5 }}
                 className="grid grid-cols-1 items-center gap-4 py-8 sm:grid-cols-[auto_1fr_auto] sm:gap-10"
@@ -916,7 +918,7 @@ export function HueFlowHomePage() {
         <section className="mt-28" id="system">
           <SectionHeading eyebrow="Design systems" title="Start with one color. Build an entire system." body="Every palette can grow into a full set of product-ready tokens." />
 
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }} className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-9">
+          <motion.div initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }} className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-9">
             {colorSystem.map((token) => (
               <div key={token.name} className="overflow-hidden rounded-2xl border border-black/8">
                 <div className="h-20" style={{ backgroundColor: token.hex }} />
@@ -966,8 +968,8 @@ export function HueFlowHomePage() {
 
             {/* Left — sticky heading + context */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5 }}
               className="lg:sticky lg:top-28"
@@ -1043,8 +1045,8 @@ export function HueFlowHomePage() {
         {/* ============ FINAL CTA ============ */}
         <section className="mt-28">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 24 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
             className="relative overflow-hidden rounded-[32px]"

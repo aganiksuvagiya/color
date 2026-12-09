@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
       // Tool pages merged into their search-phrase URL, so the tool and its text sit on one page.
       { source: "/tools/picker", destination: "/color-picker", permanent: true },
       { source: "/tools/tailwind", destination: "/tailwind-colors", permanent: true },
+      // The old Brand Analyzer needed headless Chrome, which can't run on Workers; the website
+      // color extractor does the same job in the visitor's browser.
+      { source: "/tools/brand-analyzer", destination: "/tools/website-color-extractor", permanent: true },
       // Meaning pages whose content moved into a full /colors rewrite (see color-redirects.ts).
       { source: `/color-meanings/:slug(${redirectedColorMeanings.join("|")})`, destination: "/colors/:slug", permanent: true },
     ];

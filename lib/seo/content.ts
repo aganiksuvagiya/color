@@ -1,7 +1,19 @@
 import { richColorMeanings } from "./color-meanings-rich";
 import { richColorPages } from "./color-pages-rich";
 import { isRedirectedColorMeaning } from "./color-redirects";
+import {
+  baseHueSlugs,
+  getIndexableColorPageSlugs,
+  isColorMeaningIndexable,
+  isColorPageIndexable,
+  richColorMeaningSlugs,
+  richColorPageSlugs,
+} from "./indexable-colors";
 import { industryPaletteSets } from "./industry-palettes";
+import { getContrastRatio } from "@/lib/accessibility";
+import { hexToHsl } from "@/lib/color-utils";
+import { CSS_NAMED_COLORS } from "@/lib/css-named-colors";
+import { colorFamily } from "@/lib/palette-library";
 
 export type FaqItem = {
   question: string;
@@ -3034,35 +3046,23 @@ const colorMeaningOverrides: Record<string, ColorMeaningOverride> = {
 // colors' meaning pages repeat their /colors twin too closely (about half their wording on
 // spot checks), so they stay up for visitors but are noindexed and left out of the sitemap
 // (owner decision, 2026-10-24). Give a color a full write-up there to bring it back.
-const indexableColorMeaningSlugs = new Set([...colors.map((entry) => entry.slug), ...Object.keys(richColorMeanings)]);
-export function isColorMeaningIndexable(slug: string): boolean {
-  return indexableColorMeaningSlugs.has(slug);
+// The slug lists live in indexable-colors.ts (no imports, so client components can use them to
+// skip links to noindexed pages). Check them against the content here, so a rewrite added to
+// color-pages-rich.ts or color-meanings-rich.ts without its slug there fails the build.
+{
+  const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((slug) => b.includes(slug));
+  const checks: Array<[string, string[], string[]]> = [
+    ["baseHueSlugs", colors.map((entry) => entry.slug), baseHueSlugs],
+    ["richColorPageSlugs", Object.keys(richColorPages), richColorPageSlugs],
+    ["richColorMeaningSlugs", Object.keys(richColorMeanings), richColorMeaningSlugs],
+  ];
+  for (const [name, actual, listed] of checks) {
+    if (!sameSet(actual, listed)) {
+      throw new Error(`lib/seo/indexable-colors.ts: ${name} is out of date. Expected: ${actual.sort().join(", ")}`);
+    }
+  }
 }
-
-// /colors/<name> is only indexable when the page is more than the generated template, which
-// 130 of the 140 pages were (70-84% of their text shared with another color page): a base hue
-// with written sections, a full rewrite in color-pages-rich.ts, or a color with real search
-// demand that is next in line for a rewrite. The rest stay reachable but noindex until rewritten.
-const colorPagesNextToRewrite = [
-  // Had Search Console queries in Aug-Oct 2026.
-  "lime-green", "medium-sea-green",
-  // 10+ impressions or a click in Search Console, Jun 23-Oct 29 2026.
-  "dark-orange", "medium-blue", "royal-blue", "dark-sea-green", "dark-goldenrod", "orange-red",
-  "dark-gray",
-];
-const indexableColorPageSlugs = new Set([
-  ...colors.map((entry) => entry.slug),
-  ...Object.keys(richColorPages),
-  ...colorPagesNextToRewrite,
-]);
-export function isColorPageIndexable(slug: string): boolean {
-  return indexableColorPageSlugs.has(slug);
-}
-
-/** Every indexable /colors slug: these are the pages that get their own prerendered share image. */
-export function getIndexableColorPageSlugs(): string[] {
-  return [...indexableColorPageSlugs];
-}
+export { getIndexableColorPageSlugs, isColorMeaningIndexable, isColorPageIndexable };
 
 export function isColorMeaningAuthored(slug: string): boolean {
   return Object.prototype.hasOwnProperty.call(colorMeaningOverrides, slug);
@@ -3616,6 +3616,49 @@ const tailwindEntries: ContentEntry[] = ["blue", "green", "purple", "orange", "b
 
 export const cssColorSlugs = ["blue", "green", "purple", "orange", "black"];
 
+// The CSS keywords for one page, grouped by hue with colorFamily() and sorted by HSL lightness.
+// Aliases (gray/grey, darkslategray/darkslategrey...) share one row. Very pale tints (lightness
+// over 85%) are left off the hue pages; the black page lists black plus every gray keyword.
+function cssKeywordsFor(color: string) {
+  const families = color === "black" ? ["black", "gray"] : [color];
+  const byHex = new Map<string, string[]>();
+  for (const [keyword, hex] of CSS_NAMED_COLORS) {
+    if (!families.includes(colorFamily(hex))) continue;
+    if (color !== "black" && hexToHsl(hex).l > 85) continue;
+    byHex.set(hex, [...(byHex.get(hex) ?? []), keyword]);
+  }
+  return [...byHex]
+    .map(([hex, names]) => ({ hex, name: names.join(" / "), onWhite: Math.floor(getContrastRatio(hex, "#FFFFFF") * 100) / 100 }))
+    .sort((a, b) => hexToHsl(a.hex).l - hexToHsl(b.hex).l);
+}
+
+// Data-driven sections, so each /css-colors page lists its own keywords instead of sharing the
+// same three generic paragraphs (the five pages were 70-75% identical, 2026-12-09).
+function cssKeywordContent(color: string): { sections: ContentSection[]; faq: FaqItem[] } {
+  const cap = `${color[0].toUpperCase()}${color.slice(1)}`;
+  const keywords = cssKeywordsFor(color);
+  const list = keywords.map((k) => `${k.name} (${k.hex})`).join(", ");
+  const forText = keywords.filter((k) => k.onWhite >= 4.5);
+  const notForText = keywords.length - forText.length;
+  const group = color === "black" ? "black and gray keywords" : `named colors in the ${color} family`;
+  return {
+    sections: [
+      {
+        title: color === "black" ? "Black and every gray keyword in CSS" : `Every ${color} keyword in CSS`,
+        body: `CSS has ${keywords.length} ${group}${color === "black" ? "" : " (grouped by hue)"}, in order of HSL lightness from lowest: ${list}. Each one works anywhere a color value does, for example color: ${keywords[0].name.split(" / ")[0]}.`,
+      },
+      {
+        title: `Which ${color} keywords are readable as text`,
+        body:
+          forText.length > 0
+            ? `On a white background, ${forText.length} of the ${keywords.length} reach the 4.5:1 WCAG AA ratio for body text: ${forText.map((k) => `${k.name.split(" / ")[0]} ${k.onWhite.toFixed(2)}:1`).join(", ")}.${notForText > 0 ? ` The other ${notForText} are for fills, borders, icons or large display text, or need a dark background.` : ""}`
+            : `None of the ${keywords.length} reaches the 4.5:1 WCAG AA ratio for body text on white, so use them for fills, borders and large display text, or on a dark background.`,
+      },
+    ],
+    faq: [{ question: `How many ${cap === "Black" ? "black and gray" : color} named colors does CSS have?`, answer: `${keywords.length}: ${keywords.map((k) => k.name).join(", ")}.` }],
+  };
+}
+
 const cssColorEntries: ContentEntry[] = cssColorSlugs.map((color) => ({
   slug: color,
   title: `CSS ${color[0].toUpperCase()}${color.slice(1)} Color Guide`,
@@ -3625,11 +3668,13 @@ const cssColorEntries: ContentEntry[] = cssColorSlugs.map((color) => ({
   intent: "informational",
   keywords: [`css ${color}`, `${color} css variable`, `${color} design token`],
   sections: [
+    ...cssKeywordContent(color).sections,
     { title: "Use custom properties", body: "Define semantic variables like --color-primary or --color-success so the UI can evolve without editing every component." },
     { title: "Support theming", body: "Pair hue tokens with neutral surface tokens to make light, dark, and campaign themes easier to maintain." },
     { title: "Accessibility first", body: "Test text, borders, and hover states at the token level so entire systems stay readable by default." },
   ],
   faq: [
+    ...cssKeywordContent(color).faq,
     { question: `Should ${color} be hard-coded in CSS?`, answer: "Usually no. Semantic variables make product changes safer and more scalable." },
     { question: `Can CSS ${color} values help SEO?`, answer: "Not directly, but a consistent design system supports better UX, engagement, and content clarity." },
   ],

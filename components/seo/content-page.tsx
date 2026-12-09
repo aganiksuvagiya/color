@@ -12,6 +12,7 @@ import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
 import { PairColorBlindSection } from "@/components/seo/pair-colorblind-section";
 import { Breadcrumbs, Faq, SmallTitle, eyebrow } from "@/components/seo/page-ui";
 import { Header } from "@/components/header";
+import { colorPageHref, isIndexableColorHref } from "@/lib/seo/indexable-colors";
 
 // Label ink on a swatch: solid white or solid near-black, whichever reads better. A
 // brightness cut-off put white text on hot pink (#FF69B4, 2.65:1), and translucent inks
@@ -157,14 +158,16 @@ export function ContentPageView({
       ]
     : [];
 
+  // Links to noindexed template color pages are left out (2026-12-09).
+  const relatedLinks = entry.relatedLinks.filter((link) => isIndexableColorHref(link.href));
   const groupedLinks = relatedGroups
     .map((group) => ({
       label: group.label,
       links: group.match === "/"
-        ? entry.relatedLinks.filter((link) =>
+        ? relatedLinks.filter((link) =>
             ["/guides/", "/explainers/", "/comparisons/", "/faqs/", "/resources/", "/blog"].some((p) => link.href.startsWith(p))
           )
-        : entry.relatedLinks.filter((link) => link.href.startsWith(group.match)),
+        : relatedLinks.filter((link) => link.href.startsWith(group.match)),
     }))
     .filter((g) => g.links.length > 0);
 
@@ -241,7 +244,7 @@ export function ContentPageView({
                   </span>
                 );
                 const swatch = "group/swatch relative min-w-0 flex-1 transition-[flex] duration-300 hover:z-10 hover:flex-[2.4]";
-                return c.slug ? (
+                return c.slug && colorPageHref(c.slug) ? (
                   <Link prefetch={false} key={c.hex} href={`/colors/${c.slug}`} className={swatch} style={{ backgroundColor: c.hex }} title={`${c.name} ${c.hex.toUpperCase()}`}>
                     {pill}
                   </Link>

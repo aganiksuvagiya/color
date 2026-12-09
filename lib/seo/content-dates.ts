@@ -78,6 +78,9 @@ export const contentUpdatedOn: Record<string, string> = {
   "/best-colors-for/insurance-websites": "2026-11-25",
   "/best-colors-for/nonprofit-websites": "2026-11-25",
   "/best-colors-for/fintech-brands": "2026-11-25",
+  "/tools/website-color-extractor": "2026-12-09",
+  // Per-color CSS keyword lists and contrast added (2026-12-09).
+  ...Object.fromEntries(["blue", "green", "purple", "orange", "black"].map((slug) => [`/css-colors/${slug}`, "2026-12-09"])),
 };
 
 /** The page's last real content update, or undefined when we don't know one. */

@@ -20,7 +20,7 @@ const TOOL_LINKS = [
   { href: "/tools/gradient", label: "Gradient Generator" },
   { href: "/tools/contrast", label: "Contrast Checker" },
   { href: "/tailwind-colors", label: "Tailwind Colors" },
-  { href: "/tools/brand-analyzer", label: "Brand Analyzer" },
+  { href: "/tools/website-color-extractor", label: "Website Color Extractor" },
   { href: "/tools/design-tokens", label: "Design Tokens" },
   { href: "/tools/contrast-fixer", label: "Contrast Fixer" },
   { href: "/tools/animation", label: "Animation Generator" },
@@ -82,8 +82,9 @@ export function Header({ isHome = false }: { isHome?: boolean } = {}) {
 
   return (
     <div className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
+      {/* Rendered visible from the first paint (it used to fade in from opacity 0 on every page). */}
       <motion.header
-        initial={{ opacity: 0, y: -16 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-5 sm:py-3 ${
