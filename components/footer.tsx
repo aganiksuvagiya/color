@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { FooterAd } from "./footer-ad";
+
 // Six balanced columns (5-6 links each). Privacy and Terms live only in the bottom bar.
 const FOOTER_LINKS = [
   {
@@ -87,6 +89,7 @@ const BRAND_STRIP = ["#E8531F", "#F4A261", "#2A9D8F", "#1D4E89", "#1C1712"];
 export function Footer() {
   return (
     <footer className="border-t border-black/8 bg-white text-[#1c1712]">
+      <FooterAd />
       <div className="mx-auto max-w-[1400px] px-6 py-16 sm:px-8">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(6,minmax(0,1fr))]">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1 lg:pr-6">

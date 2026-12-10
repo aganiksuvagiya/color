@@ -14,7 +14,7 @@ const CONTACT_EMAIL = "suvagiyaaganik@gmail.com";
 
 export default function PrivacyPage() {
   return (
-    <StaticPage title="Privacy Policy" updated="September 9, 2026">
+    <StaticPage title="Privacy Policy" updated="December 10, 2026">
       <p>
         This Privacy Policy describes how HueFlow (&quot;we&quot;,
         &quot;us&quot;, or &quot;our&quot;) collects, uses, and shares
@@ -73,13 +73,14 @@ export default function PrivacyPage() {
 
       <h2>Advertising</h2>
       <p>
-        The Site does not currently display third-party advertisements. We may
-        use Google AdSense and other advertising services in the future to
-        support the Site. If we do, this policy will be updated to describe
-        what data those services collect and how you can control it, and this
-        section will be updated accordingly. Advertising partners typically use
-        cookies to serve ads based on your visits to this and other websites;
-        you can generally control or opt out of this through{" "}
+        The Site shows ads to keep HueFlow free, marked &quot;Sponsored&quot;
+        at the bottom of most pages. They come from Google AdSense and other
+        third-party advertising networks. These partners load their own
+        scripts and may use cookies and similar technologies to show ads,
+        measure them and limit fraud, including ads based on your visits to
+        this and other websites. HueFlow does not send them anything you type
+        or create in our tools. You can control or opt out of personalized ads
+        through{" "}
         <a
           href="https://www.google.com/settings/ads"
           target="_blank"

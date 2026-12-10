@@ -980,6 +980,19 @@ The full research (6 parts: keywords, palette tools, color reference sites, conv
 
 ## Ads (status 2026-10-19, nothing built yet)
 
+**Update 2026-12-10, branch `week-7` (owner: "aa add kri de footer ma, saru design sari lage aevi"; not committed, not deployed):**
+- The owner gave a native banner code: script `https://bauval.org/21/6d475ff6d3bd6e40dfd40a5f2f616def` plus `<div id="container-6d475ff6d3bd6e40dfd40a5f2f616def">`. The format matches Adsterra's Native Banner. This replaces the earlier "300x250 only" plan for now.
+- `components/footer-ad.tsx` (`FooterAd`), rendered as the first band inside the site footer (`components/footer.tsx`), so every page with the footer gets one ad.
+  - It shows a "Sponsored" label with "Ads help keep HueFlow free" on the right and a rounded light card (`#FAFAF9`, hairline ring), in the footer's 1400px container.
+  - The script loads only when the footer is within 800px of the screen (IntersectionObserver), so it never competes with the page itself. It keeps the network's `data-cfasync="false"` and `fetchpriority="high"`.
+  - Nothing shows until the network actually puts something into the container (MutationObserver). With an ad blocker or no fill the band takes zero space.
+  - The script is removed and the container emptied on unmount. Client navigation from an ad-free page mounts it again and loads the script once.
+  - Ad-free: `/about`, `/contact`, `/privacy`, `/terms`, `/profile`, `/admin` (and their subpaths). `/generator` and `/admin` have no footer at all.
+- `/privacy` "Advertising" now says the site shows ads ("Sponsored", Google AdSense and other third-party networks, cookies, opt-out links); "Last updated" is December 10, 2026. It used to say the site showed no third-party ads.
+- **Checked locally (next dev):** tsc and eslint clean; the script is not requested until the footer nears the screen, then loads once; on localhost the network returned no ad, so the band stayed collapsed. The look was checked with a mock fill (test only, not in code) at desktop and 375 px: no horizontal overflow. `/privacy` has no container or script.
+- **After deploy:** check on hueflow.site that the banner fills. If the unit still shows "Inactive" in the ad network dashboard, the owner may need to press RESUBMIT there.
+
+
 - **Google AdSense** is already on the site: the script in `app/layout.tsx` (`ca-pub-1726872213486410`, commit 308418b) and `public/ads.txt`. There is no `<ins class="adsbygoogle">` unit anywhere, so ads depend on AdSense Auto ads (check that setting in AdSense so it does not clash with other networks). Whether the AdSense account is approved is not known from the code.
 - **Adsterra:** nothing in the code or the git history (all branches). In the Adsterra dashboard the site `hueflow.site` is **Approved** with 3 ad units, all **Inactive** (they need the code on the site, then RESUBMIT): Banner 160x300 (id 30897084), Banner 300x250 (id 30912817), Native Banner (id 30766784).
 - **Plan agreed with the owner's questions so far:** use only the **300x250** banner; skip 160x300 and Native Banner for now (poor fit, clickbait risk).
