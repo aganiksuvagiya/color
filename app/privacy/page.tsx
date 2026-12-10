@@ -73,14 +73,12 @@ export default function PrivacyPage() {
 
       <h2>Advertising</h2>
       <p>
-        The Site shows ads to keep HueFlow free, marked &quot;Sponsored&quot;
-        at the bottom of most pages. They come from Google AdSense and other
-        third-party advertising networks. These partners load their own
-        scripts and may use cookies and similar technologies to show ads,
-        measure them and limit fraud, including ads based on your visits to
-        this and other websites. HueFlow does not send them anything you type
-        or create in our tools. You can control or opt out of personalized ads
-        through{" "}
+        The Site may show ads from Google AdSense to keep HueFlow free. Google
+        loads its own scripts and may use cookies and similar technologies to
+        show ads, measure them and limit fraud, including ads based on your
+        visits to this and other websites. HueFlow does not send Google
+        anything you type or create in our tools. You can control or opt out
+        of personalized ads through{" "}
         <a
           href="https://www.google.com/settings/ads"
           target="_blank"
