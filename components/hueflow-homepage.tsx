@@ -4,6 +4,7 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useMemo, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Header } from "./header";
+import { PaintOnHoverText, type PaintPart } from "./paint-on-hover-text";
 import { DailyChallengeBanner } from "./daily-challenge-banner";
 import { StructuredData } from "./seo/structured-data";
 import { generateRandomPalette, hexToHsl, hslToHex, getContrastText } from "@/lib/color-utils";
@@ -204,6 +205,12 @@ const BASE_SWATCHES = ["#E8531F", "#1D4E89", "#3F6B3A", "#8B4A9C", "#B9924A", "#
 
 // Scroll reveals only slide: Google's renderer doesn't scroll, so an opacity fade left most of the
 // homepage at opacity 0 in the page it indexed (URL Inspection, 2026-12-09).
+// The hero headline; "feel right." rests in HueFlow orange, shaded across its letters.
+const HERO_HEADLINE: PaintPart[] = [
+  { text: "Find colors that" },
+  { text: "feel right.", gradient: ["#e8531f", "#c2410c"] },
+];
+
 const fadeUp: Variants = {
   hidden: { y: 20 },
   show: { y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const } },
@@ -329,7 +336,7 @@ export function HueFlowHomePage() {
 
         {/* ============ HERO ============ */}
         <section aria-labelledby="hero-heading" className="relative mx-auto w-full max-w-[1400px]">
-          <div className="grid items-center gap-16 lg:grid-cols-[480px_1fr] xl:gap-24">
+          <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_560px] xl:gap-24">
 
             {/* Left: text content */}
             <motion.div initial={false} animate="show" variants={stagger} className="text-left">
@@ -346,12 +353,10 @@ export function HueFlowHomePage() {
               <motion.h1
                 id="hero-heading"
                 variants={fadeUp}
-                className="mt-5 font-display text-[2.8rem] font-bold leading-[1.02] tracking-[-0.05em] text-[#1c1712] sm:text-[3.6rem] lg:text-[4.4rem]"
+                aria-label="Find colors that feel right."
+                className="mt-5 font-display text-[3rem] font-bold leading-[1.02] tracking-[-0.05em] text-[#1c1712] sm:text-[4rem] lg:text-[4.6rem] xl:text-[5.1rem]"
               >
-                Find colors that{" "}
-                <span style={{ background: "linear-gradient(135deg, #e8531f, #c2410c)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-                  feel right.
-                </span>
+                <PaintOnHoverText parts={HERO_HEADLINE} />
               </motion.h1>
 
               {/* Description */}
