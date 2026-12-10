@@ -953,6 +953,18 @@ The full research (6 parts: keywords, palette tools, color reference sites, conv
   - **Wired in:** header Tools menu (first, "Text to Palette"), `/tools` (first card, "New"), sitemap (0.88, lastmod 2026-12-09), tool-pages SEO content (FAQ incl. "Does it use AI? No", HowTo, WebApplication schema).
   - **Checked locally (next dev, 2026-12-09):** tsc and eslint clean. A shared `?q=` link renders 6 cards. "Dark navy and gold law firm" gives dark minimal, modern and corporate themes with gold accents and matching wording. "Pastel ice cream parlour for kids" gives muted pinks and mints. "Vacation rental location guide" no longer falls into the pet theme. Style chips work (4 of 6 picked gave 4 cards). Mobile 375 px has no horizontal overflow. No console errors from the tool (only the old next-auth error from the worktree's missing auth env).
 
+### Branch `week-7` (from `develop` `b76b9aa`)
+
+- **Footer ad:** added and removed the same day; see the "Ads" section.
+- **Pinterest pin kit, 2026-12-10 (owner: "Pinterest kit sharu karo"; not committed, no site change).**
+  - Why: Google has rated the whole site down since Oct 19, and Pinterest search doesn't depend on that. Palette pins are a common traffic source for color sites. The 41 palette sheet images (27 industry, 14 color combinations) are already 2:3 and labeled with hex codes.
+  - `scripts/pinterest-pins.mjs` (`npm run pinterest -- --start YYYY-MM-DD [--per-day 3]`) writes `docs/pinterest/hueflow-pins.csv` in Pinterest's bulk upload format (Title, Media URL, Pinterest board, Thumbnail, Description, Link, Publish date, Keywords). It loads the page data with jiti, so titles, descriptions, palette names and keywords match the pages.
+  - Boards: "Website Color Palettes by Industry" and "Color Combinations". Combination Pins lead with "<A> and <B> Color Palette: 4 Palettes With Hex Codes". Industry Pins use the page title.
+  - The schedule is 3 a day (10:00, 16:00, 21:00) over 14 days, with the pages that ranked before October first.
+  - Checked: all 41 images are 1000×1500 PNG, all 41 links return 200, `index, follow`, self-canonical. Max title 68 characters, max description 445.
+  - **Owner steps** are in `docs/pinterest/README.md`: business account, optional website claim (send the `p:domain_verify` value), regenerate the CSV on upload day, upload via Settings → Import content, then send the profile URL for `socialProfiles`.
+  - **Uploaded 2026-12-10 by the owner** (CSV regenerated with `--start 2026-12-11`: 41 Pins, 3 a day, Dec 11–24). Profiles (both sent by the owner as in.pinterest.com addresses; the www ones are canonical): the brand account `https://www.pinterest.com/hueflows/` ("HueFlow") and the owner's own `https://www.pinterest.com/aganiksuvagiya/` ("Aganik Suvagiya"). Both are now in `socialProfiles`, brand account first (`lib/seo/site-config.ts`), so the Organization schema on every page gets `sameAs` (checked with `buildOrganizationSchema()`; tsc and eslint clean). Not committed or deployed yet. Website claim (`p:domain_verify`) not done yet.
+
 ## Next session: start here (updated 2026-10-19)
 
 **State:**

@@ -10,9 +10,15 @@ export const siteConfig = {
 /**
  * Official HueFlow profiles (GitHub, X, LinkedIn, Product Hunt, YouTube ...). Add the full URLs here once
  * they exist: they are emitted as Organization `sameAs`, which is how search engines and LLMs connect
- * "HueFlow" on other sites to hueflow.site. Left empty on purpose, so no unverified link is published.
+ * "HueFlow" on other sites to hueflow.site. Add only profiles that exist and are run by the owner.
  */
-export const socialProfiles: string[] = [];
+export const socialProfiles: string[] = [
+  // Pinterest, created 2026-12-10 for the palette Pins (docs/pinterest): the HueFlow brand account
+  // first, then the owner's own account, both sent by the owner. The www address is the canonical
+  // one; in.pinterest.com is only the India mirror.
+  "https://www.pinterest.com/hueflows/",
+  "https://www.pinterest.com/aganiksuvagiya/",
+];
 
 /** Robots directives for every indexable page: full snippets and large image previews (also what AI answer engines read). */
 export const indexableRobots = {
