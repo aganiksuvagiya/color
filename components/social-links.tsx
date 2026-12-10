@@ -1,12 +1,13 @@
 import { socialLinks, type SocialNetwork } from "@/lib/seo/site-config";
 
+/** White brand marks, drawn in `currentColor`. */
 export function SocialIcon({ name, className = "h-4 w-4" }: { name: SocialNetwork; className?: string }) {
   if (name === "Instagram") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5.5" />
         <circle cx="12" cy="12" r="4.2" />
-        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+        <circle cx="17.4" cy="6.6" r="0.75" fill="currentColor" stroke="none" />
       </svg>
     );
   }
@@ -18,10 +19,23 @@ export function SocialIcon({ name, className = "h-4 w-4" }: { name: SocialNetwor
   );
 }
 
+// Each button is filled with its brand color (Instagram gradient, Pinterest red) and holds the white
+// mark. On hover it lifts and casts a shadow in its own color.
+const BUTTON_STYLE: Record<SocialNetwork, string> = {
+  Instagram:
+    "bg-[linear-gradient(45deg,#FEDA75_0%,#FA7E1E_25%,#D62976_50%,#962FBF_75%,#4F5BD5_100%)] hover:shadow-[0_8px_18px_rgba(214,41,118,0.38)]",
+  Pinterest: "bg-[#E60023] hover:shadow-[0_8px_18px_rgba(230,0,35,0.32)]",
+};
+
+const ICON_SIZE: Record<SocialNetwork, string> = {
+  Instagram: "h-[19px] w-[19px]",
+  Pinterest: "h-5 w-5",
+};
+
 /** Round icon buttons for HueFlow's social profiles (footer). */
 export function SocialIconLinks({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex items-center gap-2 ${className}`} aria-label="HueFlow on social media">
+    <ul className={`flex items-center gap-2.5 ${className}`} aria-label="HueFlow on social media">
       {socialLinks.map((link) => (
         <li key={link.name}>
           <a
@@ -30,9 +44,9 @@ export function SocialIconLinks({ className = "" }: { className?: string }) {
             rel="noopener noreferrer me"
             aria-label={`HueFlow on ${link.name} (${link.handle})`}
             title={`${link.name}: ${link.handle}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#1c1712]/70 ring-1 ring-black/[0.12] transition hover:bg-[#1c1712] hover:text-white hover:ring-[#1c1712]"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-white shadow-[0_1px_2px_rgba(28,23,18,0.12)] transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1712] ${BUTTON_STYLE[link.name]}`}
           >
-            <SocialIcon name={link.name} />
+            <SocialIcon name={link.name} className={ICON_SIZE[link.name]} />
           </a>
         </li>
       ))}
