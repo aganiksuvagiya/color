@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { StaticPage } from "@/components/static-page";
 import { buildPageMetadata } from "@/lib/seo/page-utils";
+import { socialLinks } from "@/lib/seo/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact HueFlow",
@@ -27,6 +28,19 @@ export default function ContactPage() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
       <p>We typically respond within 2–3 business days.</p>
+
+      <h2>Follow HueFlow</h2>
+      <p>Find new palettes and color ideas on our social profiles:</p>
+      <ul>
+        {socialLinks.map((link) => (
+          <li key={link.name}>
+            <strong>{link.name}:</strong>{" "}
+            <a href={link.href} target="_blank" rel="noopener noreferrer me">
+              {link.handle}
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <h2>What to Include</h2>
       <ul>

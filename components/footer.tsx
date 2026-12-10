@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { SocialIconLinks } from "./social-links";
+
 // Six balanced columns (5-6 links each). Privacy and Terms live only in the bottom bar.
 const FOOTER_LINKS = [
   {
@@ -101,6 +103,7 @@ export function Footer() {
                 <span key={hex} className="flex-1" style={{ backgroundColor: hex }} />
               ))}
             </div>
+            <SocialIconLinks className="mt-5" />
             <Link
               prefetch={false}
               href="/generator"
