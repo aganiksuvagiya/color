@@ -13,11 +13,10 @@ export const siteConfig = {
  * "HueFlow" on other sites to hueflow.site. Add only profiles that exist and are run by the owner.
  */
 export const socialProfiles: string[] = [
-  // Pinterest, created 2026-12-10 for the palette Pins (docs/pinterest): the HueFlow brand account
-  // first, then the owner's own account, both sent by the owner. The www address is the canonical
-  // one; in.pinterest.com is only the India mirror.
+  // Pinterest brand account "HueFlow", created 2026-12-10 for the palette Pins (docs/pinterest).
+  // The www address is the canonical one; in.pinterest.com is only the India mirror. The owner's
+  // personal Pinterest account is left out on purpose (owner, 2026-12-10).
   "https://www.pinterest.com/hueflows/",
-  "https://www.pinterest.com/aganiksuvagiya/",
 ];
 
 /** Robots directives for every indexable page: full snippets and large image previews (also what AI answer engines read). */
