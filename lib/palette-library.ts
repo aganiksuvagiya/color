@@ -527,3 +527,9 @@ export function generatorHref(p: { name: string; colors: string[] }) {
 export function colorPalettesPath(slug?: string) {
   return slug ? `/color-palettes/${slug}` : "/color-palettes";
 }
+
+/** Search keywords for a tag page (and its Pins): both spellings where people use two. */
+export function getLibraryTagKeywords(tag: LibraryTag): string[] {
+  const spellings = tag.slug === "gray" ? ["gray", "grey"] : tag.slug === "autumn" ? ["autumn", "fall"] : [tag.name.toLowerCase()];
+  return spellings.flatMap((s) => [`${s} color palette`, `${s} color palettes`, `${s} color scheme`, `${s} colors`, `${s} palette hex codes`]);
+}

@@ -11,6 +11,7 @@ import {
   colorPalettesPath,
   generatorHref,
   getLibraryTag,
+  getLibraryTagKeywords,
   getLibraryTags,
   getPalettesForTag,
   getRelatedTags,
@@ -38,12 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
   if (!tag) return {};
   const count = getPalettesForTag(tag.slug).length;
   const lower = tag.name.toLowerCase();
-  const spellings = tag.slug === "gray" ? ["gray", "grey"] : tag.slug === "autumn" ? ["autumn", "fall"] : [lower];
   return buildPageMetadata({
     title: titleFor(tag, count),
     description: `${count} hand-picked ${lower} color palettes with hex codes. Copy any color, copy the whole palette, or open it in HueFlow's free palette generator.`,
     path: colorPalettesPath(tag.slug),
-    keywords: spellings.flatMap((s) => [`${s} color palette`, `${s} color palettes`, `${s} color scheme`, `${s} colors`, `${s} palette hex codes`]),
+    keywords: getLibraryTagKeywords(tag),
   });
 }
 
