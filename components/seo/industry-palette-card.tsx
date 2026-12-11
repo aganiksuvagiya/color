@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { getContrastRatio } from "@/lib/accessibility";
 import type { PalettePreviewCopy, PaletteRoles, ReadyPalette } from "@/lib/seo/content";
+import { EmbedPaletteButton } from "@/components/embed-palette-button";
 import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
 
 const defaultCopy: PalettePreviewCopy = {
@@ -64,13 +65,16 @@ export function IndustryPaletteCard({ palette, roles, copy = defaultCopy }: { pa
           <h3 className="text-[1.05rem] font-semibold">{palette.name}</h3>
           <p className="text-[14px] text-[#1c1712]/60">{palette.useCase}</p>
         </div>
-        <Link
-          prefetch={false}
-          href={generatorHref(palette)}
-          className="shrink-0 rounded-full bg-[#1c1712] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#c2410c]"
-        >
-          Open in generator →
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <EmbedPaletteButton name={palette.name} colors={palette.colors} variant="text" />
+          <Link
+            prefetch={false}
+            href={generatorHref(palette)}
+            className="rounded-full bg-[#1c1712] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#c2410c]"
+          >
+            Open in generator →
+          </Link>
+        </div>
       </div>
 
       <div className="mt-4">

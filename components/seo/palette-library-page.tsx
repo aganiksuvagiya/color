@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { EmbedPaletteButton } from "@/components/embed-palette-button";
 import { Header } from "@/components/header";
 import { Breadcrumbs, Dots, Faq, SmallTitle, eyebrow, type Crumb } from "@/components/seo/page-ui";
 import { PaletteSheetFigure, type PaletteSheetFigureData } from "@/components/seo/palette-sheet-figure";
@@ -44,6 +45,7 @@ function PaletteCard({ palette, copied, copy }: { palette: Palette; copied: stri
           <button onClick={() => copy(all)} className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#1c1712]/65 ring-1 ring-black/[0.12] transition hover:text-[#1c1712] hover:ring-black/25">
             {copied === all ? "✓ Copied" : "Copy all"}
           </button>
+          <EmbedPaletteButton name={palette.name} colors={palette.colors} />
           <Link prefetch={false} href={palette.href} className="rounded-full bg-[#1c1712] px-3 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#c2410c]" aria-label={`Open ${palette.name} in the generator`}>
             Open →
           </Link>

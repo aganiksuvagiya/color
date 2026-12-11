@@ -7,6 +7,7 @@ import type { HexVariant, ResolvedContentEntry } from "@/lib/seo/content";
 import type { PairColorBlindCheck } from "@/lib/seo/pair-colorblind";
 import { ColorVariations } from "@/components/seo/color-variations";
 import { CopyHexButton } from "@/components/seo/copy-hex-button";
+import { EmbedPaletteButton } from "@/components/embed-palette-button";
 import { IndustryPaletteCard } from "@/components/seo/industry-palette-card";
 import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
 import { PairColorBlindSection } from "@/components/seo/pair-colorblind-section";
@@ -286,7 +287,10 @@ export function ContentPageView({
                       <h3 className="text-[1.05rem] font-semibold">{palette.name}</h3>
                       <p className="mb-4 text-[14px] text-[#1c1712]/60">{palette.useCase}</p>
                       <PaletteColorStrip colors={palette.colors} />
-                      <p className="mt-3 font-mono text-[12px] uppercase tracking-wide text-[#1c1712]/60">{palette.colors.join(" · ")}</p>
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <p className="font-mono text-[12px] uppercase tracking-wide text-[#1c1712]/60">{palette.colors.join(" · ")}</p>
+                        <EmbedPaletteButton name={palette.name} colors={palette.colors} variant="text" />
+                      </div>
                       <p className="mt-2 text-[15px] leading-7 text-[#1c1712]/65">{palette.note}</p>
                     </div>
                   ))}

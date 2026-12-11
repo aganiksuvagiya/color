@@ -19,9 +19,10 @@ import {
   generatePdfBlob,
 } from "@/lib/export-utils";
 import { awardPointsClient } from "@/lib/award-points-client";
+import { buildPaletteEmbedHtml } from "@/lib/palette-embed";
 import type { Palette } from "@/lib/types";
 
-type Format = "tailwind" | "css" | "json" | "scss" | "swift" | "android" | "figma" | "svg" | "gpl" | "png" | "ase" | "pdf";
+type Format = "tailwind" | "embed" | "css" | "json" | "scss" | "swift" | "android" | "figma" | "svg" | "gpl" | "png" | "ase" | "pdf";
 
 type Props = { palette: Palette };
 
@@ -30,6 +31,7 @@ type DownloadFormat = (typeof DOWNLOAD_FORMATS)[number];
 
 const tabs: { key: Format; label: string }[] = [
   { key: "tailwind", label: "Tailwind" },
+  { key: "embed", label: "Embed" },
   { key: "css", label: "CSS" },
   { key: "scss", label: "SCSS" },
   { key: "json", label: "JSON" },
@@ -47,6 +49,8 @@ type PreviewFormat = Exclude<Format, DownloadFormat>;
 
 const formatters: Record<PreviewFormat, (p: Palette) => string> = {
   tailwind: exportAsTailwind,
+  // HTML for a blog or site: the palette with its hex codes and an "Open in HueFlow" link.
+  embed: (p) => buildPaletteEmbedHtml({ name: p.label, colors: p.colors.map((c) => c.hex) }),
   css: exportAsCssVariables,
   scss: exportAsScss,
   json: exportAsJson,
@@ -190,6 +194,19 @@ export function ExportPanel({ palette }: Props) {
                 }}
               />
             </div>
+          </motion.div>
+        ) : format === "embed" ? (
+          <motion.div
+            key="embed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+          >
+            {/* What it looks like on someone's page; the code below is exactly what Copy copies. */}
+            <div className="rounded-xl bg-[#f6f2ec] px-3 py-px [&>div]:my-3!" dangerouslySetInnerHTML={{ __html: output }} />
+            <pre className="mt-2 max-h-[160px] overflow-auto rounded-xl bg-[#f0ebe4] p-4 font-mono text-xs leading-5 text-[#1c1712]/70">{output}</pre>
+            <p className="mt-2 text-[11px] leading-4 text-[#1c1712]/60">Paste into a blog post or page (WordPress: Custom HTML block). No script; loads nothing from HueFlow.</p>
           </motion.div>
         ) : (
           <motion.pre
