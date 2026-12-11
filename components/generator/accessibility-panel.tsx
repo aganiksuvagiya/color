@@ -21,36 +21,41 @@ export function AccessibilityPanel({ palette }: Props) {
         className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_1px_6px_rgba(28,23,18,0.06)]"
       >
         <p className="mb-3 text-sm font-medium text-[#1c1712]/60">WCAG Contrast Ratios</p>
+        {/* The panel is 320px wide, so "18.34:1 AAA" side by side doesn't fit: the badge sits under the ratio. */}
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Contrast of each color on light and dark backgrounds">
           <table className="w-full text-xs">
             <thead>
               <tr className="text-left text-[#1c1712]/60">
-                <th className="pb-2 pr-4">Color</th>
+                <th className="pb-2 pr-3">Color</th>
                 {backgrounds.map((bg) => (
-                  <th key={bg.label} className="pb-2 pr-4">vs {bg.label}</th>
+                  <th key={bg.label} className="pb-2 pr-3 last:pr-0">vs {bg.label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {palette.colors.map((color, i) => (
                 <tr key={`${color.role}-${i}`} className="border-t border-black/[0.05]">
-                  <td className="flex items-center gap-2 py-2 pr-4">
-                    <div className="h-4 w-4 rounded shadow-sm" style={{ backgroundColor: color.hex }} />
-                    <span className="text-[#1c1712]/60">{color.role}</span>
+                  <td className="py-2 pr-3">
+                    <div className="flex items-center gap-2">
+                      <div className="h-4 w-4 shrink-0 rounded shadow-sm" style={{ backgroundColor: color.hex }} />
+                      <span className="text-[#1c1712]/60">{color.role}</span>
+                    </div>
                   </td>
                   {backgrounds.map((bg) => {
                     const ratio = getContrastRatio(color.hex, bg.hex);
                     const level = getWcagLevel(ratio);
                     return (
-                      <td key={bg.label} className="py-2 pr-4">
-                        <span className="mr-2 text-[#1c1712]/60">{ratio}:1</span>
-                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                          level === "AAA" ? "bg-emerald-500/12 text-emerald-700" :
-                          level === "AA" ? "bg-amber-500/12 text-amber-800" :
-                          "bg-red-500/12 text-red-700"
-                        }`}>
-                          {level}
-                        </span>
+                      <td key={bg.label} className="py-2 pr-3 last:pr-0">
+                        <div className="flex flex-col items-start gap-1">
+                          <span className="whitespace-nowrap tabular-nums text-[#1c1712]/60">{ratio}:1</span>
+                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                            level === "AAA" ? "bg-emerald-500/12 text-emerald-700" :
+                            level === "AA" ? "bg-amber-500/12 text-amber-800" :
+                            "bg-red-500/12 text-red-700"
+                          }`}>
+                            {level}
+                          </span>
+                        </div>
                       </td>
                     );
                   })}
