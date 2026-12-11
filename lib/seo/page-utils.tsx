@@ -7,7 +7,7 @@ import { HubPageView, type HubDirectory } from "@/components/seo/hub-page";
 import { StructuredData } from "@/components/seo/structured-data";
 import { getContentUpdatedOn } from "@/lib/seo/content-dates";
 import { getPairColorBlindCheck } from "@/lib/seo/pair-colorblind";
-import { getPaletteSheetSource, paletteSheetPath, type PaletteSheetKind } from "@/lib/seo/palette-sheets";
+import { getPaletteSheetSource, paletteSheetMax, paletteSheetPath, type PaletteSheetKind } from "@/lib/seo/palette-sheets";
 import { findEntry, findResolvedEntry, getCollection, getColorMeaningOverride, getHubByPath, isColorMeaningAuthored, isColorMeaningIndexable, isColorPageIndexable, resolveContentEntry, type ResolvedContentEntry } from "@/lib/seo/content";
 import { richColorPages } from "@/lib/seo/color-pages-rich";
 import { richColorCombinations } from "@/lib/seo/color-combinations-rich";
@@ -495,7 +495,15 @@ export function renderEntryPage({
   const sheet = sheetKind && getPaletteSheetSource(sheetKind, entry.slug);
   const paletteSheet =
     sheetKind && sheet
-      ? { src: paletteSheetPath(sheetKind, entry.slug), alt: `${sheet.title}, with hex codes: ${sheet.palettes.slice(0, 6).map((p) => p.name).join(", ")}`, count: Math.min(sheet.palettes.length, 6) }
+      ? {
+          src: paletteSheetPath(sheetKind, entry.slug),
+          alt: `${sheet.title}, with hex codes: ${sheet.palettes.slice(0, paletteSheetMax).map((p) => p.name).join(", ")}`,
+          count: Math.min(sheet.palettes.length, paletteSheetMax),
+          total: sheet.palettes.length,
+          pagePath: path,
+          pinDescription: `${sheet.title}${/[.!?]$/.test(sheet.title) ? "" : "."} ${entry.description} Hex codes for every swatch on HueFlow.`,
+          downloadName: `hueflow-${entry.slug}-palettes.png`,
+        }
       : undefined;
   const colorBlindCheck = pathPrefix === "/color-combinations" ? getPairColorBlindCheck(entry.slug, entry.palettes) : undefined;
   const breadcrumbs = [

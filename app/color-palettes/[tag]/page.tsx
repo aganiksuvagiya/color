@@ -5,6 +5,7 @@ import { PaletteTagView } from "@/components/seo/palette-library-page";
 import { StructuredData } from "@/components/seo/structured-data";
 import { buildPageMetadata } from "@/lib/seo/page-utils";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
+import { getLibraryPaletteSheetSource, libraryPaletteSheetPath, paletteSheetMax } from "@/lib/seo/palette-sheets";
 import { siteConfig } from "@/lib/seo/site-config";
 import {
   colorPalettesPath,
@@ -55,6 +56,17 @@ export default async function PaletteTagPage({ params }: { params: Promise<{ tag
   const url = `${siteConfig.domain}${path}`;
   const palettes = getPalettesForTag(tag.slug).map((p) => ({ id: p.id, name: p.name, colors: p.colors, href: generatorHref(p) }));
   const title = titleFor(tag, palettes.length);
+  const sheetSource = getLibraryPaletteSheetSource(tag.slug);
+  const sheetNames = sheetSource?.palettes.slice(0, paletteSheetMax).map((p) => p.name) ?? [];
+  const sheet = sheetSource && {
+    src: libraryPaletteSheetPath(tag.slug),
+    alt: `${tag.name} color palettes with hex codes: ${sheetNames.join(", ")}`,
+    count: sheetNames.length,
+    total: sheetSource.total,
+    pagePath: path,
+    pinDescription: `${tag.name} color palettes with hex codes: ${sheetNames.join(", ")}. ${sheetSource.total} hand-picked ${tag.name.toLowerCase()} color palettes with hex codes on HueFlow. Copy any color or open a palette in the free generator.`,
+    downloadName: `hueflow-${tag.slug}-color-palettes.png`,
+  };
 
   return (
     <>
@@ -82,6 +94,7 @@ export default async function PaletteTagPage({ params }: { params: Promise<{ tag
         tips={tag.tips}
         faq={tag.faq}
         palettes={palettes}
+        sheet={sheet}
         related={getRelatedTags(tag.slug).map(chip)}
         allTags={getLibraryTags().filter((t) => t.slug !== tag.slug).map(chip)}
         breadcrumbs={[

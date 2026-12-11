@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Header } from "@/components/header";
 import { Breadcrumbs, Dots, Faq, SmallTitle, eyebrow, type Crumb } from "@/components/seo/page-ui";
+import { PaletteSheetFigure, type PaletteSheetFigureData } from "@/components/seo/palette-sheet-figure";
 import { SwatchStrip, useCopy } from "@/components/seo/swatch-strip";
 
 type Palette = { id: string; name: string; colors: string[]; href: string };
@@ -59,6 +60,7 @@ export function PaletteTagView({
   tips,
   faq,
   palettes,
+  sheet,
   related,
   allTags,
   breadcrumbs,
@@ -69,6 +71,8 @@ export function PaletteTagView({
   tips: string;
   faq: { question: string; answer: string }[];
   palettes: Palette[];
+  /** The prerendered PNG of the first palettes, with Save to Pinterest. */
+  sheet?: PaletteSheetFigureData;
   related: TagChip[];
   allTags: TagChip[];
   breadcrumbs: Crumb[];
@@ -96,6 +100,8 @@ export function PaletteTagView({
             <TagChips tags={related} />
           </div>
         )}
+        {/* Near the top: with 20+ palettes below, a figure after the grid would rarely be seen. */}
+        {sheet && <PaletteSheetFigure sheet={sheet} className="mt-8 max-w-2xl" />}
       </section>
 
       {/* ── Palettes ── */}

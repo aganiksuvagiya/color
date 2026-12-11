@@ -10,6 +10,7 @@ import { CopyHexButton } from "@/components/seo/copy-hex-button";
 import { IndustryPaletteCard } from "@/components/seo/industry-palette-card";
 import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
 import { PairColorBlindSection } from "@/components/seo/pair-colorblind-section";
+import { PaletteSheetFigure, type PaletteSheetFigureData } from "@/components/seo/palette-sheet-figure";
 import { Breadcrumbs, Faq, SmallTitle, eyebrow } from "@/components/seo/page-ui";
 import { Header } from "@/components/header";
 import { colorPageHref, isIndexableColorHref } from "@/lib/seo/indexable-colors";
@@ -137,7 +138,7 @@ export function ContentPageView({
   /** YYYY-MM-DD of the last real content change; shown only when known. */
   updated?: string;
   /** The prerendered PNG of this page's palettes (industry and combination pages). */
-  paletteSheet?: { src: string; alt: string; count: number };
+  paletteSheet?: PaletteSheetFigureData;
   /** Color-combination pages: how the pair and its palettes look with color blindness. */
   colorBlindCheck?: PairColorBlindCheck;
 }) {
@@ -290,21 +291,7 @@ export function ContentPageView({
                     </div>
                   ))}
                 </div>
-                {paletteSheet && (
-                  <figure className="mt-8 flex items-center gap-5 rounded-2xl p-4 ring-1 ring-black/[0.07] sm:gap-6 sm:p-5">
-                    <a href={paletteSheet.src} className="shrink-0">
-                      {/* A prerendered PNG; next/image would only resize it on the Worker. */}
-                      <img src={paletteSheet.src} alt={paletteSheet.alt} width={1000} height={1500} loading="lazy" decoding="async" className="h-auto w-24 rounded-lg ring-1 ring-black/[0.07] sm:w-32" />
-                    </a>
-                    <figcaption className="min-w-0">
-                      <p className="text-[15px] font-semibold">{paletteSheet.count === 1 ? "This palette" : `All ${paletteSheet.count} palettes`} in one image</p>
-                      <p className="mt-1 text-[14px] leading-6 text-[#1c1712]/60">Every swatch is labeled with its hex code, so you can save it, pin it or drop it into a mood board.</p>
-                      <a href={paletteSheet.src} download={`hueflow-${entry.slug}-palettes.png`} className="mt-2 inline-block text-[14px] font-semibold text-[#c2410c] underline-offset-4 hover:underline">
-                        Download PNG
-                      </a>
-                    </figcaption>
-                  </figure>
-                )}
+                {paletteSheet && <PaletteSheetFigure sheet={paletteSheet} className="mt-8" />}
               </div>
             )}
 

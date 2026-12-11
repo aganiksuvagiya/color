@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 
 import { getContrastRatio } from "@/lib/accessibility";
-import type { ReadyPalette } from "@/lib/seo/content";
 import { loadOgFonts, ogAccent, ogInk } from "@/components/seo/og-frame";
+import { paletteSheetMax, type SheetPalette } from "@/lib/seo/palette-sheets";
 import { siteConfig } from "@/lib/seo/site-config";
 
-// A tall image of every palette on a page, each swatch labeled with its hex code. It's shown
-// on industry and color-combination pages for people to save or pin, and gives image search
-// something to index. 2:3 is the shape Pinterest shows best. Prerendered at build time.
+// A tall image of a page's palettes, each swatch labeled with its hex code. It's shown on
+// industry, color-combination and /color-palettes/<tag> pages for people to save or pin, and
+// gives image search something to index. 2:3 is the shape Pinterest shows best. Prerendered
+// at build time.
 
 export const paletteSheetSize = { width: 1000, height: 1500 };
 
@@ -30,11 +31,11 @@ export async function renderPaletteSheet({
 }: {
   eyebrow: string;
   title: string;
-  palettes: ReadyPalette[];
+  palettes: SheetPalette[];
   path: string;
 }) {
   const { headline, subline } = splitTitle(title);
-  const shown = palettes.slice(0, 6);
+  const shown = palettes.slice(0, paletteSheetMax);
 
   return new ImageResponse(
     (
