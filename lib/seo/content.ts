@@ -7223,9 +7223,9 @@ export const hubs: HubPage[] = [
     slug: "color-meanings",
     path: "/color-meanings",
     title: "Color Meanings",
-    description: "Color psychology pages explaining what each color communicates to customers and users.",
+    description: "What each color stands for and how it got that meaning, from lucky red in China to the teal ribbon.",
     answer:
-      "Users often begin with emotional intent - trust, urgency, luxury, growth - before they search for palettes or specific tools. Color meaning pages meet them at that earlier stage with clear, useful answers.",
+      "Blue suggests calm and trust, red energy and danger, green nature and health, and black elegance or mourning. Place changes the meaning: white is for weddings in the West, but it's the traditional color of mourning in China and Korea.",
     goals: ["Understand what each color signals", "Compare psychology across colors", "Connect meaning to brand decisions"],
     featuredLinks: colorMeaningEntries.map((entry) => ({ title: entry.title, href: `/color-meanings/${entry.slug}`, paletteColors: entry.paletteColors })),
     faq: {
@@ -7377,9 +7377,9 @@ export const hubs: HubPage[] = [
     slug: "css-colors",
     path: "/css-colors",
     title: "CSS Colors",
-    description: "CSS color guides for variables, tokens, theming, and scalable design-system implementation.",
+    description: "Named CSS colors in five families: blue, green, purple, orange, and black with the grays. Each guide has the hex codes and shows which names are readable as text on white.",
     answer:
-      "CSS color pages target developers who want implementation guidance - from named color values and variables to full theming systems and token architecture.",
+      "A CSS color name is shorthand for a fixed hex code: navy is #000080 and orange is #FFA500. You can use one anywhere a color value goes. On a bigger site, keep your colors in custom properties such as --color-primary, so you can change one without editing every component.",
     goals: ["Get implementation-ready CSS", "Learn variables and theming patterns", "Build a scalable token system"],
     featuredLinks: cssColorEntries.map((entry) => ({ title: entry.title, href: `/css-colors/${entry.slug}` })),
   },
@@ -7421,9 +7421,9 @@ export const hubs: HubPage[] = [
     slug: "comparisons",
     path: "/comparisons",
     title: "Comparisons",
-    description: "Comparison pages that help searchers choose between colors, categories, and brand strategies.",
+    description: "Blue or green, gradient or solid, warm or cool, HueFlow or Coolors: the options side by side, and when each one makes sense.",
     answer:
-      "Comparison pages help designers and developers make confident decisions by mapping tradeoffs clearly - when to use one color over another, what each communicates, and where each performs best.",
+      "Start with the job. For trust, blue is the safest pick: in a 2003 survey of 232 people, 34% chose it and 11% chose green. For a button, use a color nothing else on the page has and check that its label is readable. Keep solid color behind pricing and checkout, and save gradients for the hero.",
     goals: ["Compare options side by side", "See clear tradeoffs, not just opinions", "Decide with confidence"],
     featuredLinks: [
       ...comparisons.map((entry) => ({ title: entry.title, href: `/comparisons/${entry.slug}` })),
