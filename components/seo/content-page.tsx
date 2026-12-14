@@ -160,6 +160,9 @@ export function ContentPageView({
       ]
     : [];
 
+  // Pages with hexVariants list each code's values in the cards at the top instead.
+  const showQuickFacts = entry.quickFacts.length > 0 && !variants;
+
   // Links to noindexed template color pages are left out (2026-12-09).
   const relatedLinks = entry.relatedLinks.filter((link) => isIndexableColorHref(link.href));
   const groupedLinks = relatedGroups
@@ -305,12 +308,15 @@ export function ContentPageView({
               </div>
             )}
 
+            {(entry.keyTakeaways.length > 0 || showQuickFacts) && (
             <div className={block}>
-              <h2 className={h2}>Key Takeaways</h2>
-              <div className="mt-5">
-                <Bullets items={entry.keyTakeaways} />
-              </div>
-              {entry.quickFacts.length > 0 && !variants && (
+              <h2 className={h2}>{entry.keyTakeaways.length > 0 ? "Key Takeaways" : "Quick Facts"}</h2>
+              {entry.keyTakeaways.length > 0 && (
+                <div className="mt-5">
+                  <Bullets items={entry.keyTakeaways} />
+                </div>
+              )}
+              {showQuickFacts && (
                 <dl className="mt-7 grid gap-x-8 gap-y-1 rounded-2xl p-5 ring-1 ring-black/[0.07] sm:grid-cols-2">
                   {entry.quickFacts.map((fact) => (
                     <div key={fact.label} className="flex items-baseline gap-2 border-b border-black/[0.05] py-2 text-[14px] last:border-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-0">
@@ -321,15 +327,50 @@ export function ContentPageView({
                 </dl>
               )}
             </div>
+            )}
 
-            {!entry.authoredOnly && (
+            {entry.dataTable && (
+              <div className={block}>
+                <h2 className={h2}>{entry.dataTable.title}</h2>
+                {entry.dataTable.intro && <p className="mt-2 text-[15px] leading-7 text-[#1c1712]/60">{entry.dataTable.intro}</p>}
+                <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-black/[0.07]">
+                  <table className="w-full min-w-[560px] text-left">
+                    <thead>
+                      <tr className="border-b border-black/[0.07] bg-[#fafafa]">
+                        {entry.dataTable.columns.map((column) => (
+                          <th key={column} scope="col" className="px-4 py-3 text-[12px] font-semibold text-[#1c1712]/60">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/[0.06]">
+                      {entry.dataTable.rows.map(({ hex, cells: [first, ...rest] }) => (
+                        <tr key={first}>
+                          <th scope="row" className="px-4 py-3 text-[14px] font-semibold">
+                            <span className="flex items-center gap-2.5">
+                              {hex && <span className="h-5 w-5 shrink-0 rounded-full ring-1 ring-inset ring-black/15" style={{ backgroundColor: hex }} aria-hidden="true" />}
+                              {first}
+                            </span>
+                          </th>
+                          {rest.map((cell, i) => (
+                            <td key={i} className="px-4 py-3 text-[14px] tabular-nums text-[#1c1712]/65">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {entry.dataTable.note && <p className="mt-3 text-[14px] leading-6 text-[#1c1712]/60">{entry.dataTable.note}</p>}
+              </div>
+            )}
+
+            {entry.expertSummary && !entry.authoredOnly && (
             <div className={block}>
               <h2 className={h2}>{entry.expertSummary.title}</h2>
               <p className={`${body} mt-4`}>{entry.expertSummary.body}</p>
             </div>
             )}
 
-            {!entry.authoredOnly && (
+            {entry.definitions.length > 0 && !entry.authoredOnly && (
             <div className={block}>
               <h2 className={h2}>Core Definitions</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -343,7 +384,7 @@ export function ContentPageView({
             </div>
             )}
 
-            {!entry.authoredOnly && (
+            {entry.prosCons && !entry.authoredOnly && (
             <div className={block}>
               <h2 className={h2}>Pros &amp; Cons</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2">

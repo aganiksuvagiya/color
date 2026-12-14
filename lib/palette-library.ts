@@ -314,6 +314,8 @@ function slugify(name: string) {
 
 /** Which of the 12 color families a single hex belongs to. */
 export function colorFamily(hex: string): string {
+  // CSS brown has a pure red hue (0), so no hue rule can tell it from a dark red.
+  if (hex.toUpperCase() === "#A52A2A") return "brown";
   const { h, s, l } = hexToHsl(hex);
   if (l >= 94 || (l >= 88 && s < 60)) return "white";
   if (l <= 12) return "black";
@@ -326,7 +328,8 @@ export function colorFamily(hex: string): string {
   if (h < 160) return "green";
   if (h < 195) return "teal";
   if (h < 255) return "blue";
-  if (h < 290) return "purple";
+  // Dark magenta hues read as purple, not pink - CSS purple itself (#800080) has hue 300.
+  if (h < 290 || (h < 320 && l < 40)) return "purple";
   return "pink";
 }
 

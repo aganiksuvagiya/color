@@ -82,6 +82,18 @@ export const contentUpdatedOn: Record<string, string> = {
   "/tools/text-to-color-palette": "2026-12-09",
   // Per-color CSS keyword lists and contrast added (2026-12-09).
   ...Object.fromEntries(["blue", "green", "purple", "orange", "black"].map((slug) => [`/css-colors/${slug}`, "2026-12-09"])),
+  // Cut-off answers restored in full; pink, brown and purple described as their own family.
+  ...Object.fromEntries(
+    [
+      "/comparisons/hueflow-vs-coolors", "/explainers/why-gym-brands-go-black-and-orange", "/explainers/why-blue-and-orange-works",
+      ...["healthcare", "restaurant", "real-estate", "fitness", "education", "law-firm", "dental", "coffee-shop"].map((name) => `/best-colors-for/${name}-websites`),
+      "/colors/pink", "/colors/brown", "/colors/purple", "/css-colors/purple",
+    ].map((path) => [path, "2026-12-14"]),
+  ),
+  // Short pages rewritten with computed contrast tables and cited sources.
+  ...Object.fromEntries(
+    ["/brand-colors/stripe", "/faqs/trust-colors", "/faqs/cta-colors", "/accessibility/color-contrast", "/accessibility/accessible-success-states"].map((path) => [path, "2026-12-14"]),
+  ),
 };
 
 /** The page's last real content update, or undefined when we don't know one. */

@@ -56,6 +56,15 @@ type ComparisonRow = {
   watchouts: string;
 };
 
+/** A table of real values (survey results, contrast ratios). A row's hex is drawn as a swatch before its first cell. */
+export type DataTable = {
+  title: string;
+  intro?: string;
+  columns: string[];
+  rows: { hex?: string; cells: string[] }[];
+  note?: string;
+};
+
 type QuickFact = {
   label: string;
   value: string;
@@ -128,6 +137,7 @@ export type ContentEntry = {
   faq: FaqItem[];
   examples?: ExampleItem[];
   comparisonRows?: ComparisonRow[];
+  dataTable?: DataTable;
   relatedLinks: LinkItem[];
   keyTakeaways?: string[];
   quickFacts?: QuickFact[];
@@ -165,6 +175,9 @@ export type HubPage = {
   goals: string[];
   featuredLinks: LinkItem[];
 };
+
+// Contrast figures in data tables are computed from the hex codes, so the two can't disagree.
+const ratio = (a: string, b: string) => `${getContrastRatio(a, b).toFixed(2)}:1`;
 
 const colors: ContentEntry[] = [
   {
@@ -492,7 +505,7 @@ const colors: ContentEntry[] = [
     sections: [
       { title: "Gray in UI systems", body: "Most design systems use 9–11 shades of gray for backgrounds, cards, borders, placeholder text, and disabled states. A consistent gray scale prevents visual noise and creates hierarchy without color." },
       { title: "Warm vs cool gray", body: "Warm grays (with a hint of beige or brown) feel editorial and human. Cool grays (with a blue or green tint) feel technical and structured, common in enterprise and developer tools." },
-      { title: "Gray and accessibility", body: "Mid-range gray text (#6B7280) fails WCAG AA on white. Always verify that body text, labels, and captions use dark enough gray values for the background." },
+      { title: "Gray and accessibility", body: "Mid-range gray text (#6B7280) passes WCAG AA on white at 4.83:1, but only just. On a light gray card (#F3F4F6) the same text drops to 4.39:1 and fails, and one step lighter, #9CA3AF, is only 2.54:1 even on white. Check captions, labels and placeholder text against the background they sit on, not just against white." },
     ],
     faq: [
       { question: "What is the best gray for web design?", answer: "Tailwind's slate and gray scales are widely used. For body text, #374151 or darker on white is usually WCAG-safe. For backgrounds, #F9FAFB or #F3F4F6 work well." },
@@ -1167,25 +1180,57 @@ const brandColorEntries: ContentEntry[] = [
   },
   {
     slug: "stripe",
-    title: "Stripe Brand Colors Analysis",
-    description: "A brand color breakdown of why Stripe's indigo-led system feels trustworthy, modern, and developer-friendly - and what other brands can actually take from it.",
+    title: "Stripe Brand Colors: #635BFF Blurple, #533AFD and Slate",
+    description:
+      "Stripe's brand colors in hex, RGB, HSL and CMYK: blurple #635BFF, the deeper #533AFD on stripe.com today and two dark blues, with contrast checks.",
+    authoredOnly: true,
+    hexVariants: [
+      { label: "Blurple", hex: "#635BFF", note: "The code most people mean by Stripe purple. It's still in the styles of Stripe's press page." },
+      { label: "Website violet", hex: "#533AFD", note: "The button and link color on stripe.com when we measured it on December 14, 2026." },
+      { label: "Slate", hex: "#0A2540", note: "The dark blue in the styles of Stripe's press page. The page names slate as a logo color but gives no code for it." },
+      { label: "Website navy", hex: "#061B31", note: "The heading, menu and logo color on stripe.com on the same date." },
+    ],
     answer:
-      "Stripe's color system works because it pairs a distinctive indigo base with polished neutrals and disciplined accent usage. The result feels modern and technical without losing financial credibility - the kind of balance most fintech and dev-tool brands are trying to hit.",
+      "Stripe's best-known brand color is blurple, #635BFF (RGB 99, 91, 255), paired with a dark slate blue, #0A2540. The website has since moved to deeper shades: on December 14, 2026 its buttons and links measured #533AFD and its headings #061B31. White text passes WCAG AA on both violets, at 4.70:1 and 6.19:1.",
     intent: "navigational",
-    keywords: ["stripe brand colors", "stripe color palette", "developer brand colors"],
+    keywords: ["stripe brand colors", "stripe color palette", "stripe color code", "stripe purple hex", "stripe brand color #635bff", "stripe logo color"],
     sections: [
-      { title: "Why it stands out", body: "The indigo hue creates recognition while the supporting neutrals keep the brand usable across documentation, product, and marketing." },
-      { title: "What brands can borrow", body: "Borrow the disciplined hierarchy, not just the hue. Strong systems separate brand color from UI status and utility color." },
-      { title: "Best-fit industries", body: "Developer tools, APIs, fintech, and modern infrastructure brands often benefit from similar logic." },
+      {
+        title: "Which Stripe purple should you copy?",
+        body: "It depends on what you're making. For a chart, a slide or an integration card where people should recognize Stripe, #635BFF is the code everyone knows. To match the current website, use #533AFD. For the logo, don't type in a hex code at all. Stripe's press page offers the wordmark in three colors, slate and blurple for light backgrounds and white for dark ones, and asks people not to use any others. It doesn't print hex codes there, so download the logo files instead of recoloring one.",
+      },
+      {
+        title: "What the deeper violet changes",
+        body: "Both violets carry white button text, but #635BFF does it with little room: 4.70:1 against a minimum of 4.5:1. #533AFD reaches 6.19:1. The gap matters more for links on tinted sections. On #F6F9FC, a very pale blue-gray, #635BFF text drops to 4.45:1 and misses AA, while #533AFD holds 5.86:1. We don't know whether contrast was the reason for the change, but if you use the old blurple for small text, keep it on pure white.",
+      },
+      {
+        title: "Neither violet works as text on the dark blue",
+        body: "The two halves of the palette look good side by side, but not as text and background. #635BFF on #0A2540 is 3.31:1 and #533AFD on #061B31 is 2.81:1, so a violet link in a dark footer is hard to read. Use a lighter tint there. Stripe's own stylesheet includes #9A9AFE, which reaches 6.97:1 on #061B31.",
+      },
+      {
+        title: "The part worth borrowing",
+        body: "In 2019 Stripe published how it rebuilt the colors in its products. An audit had found that none of its default colors for small text, apart from black, met the 4.5:1 minimum. Darkening them one by one made everything muddy, so they built a tool around CIELAB, a color space where equal steps look equal to the eye. In the new scales, any two colors at least five levels apart have enough contrast for small text, and four levels is enough for icons and large text. That rule is more useful to copy than the hue, and it works for a green or orange brand just as well.",
+      },
     ],
     faq: [
-      { question: "Why does Stripe use purple-blue colors?", answer: "The hue helps Stripe feel modern and distinctive while staying close enough to blue to preserve trust." },
-      { question: "Can SaaS brands copy Stripe colors?", answer: "They can borrow the structure, but exact imitation weakens differentiation." },
+      { question: "What is the hex code for Stripe purple?", answer: "#635BFF, often called blurple. In RGB it's 99, 91, 255. Buttons and links on stripe.com now use a deeper violet, #533AFD (RGB 83, 58, 253)." },
+      { question: "Is Stripe's color blue or purple?", answer: "It's closer to blue than it looks. #635BFF has a hue of 243 degrees, and pure blue is 240. The name blurple, blue plus purple, fits. The website's #533AFD sits a little further toward purple, at 248 degrees." },
+      { question: "What color is the Stripe logo?", answer: "Slate or blurple on light backgrounds and white on dark ones. Those are the only three colors Stripe's press page allows for the wordmark." },
+      { question: "Can I use a similar purple for my own brand?", answer: "Blue-violets are common in software, so the hue alone won't stand out. Copying it next to the same navy, gradients and layout makes a product look like a Stripe clone. Stripe's logos and other marks are covered by its Marks Usage Agreement." },
+    ],
+    sources: [
+      { title: "Stripe: press information and media assets", href: "https://stripe.com/newsroom/information" },
+      { title: "Stripe blog: Designing accessible color systems (2019)", href: "https://stripe.com/blog/accessible-color-systems" },
     ],
     relatedLinks: [
-      { title: "SaaS brand colors", href: "/brand-colors/saas" },
-      { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
+      { title: "Fintech brand colors", href: "/best-colors-for/fintech-brands" },
+      { title: "SaaS color palettes", href: "/best-colors-for/saas-websites" },
+      { title: "Indigo color codes", href: "/colors/indigo" },
+      { title: "Violet color codes", href: "/colors/violet" },
+      { title: "Shades of purple", href: "/shades-of-purple" },
+      { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
+      { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
+      { title: "Website color extractor", href: "/tools/website-color-extractor" },
     ],
   },
 ];
@@ -3528,50 +3573,143 @@ const combinations: ContentEntry[] = [
 const accessibilityEntries: ContentEntry[] = [
   {
     slug: "color-contrast",
-    title: "Color Contrast Accessibility Guide",
-    description: "A practical guide to WCAG contrast, readable UI color systems, and accessible text/background pairings.",
+    title: "Color Contrast Guide: WCAG Ratios and Exact Cutoffs",
+    description:
+      "The contrast ratio each part of a page needs under WCAG 2.2, the lightest gray that passes on white, and how to fix a color pair that fails.",
+    authoredOnly: true,
     answer:
-      "Accessible color systems start with contrast, not aesthetics. For most body text, aim for at least WCAG AA contrast and test every critical UI state, especially buttons, alerts, and form feedback.",
+      "Normal text needs a contrast ratio of at least 4.5:1 against its background under WCAG AA. Large text, icons and the borders that mark a form field need 3:1. On a white page that makes #767676 the lightest gray you can use for body text, at 4.54:1, and #949494 the lightest for large text and icons, at 3.03:1.",
     intent: "informational",
-    keywords: ["wcag color contrast", "accessible colors", "website contrast guide"],
+    keywords: ["wcag color contrast", "color contrast guide", "accessible color contrast", "minimum contrast ratio", "lightest gray on white accessible", "4.5:1 contrast"],
+    dataTable: {
+      title: "What needs which ratio",
+      intro: "From WCAG 2.2, success criteria 1.4.3 (text), 1.4.6 (enhanced) and 1.4.11 (non-text).",
+      columns: ["Part of the page", "AA", "AAA"],
+      rows: [
+        { cells: ["Body text, labels, links, button text", "4.5:1", "7:1"] },
+        { cells: ["Large text: 24px, or about 18.5px bold, and up", "3:1", "4.5:1"] },
+        { cells: ["Placeholder text and text shown on hover", "4.5:1", "7:1"] },
+        { cells: ["Icons and chart parts people need to understand", "3:1", "No stricter level"] },
+        { cells: ["Field borders, checkboxes, focus rings", "3:1", "No stricter level"] },
+        { cells: ["Disabled controls, decoration, logos", "No minimum", "No minimum"] },
+      ],
+    },
     sections: [
-      { title: "Core rule", body: "Test text against every background it appears on instead of assuming a single brand color is safe everywhere." },
-      { title: "High-risk areas", body: "Buttons, links, disabled states, validation messages, and gradient overlays fail most often." },
-      { title: "System thinking", body: "Build accessible scales from the start so teams are not patching contrast problems page by page." },
+      {
+        title: "Where the cutoffs fall on white",
+        body: "The line is sharper than the eye suggests. #767676 on white is 4.54:1 and passes, while #777777, one step lighter, is 4.48:1 and fails. For large text and icons the last gray that passes is #949494. For AAA body text it's #595959, at 7.00:1. WCAG says not to round, so 4.48 is a fail even if your tool shows 4.5. The basic CSS colors on white are a mixed group: blue is 8.59:1, green (#008000) 5.14:1, red just 4.00:1, orange 1.97:1 and yellow 1.07:1.",
+      },
+      {
+        title: "The background counts as much as the text",
+        body: "Most failures come from a gray that was checked on white and then used somewhere else. #6B7280, a common gray for captions, is 4.83:1 on white. On a #F3F4F6 card it's 4.39:1, and on a #E5E7EB table header it's 3.90:1. The fix is to check your muted text on the darkest of your light backgrounds. #4B5563 still has 6.10:1 on #E5E7EB, so it's safe on all three.",
+      },
+      {
+        title: "How the ratio is worked out",
+        body: "Each color gets a relative luminance between 0 (black) and 1 (white). Green counts for about 72% of it, red for 21% and blue for 7%, which is why yellow looks so bright and blue so dark. The ratio is (lighter + 0.05) / (darker + 0.05). That runs from 1:1, when both colors are the same, to 21:1 for black on white. Swapping text and background doesn't change the number, and hue isn't part of it, so a red and a green of the same brightness can sit near 1:1.",
+      },
+      {
+        title: "Text on gradients and photos",
+        body: "There's no average to check. Find the worst point behind the text. For white text that's the lightest spot: on a gradient from #6366F1 to #FDBA74, white goes from 4.47:1 at one end to 1.69:1 at the other. Put a dark overlay between the image and the text, or give the text a solid panel, until the worst point passes.",
+      },
+      {
+        title: "Fixing a pair that fails",
+        body: "Keep the hue and change the lightness. Text on a light page gets darker, text on a dark page gets lighter. One step on a Tailwind-style scale is often enough: #3B82F6 is 3.68:1 on white and the next step, #2563EB, is 5.17:1. If the color has to stay as it is, because it's a brand color, use it for large headings, borders and shapes, and set the small text in near-black. Low-contrast text is the most common problem WebAIM finds: its 2026 scan of one million home pages found it on 83.9% of them, about 34 times per page.",
+      },
     ],
     faq: [
-      { question: "What contrast ratio should websites use?", answer: "WCAG AA requires at least 4.5:1 for normal text and 3:1 for larger text." },
-      { question: "Do gradients affect contrast?", answer: "Yes, because different parts of a gradient can produce very different contrast outcomes." },
+      { question: "What is a good contrast ratio for text?", answer: "At least 4.5:1 for normal text and 3:1 for large text, which is WCAG AA. For long reading, aim for 7:1 or more. Near-black #111827 on white is 17.74:1." },
+      { question: "What is the lightest gray that passes on white?", answer: "#767676 for normal text (4.54:1) and #949494 for large text and icons (3.03:1). On any background darker than white, you need a darker gray." },
+      { question: "Does 4.48:1 count as 4.5:1?", answer: "No. The W3C says the computed value shouldn't be rounded, and gives 4.499:1 as an example that doesn't meet 4.5:1." },
+      { question: "Do links need extra contrast?", answer: "Link text needs 4.5:1 against the background like any other text. If color is the only thing that sets a link apart from the words around it, it also needs 3:1 against those words. An underline avoids the second check." },
+      { question: "Is high contrast enough to make colors accessible?", answer: "No. Contrast helps people read, but someone who can't tell red from green still needs a word or an icon next to the color. That's a separate rule, 1.4.1 Use of Color." },
+    ],
+    sources: [
+      { title: "W3C: Understanding WCAG 2.2, Contrast (Minimum)", href: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
+      { title: "W3C: Understanding WCAG 2.2, Non-text Contrast", href: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" },
+      { title: "W3C: Understanding WCAG 2.2, Use of Color", href: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" },
+      { title: "The WebAIM Million, 2026", href: "https://webaim.org/projects/million/" },
     ],
     relatedLinks: [
-      { title: "Blue accessibility example", href: "/colors/blue" },
-      { title: "Accessible Tailwind colors", href: "/tailwind/blue" },
-      { title: "CSS color accessibility", href: "/css-colors/black" },
-      { title: "Color palettes for color-blind users", href: "/guides/color-blind-friendly-design" },
+      { title: "Contrast checker", href: "/tools/contrast" },
+      { title: "Contrast fixer", href: "/tools/contrast-fixer" },
+      { title: "Accessible green and success colors", href: "/accessibility/accessible-success-states" },
+      { title: "Palettes for color-blind users", href: "/guides/color-blind-friendly-design" },
+      { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
+      { title: "CTA button colors", href: "/faqs/cta-colors" },
+      { title: "Shades of gray", href: "/shades-of-gray" },
+      { title: "Tailwind gray", href: "/tailwind/gray" },
+      { title: "Colorblind simulator", href: "/tools/colorblind-simulator" },
     ],
   },
   {
     slug: "accessible-success-states",
-    title: "Accessible Success State Colors",
-    description: "How to use green and supporting cues without excluding users with low vision or color-vision differences.",
+    title: "Accessible Green: Success Colors That Pass WCAG",
+    description:
+      "Most bright success greens fail as text on white. 12 greens from Tailwind, Bootstrap, Apple and Material, checked on white, tinted and dark backgrounds.",
     answer:
-      "Accessible success states should never rely on green alone. Pair the color with icons, labels, and sufficient contrast so users can identify success even if hue perception is limited.",
+      "For green text on a white or pale green background, use #15803D or darker: it's 5.02:1 on white and 4.57:1 on the #DCFCE7 tint, so it passes WCAG AA on both. Popular success greens such as #22C55E (2.28:1) and #28A745 (3.13:1) don't. Whatever green you pick, add a word or an icon, because red and green can look alike to color-blind readers.",
     intent: "informational",
-    keywords: ["accessible success color", "green accessibility", "wcag status colors"],
+    keywords: ["accessible green", "accessible success color", "wcag green", "success color hex", "accessible green on white", "wcag status colors"],
+    keyTakeaways: [
+      "On light backgrounds, use #15803D, #047857 or #166534 for green text.",
+      "On dark backgrounds, go the other way: #4ADE80 is 10.25:1 on #0F172A.",
+      "For icons and large text on white, #16A34A (3.30:1) still looks bright and passes the 3:1 minimum.",
+      "Write the status out. Color alone fails WCAG 1.4.1.",
+    ],
+    dataTable: {
+      title: "12 greens, measured",
+      intro: "Contrast of each green as text. Normal text needs 4.5:1, icons and large text 3:1.",
+      columns: ["Green", "On white", "On tint #DCFCE7", "On dark #0F172A"],
+      rows: ([
+        ["Tailwind 400", "#4ADE80"], ["Apple system green", "#34C759"], ["Tailwind 500", "#22C55E"], ["Material green 500", "#4CAF50"],
+        ["Bootstrap 4 success", "#28A745"], ["Tailwind 600", "#16A34A"], ["Tailwind emerald 600", "#059669"], ["Bootstrap 5 success", "#198754"],
+        ["Tailwind 700", "#15803D"], ["CSS green", "#008000"], ["Tailwind emerald 700", "#047857"], ["Tailwind 800", "#166534"],
+      ] as const).map(([name, hex]) => ({
+        hex,
+        cells: [`${name} ${hex}`, ratio(hex, "#FFFFFF"), ratio(hex, "#DCFCE7"), ratio(hex, "#0F172A")],
+      })),
+      note: "Bootstrap 5's green is the close call: 4.53:1 on white, but 4.13:1 on a pale green tint.",
+    },
     sections: [
-      { title: "Use multiple signals", body: "Add check icons, status labels, borders, and text reinforcement so success is not just a hue change." },
-      { title: "Choose deeper greens", body: "Mid and dark greens usually perform better for text and controls than very light mint shades." },
-      { title: "Test in context", body: "Status components often fail when placed on tinted cards, subtle alerts, or gradient backgrounds." },
+      {
+        title: "Why success and error look alike to some people",
+        body: "We ran a typical pair, success #16A34A and error #DC2626, through the same simulation as our colorblind simulator. With full red-blindness they turn into a mustard (#A49442) and a dark olive (#635923). With full green-blindness they become #958951 and #8F801B, two nearly identical olives. The color difference drops from 122 to 21, and under 20 we treat two colors as hard to tell apart. Moving the green toward teal helps: #0F766E against the same red keeps a difference of 60 with green-blindness and 33 with red-blindness.",
+      },
+      {
+        title: "Say it, don't just color it",
+        body: "WCAG 1.4.1 says color can't be the only way information is given. 'Payment received' in green text meets that because the words carry the message. A green dot next to an order number doesn't. A check mark helps, as long as the error state has a different shape and not the same circle in red. For a message that appears without a page reload, put role=\"status\" on its container so screen readers announce it.",
+      },
+      {
+        title: "Dark mode flips the scale",
+        body: "The greens that pass on white fail on a dark screen. #15803D on #0F172A is 3.56:1 and #166534 is 2.50:1. Use the light end there: #4ADE80 reaches 10.25:1 and #34D399 9.29:1. Keep two success colors in your design tokens, one for each theme.",
+      },
+    ],
+    examples: [
+      { title: "Toast or banner", body: "Background #F0FDF4, text #166534 (6.81:1), a check icon in #15803D (4.79:1) and a sentence that says what happened." },
+      { title: "Badge in a table", body: "Background #DCFCE7, text #15803D (4.57:1), with the word Paid or Active inside. Don't use #16A34A for the text: it's 3.00:1 here." },
+      { title: "Message under a form field", body: "#15803D text on white (5.02:1) with a check mark before it. Keep the field's label visible so the message isn't the only clue." },
+      { title: "Confirm button", body: "White text on #15803D (5.02:1). White on #22C55E is 2.28:1, and that bright green needs a dark label instead." },
     ],
     faq: [
-      { question: "Can green be accessible?", answer: "Yes, if the shade has enough contrast and the state is supported by labels or icons." },
-      { question: "What is the best success color?", answer: "There is no single best success color, but deeper greens and teals tend to be the most usable." },
+      { question: "What is the most accessible green?", answer: "On white, the darker the better: #166534 is 7.13:1 and passes AAA. #15803D (5.02:1) is the brightest of the common greens that passes AA on white and on a pale green tint." },
+      { question: "Is green text on a white background accessible?", answer: "Only dark green. #15803D, #008000 and #047857 pass. Lime, mint and the bright greens used in most app icons don't." },
+      { question: "What green should I use on a dark background?", answer: "A light one, such as #4ADE80 or #34D399. Both are above 9:1 on #0F172A." },
+      { question: "Can I use blue for success instead of green?", answer: "You can, and blue stays easy to tell from red with all three types of color blindness. Most people expect blue to mean information, though, so it needs a clear label." },
+    ],
+    sources: [
+      { title: "W3C: Understanding WCAG 2.2, Use of Color", href: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" },
+      { title: "W3C: Understanding WCAG 2.2, Contrast (Minimum)", href: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
+      { title: "W3C: Understanding WCAG 2.2, Status Messages", href: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" },
     ],
     relatedLinks: [
-      { title: "Green color page", href: "/colors/green" },
-      { title: "Contrast guide", href: "/accessibility/color-contrast" },
-      { title: "Fintech palette", href: "/palettes/fintech-growth-grid" },
-      { title: "Color palettes for color-blind users", href: "/guides/color-blind-friendly-design" },
+      { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
+      { title: "Palettes for color-blind users", href: "/guides/color-blind-friendly-design" },
+      { title: "Colorblind simulator", href: "/tools/colorblind-simulator" },
+      { title: "Contrast checker", href: "/tools/contrast" },
+      { title: "Shades of green", href: "/shades-of-green" },
+      { title: "Tailwind green", href: "/tailwind/green" },
+      { title: "Red and green together", href: "/color-combinations/green-and-red" },
+      { title: "SaaS product UI color guide", href: "/guides/saas-product-ui-color-guide" },
     ],
   },
 ];
@@ -3585,7 +3723,9 @@ const CSS_COLOR_SLUGS = new Set(["blue", "green", "purple", "orange", "black"]);
 // color and not a hex code), so skip generating links to those routes for them.
 const NO_COLOR_PAGE_SLUGS = new Set(["slate", "sky"]);
 
-const tailwindEntries: ContentEntry[] = ["blue", "green", "purple", "orange", "black", "red", "yellow", "gray", "slate", "indigo", "sky", "pink", "teal"].map((color) => ({
+export const tailwindColorSlugs = ["blue", "green", "purple", "orange", "black", "red", "yellow", "gray", "slate", "indigo", "sky", "pink", "teal"];
+
+const tailwindEntries: ContentEntry[] = tailwindColorSlugs.map((color) => ({
   slug: color,
   title: `Tailwind ${color[0].toUpperCase()}${color.slice(1)} Color Classes and Scale Guide`,
   description: `All Tailwind CSS ${color} color classes - 50 to 950 - with usage tips for UI components, accessible contrast, and design tokens.`,
@@ -7279,48 +7419,138 @@ const bestColorsFor: ContentEntry[] = [
 const faqs: ContentEntry[] = [
   {
     slug: "trust-colors",
-    title: "FAQ: What Color Improves Trust?",
-    description: "Quick answers about trust colors for websites, apps, financial brands, and healthcare companies.",
+    title: "What Color Represents Trust? Blue, With Survey Data",
+    description:
+      "Blue: 34% of people picked it for trust in one survey, ahead of white and green. See the numbers, the research on websites and which blues to use.",
+    authoredOnly: true,
     answer:
-      "Blue is usually the best color for trust because it feels stable, familiar, and low-risk. It is especially effective for SaaS, healthcare, finance, and professional services targeting US audiences.",
+      "Blue represents trust for more people than any other color. In a 2003 survey of 232 people, 34% picked blue for the word trust, 21% picked white and 11% green. Two out of three people chose something other than blue, so treat it as the safest default and not as a rule.",
     intent: "informational",
-    keywords: ["what color improves trust", "trust colors faq", "best trust color"],
+    keywords: ["what color represents trust", "trustworthy colors", "color of trust", "trust colors", "color psychology trust", "blue vs green trust"],
+    dataTable: {
+      title: "Which colors people link with trust",
+      intro: "Share of answers for each word in Joe Hallock's Colour Assignment survey, a student project at the University of Washington in 2003. It had 232 responses, 79% of them from the US.",
+      columns: ["Color", "Trust", "Security", "Reliability"],
+      rows: [
+        { hex: "#2563EB", cells: ["Blue", "34%", "28%", "43%"] },
+        { hex: "#FFFFFF", cells: ["White", "21%", "10%", "8%"] },
+        { hex: "#15803D", cells: ["Green", "11%", "12%", "4%"] },
+        { hex: "#7E22CE", cells: ["Purple", "8%", "4%", "4%"] },
+        { hex: "#FACC15", cells: ["Yellow", "7%", "4%", "1%"] },
+        { hex: "#DC2626", cells: ["Red", "6%", "9%", "3%"] },
+        { hex: "#111111", cells: ["Black", "4%", "16%", "24%"] },
+        { hex: "#78350F", cells: ["Brown", "4%", "8%", "6%"] },
+        { hex: "#9CA3AF", cells: ["Gray", "4%", "7%", "6%"] },
+        { hex: "#F97316", cells: ["Orange", "1%", "2%", "1%"] },
+      ],
+      note: "The survey asked about color names, so the swatches are only examples of each color.",
+    },
     sections: [
-      { title: "Short answer", body: "Blue is the strongest trust default, followed by teal and calm neutrals depending on the category." },
-      { title: "Where it works best", body: "It works best where users need confidence before signing up, booking, or purchasing." },
-      { title: "When it is not enough", body: "Bad layout, weak offer clarity, and poor contrast will still hurt conversions even with a trustworthy palette." },
+      {
+        title: "Trust, security and reliability aren't the same color",
+        body: "Blue leads for all three words, but second place changes. For trust it's white, for security and reliability it's black. That fits how the words are used: trust is about honesty and openness, reliability is about something that won't break. A clinic or a charity that wants to seem open can lean on white space with a blue accent. A lock maker or a hosting company can go darker, with navy and black, and still be using colors people link with being dependable.",
+      },
+      {
+        title: "Blue or green for trust?",
+        body: "Blue, if trust is the main thing you need to show. It beat green by about three to one in the survey, and a 2015 research review reports that people rated websites featuring blue as more trustworthy than ones featuring green. Green has other strengths: it's the usual color for success, money gained, health and the environment. Many finance and health sites use both, with blue for navigation and buttons and green only for good news, such as a completed payment. If your subject is gardening, recycling or organic food, green will look more natural than blue, and a color that fits the subject matters too.",
+      },
+      {
+        title: "How strong is the evidence?",
+        body: "Weaker than most articles suggest. The same review, by psychologist Andrew Elliot, lists studies that point the other way, calls research on color and behavior an early-stage field and warns that many experiments used too few people. The survey above is small, old and mostly American. So blue is a reasonable starting point, but no study shows that repainting a site blue makes people trust it. Clear prices, a real address and a page that works do more.",
+      },
+      {
+        title: "Blues that still work as text and buttons",
+        body: "Pale blue may look calm, but nobody can read it. On white, #60A5FA is 2.54:1 and #3B82F6 is 3.68:1, and both miss the 4.5:1 that WCAG AA asks for normal text. #2563EB passes at 5.17:1, #1D4ED8 at 6.70:1 and navy #1E3A8A at 10.36:1. If every competitor is already blue, teal #0F766E (5.47:1) stays close to it without looking the same.",
+      },
     ],
     faq: [
-      { question: "What color improves trust?", answer: "Blue is usually the strongest trust color across digital products and service brands." },
-      { question: "Is green trustworthy too?", answer: "Green can support trust, but it usually communicates growth or wellness more than institutional stability." },
+      { question: "What is the most trustworthy color?", answer: "Blue, in most surveys. In Hallock's 2003 survey it was the top answer for trust (34%), security (28%) and reliability (43%)." },
+      { question: "What color represents trust and honesty?", answer: "Blue first, then white. White was the second most common answer for trust in the same survey, at 21%, so a white page with a blue accent covers both." },
+      { question: "Is green a trustworthy color?", answer: "Somewhat. 11% of people picked green for trust, third after blue and white. It works best where it fits the subject, such as health, nature or money." },
+      { question: "Which colors look least trustworthy?", answer: "Orange came last for trust, with 1% of answers. That doesn't make an orange brand untrustworthy, but orange won't signal trust by itself, so let the words and the design do it." },
+      { question: "Why do banks use so much blue?", answer: "It's the color people most often link with trust, security and reliability, which is what a bank sells. It also means blue banks look alike, so newer finance brands often pick violet, green or black to stand out." },
+    ],
+    sources: [
+      { title: "Joe Hallock: Colour Assignment, associations (2003)", href: "https://joehallock.com/edu/COM498/associations.html" },
+      { title: "Andrew J. Elliot: Color and psychological functioning, Frontiers in Psychology (2015)", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383146/" },
     ],
     relatedLinks: [
-      { title: "Blue color meaning", href: "/colors/blue" },
-      { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
-      { title: "Blue vs green comparison", href: "/comparisons/blue-vs-green-for-trust" },
+      { title: "Blue color meaning", href: "/color-meanings/blue" },
+      { title: "Why blue sites don't always feel trustworthy", href: "/explainers/why-blue-builds-trust" },
+      { title: "Blue and green together", href: "/color-combinations/blue-and-green" },
+      { title: "Green color meaning", href: "/color-meanings/green" },
+      { title: "Finance color palettes", href: "/best-colors-for/finance-websites" },
+      { title: "Healthcare website colors", href: "/best-colors-for/healthcare-websites" },
+      { title: "Law firm website colors", href: "/best-colors-for/law-firm-websites" },
+      { title: "Shades of blue", href: "/shades-of-blue" },
     ],
   },
   {
     slug: "cta-colors",
-    title: "FAQ: What Is the Best CTA Color?",
-    description: "Fast answers about the best CTA colors for SaaS, ecommerce, and landing pages.",
+    title: "Best CTA Button Colors: 12 Options Checked for Contrast",
+    description:
+      "There is no single best CTA color, but some are easier to read. 12 button colors with hex codes, checked with white and dark labels against WCAG.",
+    authoredOnly: true,
     answer:
-      "There is no single best CTA color for every page. The best CTA color is the one that creates the strongest contrast, matches brand expectations, and stands apart from surrounding interface elements.",
+      "The best CTA color is one that nothing else on the page uses and that keeps its label readable. With white text, blue #2563EB (5.17:1), burnt orange #C2410C (5.18:1) and deep green #15803D (5.02:1) all pass WCAG AA. Bright orange and yellow can work too, but only with a dark label.",
     intent: "informational",
-    keywords: ["best cta color", "best button color", "cta color faq"],
+    keywords: ["best cta color", "best cta colors", "cta button color", "call to action colors", "best color for buy button", "yellow call to action button"],
+    dataTable: {
+      title: "12 button colors and the label each one needs",
+      intro: "Contrast of a white label and a dark #111827 label on each button. Normal-size button text needs at least 4.5:1.",
+      columns: ["Button", "White label", "Dark label", "Use"],
+      rows: ([
+        ["Burnt orange", "#C2410C"], ["Orange", "#F97316"], ["Amber", "#F59E0B"], ["Yellow", "#FACC15"],
+        ["Red", "#DC2626"], ["Bright red", "#EF4444"], ["Deep green", "#15803D"], ["Green", "#16A34A"],
+        ["Blue", "#2563EB"], ["Light blue", "#3B82F6"], ["Violet", "#8B5CF6"], ["Near-black", "#111827"],
+      ] as const).map(([name, hex]) => {
+        const white = getContrastRatio("#FFFFFF", hex) >= 4.5;
+        const dark = getContrastRatio("#111827", hex) >= 4.5;
+        return { hex, cells: [`${name} ${hex}`, ratio("#FFFFFF", hex), ratio("#111827", hex), white ? "White label" : dark ? "Dark label" : "Neither, go darker"] };
+      }),
+    },
     sections: [
-      { title: "Why there is no universal winner", body: "A button color works because of context and contrast, not because the hue is inherently better." },
-      { title: "Common winners", body: "Blue works well for trust-led products, while orange and red can increase attention in action-heavy funnels." },
-      { title: "What to test", body: "Test hierarchy, whitespace, copy, and surrounding color noise before concluding the CTA hue is the issue." },
+      {
+        title: "Choose by subtraction",
+        body: "List the colors already on the page: the header, the links, the illustrations, the product photos. Cross them off. What's left is your shortlist for the button. This is why the same orange button can jump out on a navy site and disappear on a food delivery site full of orange. If your brand color is everywhere, you have two options: give the button a different color, or use the brand color less in the rest of the page.",
+      },
+      {
+        title: "What the red and green button test really shows",
+        body: "HubSpot reports that changing a CTA button from green to red increased clicks by 21%. The number is often repeated as proof that red wins. It comes from a single test, and it counts clicks, not sales. On a page with a lot of green in it, a red button stands out for that reason alone, and on a red page the result could go the other way. Use it as a reason to test, not as a reason to paint your button red.",
+      },
+      {
+        title: "Yellow and orange need dark text",
+        body: "White on yellow #FACC15 is 1.53:1, which is close to invisible. With #111827 text the same button reaches 11.58:1. Orange #F97316 goes from 2.80:1 to 6.33:1. If your brand rules insist on a white label, darken the orange to #C2410C. Violet #8B5CF6 is the awkward one in the table: white and dark labels both land just under 4.5:1, so use #7C3AED with white text (5.70:1) instead.",
+      },
+      {
+        title: "One filled button per screen",
+        body: "Two filled buttons side by side ask the reader to choose before they've understood either. Fill the main one and make the second an outline or a plain text link. WCAG doesn't require a border around a button whose text already shows what it does, so a quiet second button is fine. Its text still needs 4.5:1.",
+      },
+      {
+        title: "Hover, focus and disabled",
+        body: "Make the hover color darker, not lighter. A #2563EB button that goes to #1D4ED8 improves to 6.70:1, but one that goes to #3B82F6 falls to 3.68:1 just as someone is about to click. The keyboard focus ring needs 3:1 against what's around it. Disabled buttons are exempt from the contrast rule, so if people keep asking why a button is gray, add a line of text that says what's missing.",
+      },
     ],
     faq: [
-      { question: "What is the best CTA color?", answer: "The best CTA color is the one with the strongest meaningful contrast and clearest fit for the page context." },
-      { question: "Does red always win?", answer: "No. Red can attract attention, but it can also feel too aggressive depending on the audience and offer." },
+      { question: "What is the best color for a buy button?", answer: "Any color the rest of the store doesn't use, with a label people can read. Burnt orange #C2410C, deep green #15803D and near-black #111827 all work with white text on a light page." },
+      { question: "Is a yellow call to action button a good idea?", answer: "Yes, with dark text. Black or near-black on #FACC15 is over 11:1. White text on yellow fails badly. A thin darker border also helps a yellow button show up on a white page, where the fill itself is only 1.53:1." },
+      { question: "Do red buttons convert better than green ones?", answer: "Not as a rule. The claim goes back to a single test by one company. What carries over to other pages is that a button should differ from what surrounds it." },
+      { question: "Should every CTA on a site be the same color?", answer: "Keep one color for the main action everywhere, so people learn what it means. Use an outline or a text link for the rest, and keep red for actions that delete something." },
+    ],
+    sources: [
+      { title: "HubSpot: A/B tests to run on your homepage, including the button color result", href: "https://blog.hubspot.com/marketing/ab-tests-run-homepage-list" },
+      { title: "W3C: Understanding WCAG 2.2, Contrast (Minimum)", href: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
+      { title: "W3C: Understanding WCAG 2.2, Non-text Contrast", href: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" },
     ],
     relatedLinks: [
-      { title: "Conversion color strategy", href: "/guides/conversion-color-strategy" },
-      { title: "Orange color page", href: "/colors/orange" },
       { title: "Best colors for ecommerce websites", href: "/best-colors-for/ecommerce-conversions" },
+      { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" },
+      { title: "Does color affect buying decisions?", href: "/explainers/how-color-psychology-affects-buyers" },
+      { title: "SaaS color palettes", href: "/best-colors-for/saas-websites" },
+      { title: "Shades of orange", href: "/shades-of-orange" },
+      { title: "Contrast checker", href: "/tools/contrast" },
+      { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
+      { title: "Email marketing colors", href: "/guides/email-marketing-color-psychology" },
     ],
   },
   {
@@ -7888,106 +8118,13 @@ export type ResolvedContentEntry = ContentEntry & {
   keyTakeaways: string[];
   quickFacts: QuickFact[];
   definitions: DefinitionItem[];
-  prosCons: ProsCons;
-  expertSummary: ExpertSummary;
   entityRelations: EntityRelation[];
   aiSections: AiSection[];
   citationBlocks: string[];
 };
 
-function toTitleCase(value: string) {
-  return value
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-function wordCount(value: string) {
-  return value.trim().split(/\s+/).filter(Boolean).length;
-}
-
-function normalizeAnswer(entry: ContentEntry) {
-  const answer = entry.answer.trim();
-  const words = wordCount(answer);
-
-  if (words >= 40 && words <= 60) {
-    return answer;
-  }
-
-  const relatedEntities = entry.relatedLinks
-    .slice(0, 2)
-    .map((link) => link.title)
-    .join(" and ");
-
-  if (words < 40) {
-    return `${answer} It connects closely to ${relatedEntities || "related palettes and accessibility guidance"}, which helps teams choose colors, palettes, and gradients with stronger branding, psychology, and usability alignment.`;
-  }
-
-  return answer
-    .split(/\s+/)
-    .slice(0, 60)
-    .join(" ")
-    .replace(/[,:;]$/, ".");
-}
-
-function buildKeyTakeaways(entry: ContentEntry) {
-  if (entry.keyTakeaways?.length) {
-    return entry.keyTakeaways;
-  }
-
-  return [
-    entry.answer,
-    ...entry.sections.slice(0, 2).map((section) => section.body),
-  ].map((item) => item.trim()).slice(0, 3);
-}
-
 function buildQuickFacts(entry: ContentEntry): QuickFact[] {
   return entry.quickFacts ?? [];
-}
-
-function buildDefinitions(entry: ContentEntry): DefinitionItem[] {
-  if (entry.definitions?.length) {
-    return entry.definitions;
-  }
-
-  return [
-    {
-      term: toTitleCase(entry.slug),
-      definition: entry.answer,
-    },
-  ];
-}
-
-function buildProsCons(entry: ContentEntry): ProsCons {
-  if (entry.prosCons) {
-    return entry.prosCons;
-  }
-
-  const pros = [
-    entry.sections[0]?.body ?? entry.answer,
-    entry.sections[1]?.body ?? `Supports ${entry.relatedLinks[0]?.title ?? "related color decisions"} in practical design systems.`,
-  ];
-
-  const cons = [
-    entry.sections.find((section) => /not|avoid|mistake|caution|risk|watch/i.test(section.title + section.body))?.body ??
-      "Can underperform when teams choose colors by taste alone instead of contrast, hierarchy, and category fit.",
-    entry.comparisonRows?.[0]?.watchouts ??
-      "Needs validation across accessibility, brand perception, and implementation contexts before standardizing.",
-  ];
-
-  return { pros, cons };
-}
-
-function buildExpertSummary(entry: ContentEntry): ExpertSummary {
-  if (entry.expertSummary) {
-    return entry.expertSummary;
-  }
-
-  const followUp = entry.sections[0]?.body ?? entry.sections[1]?.body;
-
-  return {
-    title: "The bottom line",
-    body: followUp ? `${entry.answer} ${followUp}` : entry.answer,
-  };
 }
 
 function buildEntityRelations(entry: ContentEntry): EntityRelation[] {
@@ -8104,13 +8241,13 @@ export function resolveContentEntry(entry: ContentEntry): ResolvedContentEntry {
 
   return {
     ...mergedEntry,
-    // Authored answers are already written to length; the normalizer pads or cuts them.
-    answer: mergedEntry.authoredOnly ? mergedEntry.answer.trim() : normalizeAnswer(mergedEntry),
-    keyTakeaways: buildKeyTakeaways(mergedEntry),
+    // Answers, takeaways, definitions, pros/cons and the bottom line are shown as written or not
+    // at all. Filling the gaps from the answer and sections cut 11 answers mid-sentence and put
+    // the same sentence under both Pros and Cons on 36 pages (2026-12-14).
+    answer: mergedEntry.answer.trim(),
+    keyTakeaways: mergedEntry.keyTakeaways ?? [],
     quickFacts: buildQuickFacts(mergedEntry),
-    definitions: buildDefinitions(mergedEntry),
-    prosCons: buildProsCons(mergedEntry),
-    expertSummary: buildExpertSummary(mergedEntry),
+    definitions: mergedEntry.definitions ?? [],
     entityRelations: buildEntityRelations(mergedEntry),
     aiSections: buildAiSections(mergedEntry),
     citationBlocks: buildCitationBlocks(mergedEntry),

@@ -13,7 +13,7 @@ import {
 import { getContrastText, hexToHsl, hslToHex, isValidHex } from "@/lib/color-utils";
 
 import { isRedirectedColorMeaning } from "@/lib/seo/color-redirects";
-import { cssColorSlugs, isColorMeaningIndexable, isColorPageIndexable, type ContentEntry } from "@/lib/seo/content";
+import { cssColorSlugs, isColorMeaningIndexable, isColorPageIndexable, tailwindColorSlugs, type ContentEntry } from "@/lib/seo/content";
 import { colorFamily } from "@/lib/palette-library";
 
 type ColorDescriptor = {
@@ -29,17 +29,18 @@ type ColorDescriptor = {
   useCases: string[];
 };
 
-const hueRules = [
-  { min: 0, max: 15, family: "red", label: "Red", psychology: "urgency, appetite, and intensity", branding: "retail, promotions, food, sports, and performance campaigns" },
-  { min: 16, max: 45, family: "orange", label: "Orange", psychology: "action, energy, and friendly momentum", branding: "DTC, onboarding, hospitality, education, and creator brands" },
-  { min: 46, max: 65, family: "yellow", label: "Yellow", psychology: "optimism, visibility, and youthful attention", branding: "alerts, highlights, education, and playful consumer brands" },
-  { min: 66, max: 160, family: "green", label: "Green", psychology: "growth, wellness, and positive progress", branding: "fintech, healthcare, climate, sustainability, and wellness brands" },
-  { min: 161, max: 200, family: "teal", label: "Teal", psychology: "clarity, balance, and calm confidence", branding: "healthcare, SaaS, product design, and modern B2B brands" },
-  { min: 201, max: 250, family: "blue", label: "Blue", psychology: "trust, stability, and product clarity", branding: "SaaS, fintech, healthcare, logistics, and enterprise software" },
-  { min: 251, max: 290, family: "purple", label: "Purple", psychology: "creativity, premium value, and innovation", branding: "AI products, beauty, creator tools, and premium tech brands" },
-  { min: 291, max: 345, family: "pink", label: "Pink", psychology: "warmth, expression, and lifestyle energy", branding: "beauty, fashion, creator, and lifestyle brands" },
-  { min: 346, max: 360, family: "red", label: "Red", psychology: "urgency, appetite, and intensity", branding: "retail, promotions, food, sports, and performance campaigns" },
-];
+const familyTraits: Record<string, { psychology: string; branding: string }> = {
+  red: { psychology: "urgency, appetite, and intensity", branding: "retail, promotions, food, sports, and performance campaigns" },
+  orange: { psychology: "action, energy, and friendly momentum", branding: "DTC, onboarding, hospitality, education, and creator brands" },
+  yellow: { psychology: "optimism, visibility, and youthful attention", branding: "alerts, highlights, education, and playful consumer brands" },
+  green: { psychology: "growth, wellness, and positive progress", branding: "fintech, healthcare, climate, sustainability, and wellness brands" },
+  teal: { psychology: "clarity, balance, and calm confidence", branding: "healthcare, SaaS, product design, and modern B2B brands" },
+  blue: { psychology: "trust, stability, and product clarity", branding: "SaaS, fintech, healthcare, logistics, and enterprise software" },
+  purple: { psychology: "creativity, premium value, and innovation", branding: "AI products, beauty, creator tools, and premium tech brands" },
+  pink: { psychology: "warmth, expression, and lifestyle energy", branding: "beauty, fashion, creator, and lifestyle brands" },
+  brown: { psychology: "warmth, reliability, and earthiness", branding: "food, coffee, outdoor, sustainability, and artisan brands" },
+  neutral: { psychology: "balance, restraint, and readability", branding: "luxury, editorial, enterprise, and interface support systems" },
+};
 
 const familyPairs: Record<string, { palette: string; gradient: string; brand: string; article: string }> = {
   red: {
@@ -90,6 +91,12 @@ const familyPairs: Record<string, { palette: string; gradient: string; brand: st
     brand: "stripe",
     article: "luxury-brand-color-strategy",
   },
+  brown: {
+    palette: "wellness-nature-calm",
+    gradient: "forest-canopy",
+    brand: "retail",
+    article: "luxury-brand-color-strategy",
+  },
   neutral: {
     palette: "luxury-editorial-noir",
     gradient: "midnight-metal",
@@ -106,29 +113,14 @@ function titleCase(value: string) {
 
 function hueMeta(hex: string) {
   const { h, s, l } = hexToHsl(hex);
+  // colorFamily() also looks at lightness and saturation, so pink isn't filed under red and
+  // brown isn't filed under orange the way they are by hue alone.
+  const family = colorFamily(hex);
+  const isNeutral = family === "black" || family === "gray" || family === "white";
+  // Tinted neutrals (alice blue, ivory, slate gray) keep the name of their tint.
+  const label = s < 10 ? "neutral" : isNeutral ? colorFamily(hslToHex(h, 100, 50)) : family;
 
-  if (s < 10) {
-    return {
-      h,
-      s,
-      l,
-      family: "neutral",
-      label: "Neutral",
-      psychology: "balance, restraint, and readability",
-      branding: "luxury, editorial, enterprise, and interface support systems",
-    };
-  }
-
-  const match = hueRules.find((rule) => h >= rule.min && h <= rule.max) ?? hueRules[0];
-  return {
-    h,
-    s,
-    l,
-    family: match.family,
-    label: match.label,
-    psychology: match.psychology,
-    branding: match.branding,
-  };
+  return { h, s, l, family: label, label: titleCase(label), ...familyTraits[isNeutral ? "neutral" : family] };
 }
 
 function buildColorDescriptorFromNamedColor(color: NamedColor): ColorDescriptor {
@@ -195,7 +187,8 @@ function buildColorRelatedLinks(descriptor: ColorDescriptor) {
   const familyPair = familyPairs[descriptor.hueFamily] ?? familyPairs.neutral;
   const baseColorSlug = descriptor.mode === "hex" ? descriptor.canonicalSlug : descriptor.slug;
   const display = descriptor.displayName;
-  const cssSlug = descriptor.hueFamily === "neutral" ? "black" : descriptor.hueFamily;
+  // The neutral pages live under "black" in both the CSS and the Tailwind sections.
+  const guideSlug = descriptor.hueFamily === "neutral" ? "black" : descriptor.hueFamily;
 
   // Every color page points into its family's shades page and palette-library tag
   // (both cover the same 12 families that colorFamily() returns).
@@ -212,10 +205,12 @@ function buildColorRelatedLinks(descriptor: ColorDescriptor) {
     { title: `${descriptor.hueLabel} gradients`, href: `/gradients/${familyPair.gradient}`, label: "Related gradient" },
     { title: `${descriptor.hueLabel} brand colors`, href: `/brand-colors/${familyPair.brand}`, label: "Related branding guide" },
     { title: `${descriptor.hueLabel} accessibility guide`, href: "/accessibility/color-contrast", label: "Related accessibility guide" },
-    { title: `${descriptor.hueLabel} Tailwind guide`, href: `/tailwind/${descriptor.hueFamily === "neutral" ? "black" : descriptor.hueFamily}`, label: "Related Tailwind page" },
-    // Only a few hue families have a /css-colors page - skip the link for the rest.
-    ...(cssColorSlugs.includes(cssSlug)
-      ? [{ title: `${descriptor.hueLabel} CSS guide`, href: `/css-colors/${cssSlug}`, label: "Related CSS page" }]
+    // Tailwind has no brown scale, and only a few families have a /css-colors page - skip the rest.
+    ...(tailwindColorSlugs.includes(guideSlug)
+      ? [{ title: `${descriptor.hueLabel} Tailwind guide`, href: `/tailwind/${guideSlug}`, label: "Related Tailwind page" }]
+      : []),
+    ...(cssColorSlugs.includes(guideSlug)
+      ? [{ title: `${descriptor.hueLabel} CSS guide`, href: `/css-colors/${guideSlug}`, label: "Related CSS page" }]
       : []),
     { title: `${descriptor.hueLabel} strategy article`, href: `/guides/${familyPair.article}`, label: "Related article" },
   ];
@@ -274,12 +269,13 @@ export function buildProgrammaticColorEntry(slug: string): ContentEntry | null {
   const toneDescription = `${describeSaturation(s)} and ${describeLightness(l)}`;
   const complementaryHex = hslToHex((h + 180) % 360, s, l).toUpperCase();
   const nearestColors = getClosestNamedColors(descriptor.hex, 3);
+  const familyPhrase = `${/^[AEIOU]/.test(descriptor.hueLabel) ? "an" : "a"} ${descriptor.hueLabel.toLowerCase()}-family color`;
 
   return {
     slug,
     title: `${colorLabel} Color – Hex ${displayHex}, RGB, HSL, Shades & Palettes`,
-    description: `${descriptor.displayName} is a ${descriptor.hueLabel.toLowerCase()}-family color (${displayHex}). Get the hex code, RGB (${rgbStr}), HSL (${hslStr}), shades, tints, complementary palettes, and design ideas for ${descriptor.displayName.toLowerCase()}.`,
-    answer: `${descriptor.displayName} is a ${descriptor.hueLabel.toLowerCase()}-family color that communicates ${descriptor.psychology}. It is widely used in ${descriptor.branding}. Hex: ${displayHex}, RGB: ${rgbStr}, HSL: ${hslStr}.`,
+    description: `${descriptor.displayName} is ${familyPhrase} (${displayHex}). Get the hex code, RGB (${rgbStr}), HSL (${hslStr}), shades, tints, complementary palettes, and design ideas for ${descriptor.displayName.toLowerCase()}.`,
+    answer: `${descriptor.displayName} is ${familyPhrase} that communicates ${descriptor.psychology}. It is widely used in ${descriptor.branding}. Hex: ${displayHex}, RGB: ${rgbStr}, HSL: ${hslStr}.`,
     intent: "informational",
     keywords: [
       `${descriptor.displayName.toLowerCase()} color`,
@@ -349,16 +345,6 @@ export function buildProgrammaticColorEntry(slug: string): ContentEntry | null {
       `It fits best for ${descriptor.branding}.`,
       `Its contrast against white is ${contrastOnWhite}:1, so accessibility should be validated before production use.`,
     ],
-    prosCons: {
-      pros: [
-        `Supports ${descriptor.psychology} in branding and UI systems.`,
-        `Pairs naturally with the rest of the ${descriptor.hueLabel.toLowerCase()} palettes and gradients on this site.`,
-      ],
-      cons: [
-        `May create thin hierarchy if the same shade is used for every UI role.`,
-        `Needs contrast validation in text, buttons, and gradient overlays before scaling.`,
-      ],
-    },
   };
 }
 
