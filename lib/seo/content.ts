@@ -7263,7 +7263,7 @@ export const hubs: HubPage[] = [
     slug: "color-combinations",
     path: "/color-combinations",
     title: "Color Combinations",
-    description: "High-intent combination pages showing how two colors work together across brands, websites, and campaigns.",
+    description: "Two colors at a time: what the pair suggests, where it works and hex codes to copy.",
     answer:
       "Each combination page explains how two colors interact - when the pairing works, what it communicates, and real-world examples across branding and UI.",
     goals: ["See which colors pair well", "Understand why a pairing works", "Find real examples across branding and UI"],
@@ -7437,7 +7437,7 @@ export const hubs: HubPage[] = [
     slug: "best-colors-for",
     path: "/best-colors-for",
     title: "Best Colors For",
-    description: "High-intent pages answering the best colors for specific industries, sites, and conversion goals.",
+    description: "Color palettes by type of website, from law firms to coffee shops, each shown on a sample site with hex codes and contrast.",
     answer:
       "Best-for pages answer the most practical color question a designer or marketer can ask: what colors actually work for this type of site or product.",
     goals: ["Get straight recommendations by industry", "See why each color works there", "Jump to a matching palette"],

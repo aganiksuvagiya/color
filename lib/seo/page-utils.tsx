@@ -193,7 +193,7 @@ const hubSeo: Record<string, { title: string; description: string }> = {
     description: "Side-by-side color comparisons that help you choose between colors, color categories and brand color strategies.",
   },
   "/faqs": {
-    title: "FAQs",
+    title: "Color FAQs: Answers to Common Color Questions",
     description: "Short answers on the color people link with trust, button colors that pass WCAG contrast and free palette generators, plus questions about HueFlow itself.",
   },
   "/developer": {
