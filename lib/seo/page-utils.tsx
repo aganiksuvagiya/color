@@ -11,6 +11,7 @@ import { getPaletteSheetSource, paletteSheetMax, paletteSheetPath, type PaletteS
 import { findEntry, findResolvedEntry, getCollection, getColorMeaningOverride, getHubByPath, isColorMeaningAuthored, isColorMeaningIndexable, isColorPageIndexable, resolveContentEntry, type ResolvedContentEntry } from "@/lib/seo/content";
 import { richColorPages } from "@/lib/seo/color-pages-rich";
 import { richColorCombinations } from "@/lib/seo/color-combinations-rich";
+import { getHubCover } from "@/lib/seo/hub-covers";
 import { isRedirectedColorMeaning } from "@/lib/seo/color-redirects";
 import { buildProgrammaticColorEntry, getHexDuplicateCanonicalSlug, getProgrammaticColorDescriptor } from "@/lib/seo/programmatic";
 import {
@@ -108,7 +109,12 @@ export function renderHub(path: string) {
     notFound();
   }
   // Noindexed template color pages stay reachable by URL but get no hub links (2026-12-09).
-  const hub = { ...found, featuredLinks: found.featuredLinks.filter((link) => isIndexableColorHref(link.href)) };
+  const hub = {
+    ...found,
+    featuredLinks: found.featuredLinks
+      .filter((link) => isIndexableColorHref(link.href))
+      .map((link) => ({ ...link, cover: getHubCover(link.href) })),
+  };
 
   const url = `${siteConfig.domain}${hub.path}`;
   const directory = getHubDirectory(hub.path, new Set(hub.featuredLinks.map((l) => l.href)));

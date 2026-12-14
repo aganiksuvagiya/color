@@ -32,6 +32,8 @@ type LinkItem = {
   href: string;
   label?: string;
   paletteColors?: string[];
+  /** Card cover for a link without a palette of its own, when its title names a color (see hub-covers.ts). */
+  cover?: string[];
 };
 
 /** One hex code a color name is used for, e.g. azure blue #007FFF vs CSS azure #F0FFFF. */
@@ -3293,7 +3295,7 @@ export const cssColorSlugs = ["blue", "green", "purple", "orange", "black"];
 // The CSS keywords for one page, grouped by hue with colorFamily() and sorted by HSL lightness.
 // Aliases (gray/grey, darkslategray/darkslategrey...) share one row. Very pale tints (lightness
 // over 85%) are left off the hue pages; the black page lists black plus every gray keyword.
-function cssKeywordsFor(color: string) {
+export function cssKeywordsFor(color: string) {
   const families = color === "black" ? ["black", "gray"] : [color];
   const byHex = new Map<string, string[]>();
   for (const [keyword, hex] of CSS_NAMED_COLORS) {
@@ -7265,7 +7267,7 @@ export const hubs: HubPage[] = [
     title: "Color Combinations",
     description: "Two colors at a time: what the pair suggests, where it works and hex codes to copy.",
     answer:
-      "Each combination page explains how two colors interact - when the pairing works, what it communicates, and real-world examples across branding and UI.",
+      `Let one color lead, use the other as the accent, and add white, cream or gray to give them room. Check the contrast before you put one on top of the other. A deep red such as #C8102E on black is only ${ratio("#C8102E", "#000000")}, so a red and black design still needs white text.`,
     goals: ["See which colors pair well", "Understand why a pairing works", "Find real examples across branding and UI"],
     featuredLinks: combinations.map((entry) => ({ title: entry.title, href: `/color-combinations/${entry.slug}` })),
     faq: {
@@ -7300,7 +7302,7 @@ export const hubs: HubPage[] = [
     title: "Accessibility Colors",
     description: "Practical guides to contrast, status colors, UI readability, and WCAG-safe color systems.",
     answer:
-      "Each accessibility page gives practical guidance on contrast ratios, status colors, and WCAG compliance - so your color choices work for all users, not just the majority.",
+      "Under WCAG AA, normal text needs a contrast ratio of at least 4.5:1 against its background. Large text, icons and form field borders need 3:1. Don't let color carry a message by itself: add a word or an icon to every status, because red and green can look alike to color-blind readers.",
     goals: ["Check contrast ratios against WCAG", "Fix common accessibility mistakes", "Apply fixes in Tailwind or CSS"],
     featuredLinks: accessibilityEntries.map((entry) => ({ title: entry.title, href: `/accessibility/${entry.slug}` })),
     faq: {
@@ -7340,7 +7342,7 @@ export const hubs: HubPage[] = [
     title: "Web Design Colors",
     description: "Web design color strategy for landing pages, SaaS sites, hero sections, navigation systems, and UI hierarchy.",
     answer:
-      "The web design hub turns color theory into page-level execution by connecting color choices to navigation, CTA hierarchy, screenshots, illustrations, and section design.",
+      `Start with a white or very light background, near-black text and one strong color for buttons and links. SaaS and AI sites mostly choose blue, indigo or violet for that color. Online shops do better with a neutral page, so the product photos stand out. Then check the button label: white on #2563EB is ${ratio("#2563EB", "#FFFFFF")}, but on the lighter #3B82F6 it's ${ratio("#3B82F6", "#FFFFFF")}, which fails WCAG AA.`,
     goals: ["Turn color theory into page-level design", "See CTA and navigation examples", "Find palettes for specific site types"],
     featuredLinks: [
       { title: "Best colors for SaaS websites", href: "/best-colors-for/saas-websites" },
@@ -7354,7 +7356,7 @@ export const hubs: HubPage[] = [
     title: "Marketing Colors",
     description: "Marketing color strategy for conversions, trust, urgency, and customer attraction across channels.",
     answer:
-      "Each marketing color page answers outcome-driven questions - what colors increase conversions, what colors attract customers - with research-backed guidance and practical examples.",
+      "No color raises sales by itself. What you can control is contrast: give the main button a color nothing else on the page or in the email uses, and make sure its label is readable. Blue suits offers that depend on trust. Orange and red draw attention, so save them for the offer that matters most.",
     goals: ["See which colors affect conversion", "Get answers backed by practical examples", "Apply findings to palettes and CTAs"],
     featuredLinks: [
       { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" },
@@ -7403,7 +7405,7 @@ export const hubs: HubPage[] = [
     title: "Guides",
     description: "In-depth guides covering color theory, design strategy, and practical color selection for websites and brands.",
     answer:
-      "Guide pages cover deeper questions - how to choose colors, what colors work for specific industries, how color affects conversions - with practical sections, FAQs, and real examples.",
+      "Use fewer colors and give each one a job, such as background, text, main button or error. Many color problems come down to three mistakes: too many colors without a role, accent colors that are too light to use for text, and color as the only sign that something went wrong.",
     goals: ["Get in-depth answers, not just definitions", "See industry-specific recommendations", "Find real examples and next steps"],
     featuredLinks: guides.map((entry) => ({ title: entry.title, href: `/guides/${entry.slug}` })),
   },
@@ -7413,7 +7415,7 @@ export const hubs: HubPage[] = [
     title: "Explainers",
     description: "Short, clear explainers on color theory, branding, and design fundamentals - one question answered thoroughly.",
     answer:
-      "Explainers answer a single color question clearly and concisely, without making the reader wade through unnecessary context to get the answer.",
+      "Blue can make a site look safe, but it doesn't earn trust by itself. Color affects buying mostly through contrast and first impressions, not by a fixed percentage. Gyms pick black and orange because the pair reads as power and energy. Blue and orange work together because they sit opposite each other on the color wheel.",
     goals: ["Get a direct answer to one question", "Skip the unnecessary context", "Move on with what you needed"],
     featuredLinks: explainers.map((entry) => ({ title: entry.title, href: `/explainers/${entry.slug}` })),
   },
@@ -7439,7 +7441,7 @@ export const hubs: HubPage[] = [
     title: "Best Colors For",
     description: "Color palettes by type of website, from law firms to coffee shops, each shown on a sample site with hex codes and contrast.",
     answer:
-      "Best-for pages answer the most practical color question a designer or marketer can ask: what colors actually work for this type of site or product.",
+      "It depends on what you sell. Law firms, banks and insurers lean on navy, healthcare on blue or teal, gyms on black with orange or red, and coffee shops on brown and cream. Online shops do best with a neutral page that lets the product photos carry the color. Whatever you choose, button labels need a contrast ratio of at least 4.5:1.",
     goals: ["Get straight recommendations by industry", "See why each color works there", "Jump to a matching palette"],
     featuredLinks: bestColorsFor.map((entry) => ({ title: entry.title, href: `/best-colors-for/${entry.slug}`, paletteColors: entry.paletteColors })),
     faq: {
@@ -7479,7 +7481,7 @@ export const hubs: HubPage[] = [
     title: "FAQs",
     description: "Short answer pages covering the most common color questions designers and developers actually ask.",
     answer:
-      "FAQ pages give direct answers to specific color questions without burying the reader in editorial content - useful for people who know what they're looking for.",
+      "Blue is the color people most often link with trust: 34% picked it in a 2003 survey of 232 people. The best button color is one nothing else on the page uses, with a label that reaches 4.5:1 contrast. A good free palette generator works without an account, lets you lock colors and exports to CSS or Tailwind.",
     goals: ["Find quick answers to specific questions", "Skip the editorial framing", "Get back to work faster"],
     featuredLinks: faqs.map((entry) => ({ title: entry.title, href: `/faqs/${entry.slug}` })),
     faq: {
@@ -7539,7 +7541,7 @@ export const hubs: HubPage[] = [
     title: "Developer",
     description: "Design tokens, CSS custom properties, Figma variables, and platform color constants for engineering teams.",
     answer:
-      "The Developer hub documents how to take a HueFlow color system to production: design tokens, CSS custom properties, Figma variable handoff, and native color constants for Swift, Kotlin, and Flutter.",
+      "Name colors by their job, such as primary or surface-warning, and not by hue, such as blue-500. Keep them in one place and generate the CSS variables, the Tailwind config and the Swift, Kotlin and Flutter constants from it, with the same names in Figma. A rebrand then means changing a few values, not every component.",
     goals: ["Take a color system to production", "Generate tokens for CSS, Tailwind, and native", "Keep design and code in sync"],
     featuredLinks: developerEntries.map((entry) => ({ title: entry.title, href: `/developer/${entry.slug}` })),
   },
@@ -7549,7 +7551,7 @@ export const hubs: HubPage[] = [
     title: "Color Psychology",
     description: "How color affects perception, trust, urgency, and decision-making across marketing and product design.",
     answer:
-      "Color Psychology pages explain the mechanisms behind color meaning - warm vs. cool, marketing perception, and UI state recognition - separately from the per-color meaning pages in Color Meanings.",
+      "Warm colors such as red, orange and yellow feel energetic and urgent. Cool colors such as blue, green and purple feel calm and steady. In an app or a form, habit matters more: people expect red to mean an error and green to mean success, whatever your brand colors are.",
     goals: ["Understand the mechanisms behind color meaning", "See warm vs. cool and marketing effects", "Connect theory to real design decisions"],
     featuredLinks: [
       ...colorPsychologyEntries.map((entry) => ({ title: entry.title, href: `/color-psychology/${entry.slug}` })),

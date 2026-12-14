@@ -106,19 +106,11 @@ export function HubPageView({ hub, directory }: { hub: HubPage; directory?: HubD
                 href={item.href}
                 className="group overflow-hidden rounded-2xl ring-1 ring-black/[0.07] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-18px_rgba(28,23,18,0.35)]"
               >
-                {item.paletteColors && item.paletteColors.length > 0 ? (
-                  <div className="flex h-28 w-full" aria-hidden="true">
-                    {item.paletteColors.map((hex, i) => (
-                      <div key={i} className="flex-1" style={{ backgroundColor: hex }} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex h-28 w-full" aria-hidden="true">
-                    {coverColors(item.title).map((c, i) => (
-                      <div key={i} className="flex-1" style={{ backgroundColor: c }} />
-                    ))}
-                  </div>
-                )}
+                <div className="flex h-28 w-full" aria-hidden="true">
+                  {(item.paletteColors?.length ? item.paletteColors : (item.cover ?? coverColors(item.title))).map((c, i) => (
+                    <div key={i} className="flex-1" style={{ backgroundColor: c }} />
+                  ))}
+                </div>
 
                 <div className="p-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c2410c]">{item.label ?? "Collection"}</p>
