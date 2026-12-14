@@ -162,13 +162,13 @@ export function HubPageView({ hub, directory }: { hub: HubPage; directory?: HubD
       )}
 
       {/* ── FAQ ── */}
-      {hub.faq && hub.faq.length > 0 && (
+      {hub.faq && (
         <section className="border-t border-black/[0.06]">
           <div className="w-full px-6 py-14 sm:px-8 lg:px-12">
             <p className={eyebrow}>FAQ</p>
-            <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">Questions about {hub.title.toLowerCase()}</h2>
+            <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">{hub.faq.title}</h2>
             <div className="mt-6 max-w-4xl">
-              <Faq items={hub.faq} />
+              <Faq items={hub.faq.items} />
             </div>
           </div>
         </section>

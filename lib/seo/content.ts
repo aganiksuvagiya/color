@@ -177,7 +177,7 @@ export type HubPage = {
   goals: string[];
   featuredLinks: LinkItem[];
   /** Shown on the page and sent as FAQ structured data, both from this list. */
-  faq?: FaqItem[];
+  faq?: { title: string; items: FaqItem[] };
 };
 
 // Contrast figures in data tables are computed from the hex codes, so the two can't disagree.
@@ -7189,32 +7189,35 @@ export const hubs: HubPage[] = [
         .filter((entry) => brandHubIndustries.includes(entry.slug))
         .map((entry) => ({ title: entry.title, href: `/best-colors-for/${entry.slug}`, label: "Industry palettes", paletteColors: entry.paletteColors })),
     ],
-    faq: [
-      {
-        question: "What colors do top brands use?",
-        answer:
-          "There's no single winner. Coca-Cola is known for red, PayPal for blue, Starbucks for green and McDonald's for red and yellow. What they share is that each one is known for one or two colors, not five.",
-      },
-      {
-        question: "What is brand color strategy?",
-        answer:
-          "Deciding which colors your brand uses, what each one is for and where it shouldn't go. It can fit on one page: a main color for buttons and links, one accent, a few neutrals for text and backgrounds, and which text color goes on each of them.",
-      },
-      {
-        question: "How do I choose brand colors?",
-        answer:
-          "Look at what your competitors use, then pick one main color that won't be mistaken for theirs. Check that white or dark text on it reaches 4.5:1, because it will end up on a button. Add a dark text color, a light background and one accent, and try the set on a real page before you settle on it.",
-      },
-      {
-        question: "What colors work best for tech and SaaS brands?",
-        answer: `Blue, indigo and violet are the usual choices. The shade matters more than the hue: #2563EB keeps white button text at ${ratio("#2563EB", "#FFFFFF")}, while the lighter #3B82F6 drops to ${ratio("#3B82F6", "#FFFFFF")} and misses WCAG AA.`,
-      },
-      {
-        question: "What colors work best for healthcare brands?",
-        answer:
-          "Blue is the safe start. In a 2003 survey of 232 people, 34% picked it for the word trust, more than any other color. Hospitals and insurers tend to use darker blues, while telehealth apps often go for brighter teals and greens.",
-      },
-    ],
+    faq: {
+      title: "Questions about brand colors",
+      items: [
+        {
+          question: "What colors do top brands use?",
+          answer:
+            "There's no single winner. Coca-Cola is known for red, PayPal for blue, Starbucks for green and McDonald's for red and yellow. What they share is that each one is known for one or two colors, not five.",
+        },
+        {
+          question: "What is brand color strategy?",
+          answer:
+            "Deciding which colors your brand uses, what each one is for and where it shouldn't go. It can fit on one page: a main color for buttons and links, one accent, a few neutrals for text and backgrounds, and which text color goes on each of them.",
+        },
+        {
+          question: "How do I choose brand colors?",
+          answer:
+            "Look at what your competitors use, then pick one main color that won't be mistaken for theirs. Check that white or dark text on it reaches 4.5:1, because it will end up on a button. Add a dark text color, a light background and one accent, and try the set on a real page before you settle on it.",
+        },
+        {
+          question: "What colors work best for tech and SaaS brands?",
+          answer: `Blue, indigo and violet are the usual choices. The shade matters more than the hue: #2563EB keeps white button text at ${ratio("#2563EB", "#FFFFFF")}, while the lighter #3B82F6 drops to ${ratio("#3B82F6", "#FFFFFF")} and misses WCAG AA.`,
+        },
+        {
+          question: "What colors work best for healthcare brands?",
+          answer:
+            "Blue is the safe start. In a 2003 survey of 232 people, 34% picked it for the word trust, more than any other color. Hospitals and insurers tend to use darker blues, while telehealth apps often go for brighter teals and greens.",
+        },
+      ],
+    },
   },
   {
     slug: "color-meanings",
@@ -7225,6 +7228,36 @@ export const hubs: HubPage[] = [
       "Users often begin with emotional intent - trust, urgency, luxury, growth - before they search for palettes or specific tools. Color meaning pages meet them at that earlier stage with clear, useful answers.",
     goals: ["Understand what each color signals", "Compare psychology across colors", "Connect meaning to brand decisions"],
     featuredLinks: colorMeaningEntries.map((entry) => ({ title: entry.title, href: `/color-meanings/${entry.slug}`, paletteColors: entry.paletteColors })),
+    faq: {
+      title: "Questions about color meanings",
+      items: [
+        {
+          question: "What does the color blue mean?",
+          answer:
+            "Calm, trust and harmony, plus confidence and intelligence. Its sad side is cold, distance and melancholy. In the US and Europe it's the color both men and women most often name as their favorite.",
+        },
+        {
+          question: "What does the color red mean in branding?",
+          answer:
+            "Energy, passion and urgency, which is why it's so common on sale signs. It's also the color of warnings and error messages, so a red brand needs a clear way to tell its buttons apart from its errors.",
+        },
+        {
+          question: "What does the color green symbolize?",
+          answer:
+            "Nature, life, health, youth, spring and hope, and also envy. In Europe and the US it can hint at poison or sickness too, while in China and most of Asia its associations are very positive.",
+        },
+        {
+          question: "How does color psychology affect buying decisions?",
+          answer:
+            "Less directly than most articles claim. Color helps people notice a button, read a label and guess what kind of product they're looking at. No color has a fixed effect on sales, and the percentages you see quoted usually come from one test on one page.",
+        },
+        {
+          question: "What colors convey trust and credibility?",
+          answer:
+            "Blue first, then white. In a 2003 survey of 232 people, 34% picked blue for the word trust, 21% picked white and 11% green. Two out of three chose something other than blue, so treat it as a safe default and not a rule.",
+        },
+      ],
+    },
   },
   {
     slug: "color-combinations",
@@ -7235,6 +7268,31 @@ export const hubs: HubPage[] = [
       "Each combination page explains how two colors interact - when the pairing works, what it communicates, and real-world examples across branding and UI.",
     goals: ["See which colors pair well", "Understand why a pairing works", "Find real examples across branding and UI"],
     featuredLinks: combinations.map((entry) => ({ title: entry.title, href: `/color-combinations/${entry.slug}` })),
+    faq: {
+      title: "Questions about color combinations",
+      items: [
+        {
+          question: "What colors go well together?",
+          answer:
+            "Colors from opposite sides of the color wheel, such as blue and orange, stand out most from each other. Neighbors such as blue, teal and green look calmer. Either way, let one color lead and use the other for accents.",
+        },
+        {
+          question: "What is a good color combination for a website?",
+          answer:
+            `A white background, near-black text and one strong color. For example, #111827 text on white is ${ratio("#111827", "#FFFFFF")}, and a #2563EB button with a white label is ${ratio("#2563EB", "#FFFFFF")}. Add a second color only for a small job, such as a badge.`,
+        },
+        {
+          question: "What is the best color combination for a logo?",
+          answer:
+            "One that still works when the logo is printed in a single color. Black and gold, blue and white, or orange and dark gray are common starting points. Look at yours in plain black, on a dark background and at favicon size before you decide.",
+        },
+        {
+          question: "What two colors make a good contrast?",
+          answer:
+            `Black and white have the most, at 21:1. Navy #1E3A8A on white reaches ${ratio("#1E3A8A", "#FFFFFF")} and near-black #111827 on yellow #FACC15 ${ratio("#111827", "#FACC15")}. Two bright colors can still fail: pure red on pure blue is only ${ratio("#FF0000", "#0000FF")}, and normal text needs 4.5:1.`,
+        },
+      ],
+    },
   },
   {
     slug: "accessibility",
@@ -7245,6 +7303,36 @@ export const hubs: HubPage[] = [
       "Each accessibility page gives practical guidance on contrast ratios, status colors, and WCAG compliance - so your color choices work for all users, not just the majority.",
     goals: ["Check contrast ratios against WCAG", "Fix common accessibility mistakes", "Apply fixes in Tailwind or CSS"],
     featuredLinks: accessibilityEntries.map((entry) => ({ title: entry.title, href: `/accessibility/${entry.slug}` })),
+    faq: {
+      title: "Questions about accessible colors",
+      items: [
+        {
+          question: "What is color contrast accessibility?",
+          answer:
+            "Color contrast is the difference in brightness between two colors, written as a ratio from 1:1 (the same color) to 21:1 (black on white). Contrast is accessible when the difference is big enough for people with low vision to read the text.",
+        },
+        {
+          question: "What is WCAG color contrast?",
+          answer:
+            "The contrast rules in the Web Content Accessibility Guidelines, published by the W3C. Level AA asks for 4.5:1 for normal text and 3:1 for large text. Level AAA asks for 7:1 and 4.5:1.",
+        },
+        {
+          question: "What is the minimum contrast ratio for accessible text?",
+          answer:
+            `4.5:1 for normal text and 3:1 for large text under WCAG AA. Large means at least 18pt (24px), or 14pt (about 18.7px) if it's bold. On a white page, #767676 is the lightest gray that passes for normal text, at ${ratio("#767676", "#FFFFFF")}.`,
+        },
+        {
+          question: "How do I make my color palette accessible?",
+          answer:
+            "Check every text and background pair, including buttons, links and gray helper text. If a pair fails, keep the hue and make one of the colors darker or lighter until it passes. Then add a word or an icon wherever a color carries meaning, such as errors and status labels.",
+        },
+        {
+          question: "What colors are difficult for colorblind users?",
+          answer:
+            "Red and green are the pair people most often mix up. Among people with Northern European ancestry, about 1 in 12 men and 1 in 200 women have red-green color blindness. In our deuteranopia simulator, the common error red #DC2626 and success green #16A34A both turn into an olive tone, #8F801B and #958951, so add a word or an icon.",
+        },
+      ],
+    },
   },
   {
     slug: "web-design",
@@ -7354,6 +7442,36 @@ export const hubs: HubPage[] = [
       "Best-for pages answer the most practical color question a designer or marketer can ask: what colors actually work for this type of site or product.",
     goals: ["Get straight recommendations by industry", "See why each color works there", "Jump to a matching palette"],
     featuredLinks: bestColorsFor.map((entry) => ({ title: entry.title, href: `/best-colors-for/${entry.slug}`, paletteColors: entry.paletteColors })),
+    faq: {
+      title: "Questions about website colors",
+      items: [
+        {
+          question: "What are the best colors for a website?",
+          answer:
+            "There's no single best set, but the same structure works for most sites: a white or very light background, near-black text, one strong color for buttons and links, and one small accent. Pick the strong color to suit your subject, then check that its button label reaches 4.5:1.",
+        },
+        {
+          question: "What is the best color for a business website?",
+          answer:
+            `Blue is the safe pick, because it's the color people most often link with trust. Your competitors may have made the same choice, though. Deep green #047857 (${ratio("#047857", "#FFFFFF")}) and teal #0F766E (${ratio("#0F766E", "#FFFFFF")}) also keep white button text readable.`,
+        },
+        {
+          question: "What colors attract customers?",
+          answer:
+            "None of them do it alone. People notice what stands out from the rest of the page, so an orange button jumps out on a navy site and disappears on an orange one. A readable label and a look that suits the product matter more than the hue.",
+        },
+        {
+          question: "What color is best for a healthcare website?",
+          answer:
+            `A medium or dark blue such as #1D4ED8 (${ratio("#1D4ED8", "#FFFFFF")} with white text), or teal #0F766E (${ratio("#0F766E", "#FFFFFF")}), on a white or very light background with dark slate text. Keep red for real alerts.`,
+        },
+        {
+          question: "What color increases sales on a website?",
+          answer:
+            "No color does that reliably. In HubSpot's often quoted test, a red button got 21% more clicks than a green one, but that was a single test and it counted clicks, not sales. Give your main button a color nothing else on the page uses, then test it on your own visitors.",
+        },
+      ],
+    },
   },
   {
     slug: "faqs",
@@ -7364,6 +7482,36 @@ export const hubs: HubPage[] = [
       "FAQ pages give direct answers to specific color questions without burying the reader in editorial content - useful for people who know what they're looking for.",
     goals: ["Find quick answers to specific questions", "Skip the editorial framing", "Get back to work faster"],
     featuredLinks: faqs.map((entry) => ({ title: entry.title, href: `/faqs/${entry.slug}` })),
+    faq: {
+      title: "Questions about HueFlow",
+      items: [
+        {
+          question: "What is HueFlow?",
+          answer:
+            "A free set of color tools for designers, developers and marketers. It has a palette generator, a contrast checker, a gradient generator and color converters, plus guides to color meanings, color combinations and palettes by industry.",
+        },
+        {
+          question: "Is HueFlow free to use?",
+          answer:
+            "Yes. The tools are free and work without an account. Signing in with Google is optional.",
+        },
+        {
+          question: "What tools does HueFlow offer?",
+          answer:
+            "A palette generator, color picker, color converter, contrast checker, contrast fixer, gradient generator, color blind simulator and design token generator. Others pull colors from an image or a website address. The tools page lists all of them.",
+        },
+        {
+          question: "Does HueFlow support WCAG accessibility?",
+          answer:
+            "It helps with the contrast part. The contrast checker shows the ratio for any two colors and whether the pair passes AA or AAA, and the contrast fixer finds the closest lighter or darker shade that passes. WCAG covers much more than contrast, so passing here doesn't make a whole site compliant.",
+        },
+        {
+          question: "Can I use HueFlow for brand colors?",
+          answer:
+            "Yes. Start from a palette for your industry or build your own in the generator, then export it as CSS, Tailwind, JSON or a PNG. The website color extractor shows which colors an existing site uses.",
+        },
+      ],
+    },
   },
   {
     slug: "resources",

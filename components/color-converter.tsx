@@ -5,6 +5,7 @@ import { useState, useCallback } from "react";
 import { hexToHsl, hslToHex, isValidHex } from "@/lib/color-utils";
 import { Header } from "@/components/header";
 import { Faq, RelatedLinks, eyebrow } from "@/components/seo/page-ui";
+import type { FaqItem } from "@/lib/seo/content";
 import { converterPairSpecs } from "@/lib/seo/converter-specs";
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
@@ -30,13 +31,6 @@ function getContrastColor(hex: string): string {
 
 type Tab = "hex-to-rgb" | "rgb-to-hex" | "hex-to-hsl" | "hsl-to-hex";
 
-const FAQ = [
-  { question: "How do I convert HEX to RGB?", answer: "Enter any HEX code above and it instantly shows the RGB equivalent. Click Copy to grab it." },
-  { question: "How do I convert RGB to HEX?", answer: 'Switch to the "RGB → HEX" tab, enter your R, G, B values (0–255), and get the HEX code instantly.' },
-  { question: "What is HSL color format?", answer: "HSL = Hue (0–360°), Saturation (0–100%), Lightness (0–100%). Easier to adjust in code than HEX or RGB." },
-  { question: "Which format should I use in CSS?", answer: "HEX for most cases. rgba() when you need transparency. HSL when adjusting brightness programmatically." },
-];
-
 const label = "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1c1712]/60";
 const inputCls = "mt-1.5 h-11 w-full min-w-0 rounded-xl px-4 font-mono text-[14px] font-semibold text-[#1c1712] outline-none ring-1 ring-black/[0.12] transition placeholder:text-[#1c1712]/60 focus:ring-2 focus:ring-[#1c1712]";
 
@@ -49,7 +43,7 @@ function CopyIcon() {
   );
 }
 
-export function ColorConverter() {
+export function ColorConverter({ faq }: { faq: FaqItem[] }) {
   const [tab, setTab] = useState<Tab>("hex-to-rgb");
   const [hex, setHex] = useState("#3B82F6");
   const [hexInput, setHexInput] = useState("#3B82F6");
@@ -245,7 +239,7 @@ export function ColorConverter() {
             <p className={eyebrow}>FAQ</p>
             <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">Common questions</h2>
             <div className="mt-6 max-w-4xl">
-              <Faq items={FAQ} />
+              <Faq items={faq} />
             </div>
           </div>
         </section>

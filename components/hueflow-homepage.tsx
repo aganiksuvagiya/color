@@ -186,7 +186,7 @@ const FAQS = [
   { question: "How do I generate a color palette with HueFlow?", answer: "Open the generator, press the spacebar or Shuffle to create a new palette, lock the colors you like, and regenerate the rest. You can also start from a mood, a base color, or an uploaded image, then export the palette as CSS variables, a Tailwind config, JSON, or a PNG image." },
   { question: "Can I get a color palette from an image?", answer: "Yes. Upload a photo to HueFlow's color palette from image tool and it extracts the dominant colors as HEX, RGB, and HSL codes that you can copy or open in the generator." },
   { question: "How do I check color contrast for accessibility?", answer: "Enter a text color and a background color in the contrast checker. HueFlow shows the WCAG contrast ratio and whether the pair passes AA (4.5:1 for normal text, 3:1 for large text) or AAA (7:1 for normal text, 4.5:1 for large text), and suggests an accessible fix when it fails." },
-  { question: "How do I convert HEX to RGB, HSL, or CMYK?", answer: "Use the color converter: enter a HEX code and see the RGB, HSL, CMYK, and OKLCH values instantly, with one-click copy. Dedicated converters such as HEX to RGB, RGB to HEX, and HEX to HSL are also available." },
+  { question: "How do I convert HEX to RGB, HSL, or CMYK?", answer: "Use the color converter: enter a HEX code and see the RGB and HSL values instantly, with one-click copy. CMYK and OKLCH have their own converters, such as HEX to CMYK and HEX to OKLCH." },
   { question: "Can I copy HEX, RGB, and HSL values?", answer: "Yes. Click any color anywhere on HueFlow to copy its value, or open a palette in the generator to export it in multiple formats." },
 ];
 
@@ -1026,19 +1026,21 @@ export function HueFlowHomePage() {
                           </svg>
                         </span>
                       </div>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.p
-                            initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                            animate={{ opacity: 1, height: "auto", marginTop: 14 }}
-                            exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                            transition={{ duration: 0.28 }}
-                            className="overflow-hidden text-sm leading-7 text-[#1c1712]/60"
-                          >
-                            {faq.answer}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
+                      {/* Closed answers stay in the HTML, so search engines get the same text the
+                          FAQ structured data carries; "invisible" keeps them from screen readers. */}
+                      <div
+                        className={`grid transition-[grid-template-rows,margin] duration-300 motion-reduce:transition-none ${
+                          isOpen ? "mt-3.5 grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <p
+                          className={`min-h-0 overflow-hidden text-sm leading-7 text-[#1c1712]/60 transition-[visibility] duration-300 motion-reduce:transition-none ${
+                            isOpen ? "visible" : "invisible"
+                          }`}
+                        >
+                          {faq.answer}
+                        </p>
+                      </div>
                     </button>
                   </motion.div>
                 );

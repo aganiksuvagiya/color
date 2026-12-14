@@ -38,26 +38,27 @@ export const metadata: Metadata = {
 
 const url = `${siteConfig.domain}/color-converter`;
 
+// Shown on the page and sent as FAQ structured data, both from this list.
 const faq = [
   {
     question: "How do I convert HEX to RGB?",
     answer:
-      "Enter any HEX code (e.g. #3B82F6) in the converter above and it instantly shows the RGB value (e.g. rgb(59, 130, 246)). You can copy it with one click.",
+      "Enter a HEX code in the converter above. #3B82F6, for example, gives rgb(59, 130, 246). Click Copy to take the result.",
   },
   {
     question: "How do I convert RGB to HEX?",
     answer:
-      "Enter R, G, B values (0–255 each) and the converter outputs the HEX code instantly. For example, rgb(59, 130, 246) converts to #3B82F6.",
+      "Open the RGB → HEX tab and enter the R, G and B values, each from 0 to 255. For example, 59, 130 and 246 give #3B82F6.",
   },
   {
     question: "What is HSL color format?",
     answer:
-      "HSL stands for Hue, Saturation, Lightness. Hue is a degree on the color wheel (0–360), Saturation is the intensity (0–100%), and Lightness is how light or dark the color is (0–100%). HSL is easier for designers to adjust than HEX or RGB.",
+      "HSL describes a color by hue (0 to 360 degrees on the color wheel), saturation (0 to 100%) and lightness (0 to 100%). To make a color lighter or darker you change one number, which is harder to do in HEX or RGB.",
   },
   {
     question: "Which color format should I use in CSS?",
     answer:
-      "HEX is the most common in CSS and design tools. RGB is useful when you need transparency (rgba). HSL is best when you want to programmatically adjust brightness or saturation. All three are fully supported in modern browsers.",
+      "HEX is fine for most colors. Use rgb() with an alpha value when you need transparency, and HSL when you want to change the lightness in code. All modern browsers support all three.",
   },
 ];
 
@@ -78,7 +79,7 @@ export default function ColorConverterPage() {
           { name: "Color Converter", item: url },
         ])}
       />
-      <ColorConverter />
+      <ColorConverter faq={faq} />
     </>
   );
 }
