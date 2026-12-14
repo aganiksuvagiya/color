@@ -6,9 +6,9 @@ import { siteConfig } from "@/lib/seo/site-config";
 import { toolPageContent } from "@/lib/seo/tool-pages";
 
 export const metadata: Metadata = {
-  title: "Tailwind CSS Colors - All Swatches, Hex Codes & Class Names",
+  title: "Tailwind CSS Colors: v4 and v3 Hex Codes & Class Names",
   description:
-    "Browse all Tailwind CSS colors with hex codes and class names. Slate, gray, red, blue, green, purple and more - copy any shade from 50 to 950 instantly.",
+    "All 26 Tailwind CSS v4 color families with hex, OKLCH and class names, including mauve, olive, mist and taupe. Switch to v3 for the older hex codes.",
   keywords: [
     "tailwind colors",
     "tailwind css colors",
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     "tailwind color codes",
     "tailwind css color list",
     "tailwind hex codes",
+    "tailwind v4 colors hex",
+    "tailwind v3 colors hex",
     "tailwind color classes",
     "tailwind blue",
     "tailwind gray",
@@ -23,9 +25,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.domain}/tailwind-colors` },
   openGraph: {
-    title: "Tailwind CSS Colors - All Swatches, Hex Codes & Class Names",
+    title: "Tailwind CSS Colors: v4 and v3 Hex Codes & Class Names",
     description:
-      "Browse all Tailwind CSS colors with hex codes and class names. Slate, gray, red, blue, green, purple and more - copy any shade from 50 to 950.",
+      "All 26 Tailwind CSS v4 color families with hex, OKLCH and class names. Switch to v3 for the older hex codes.",
     url: `${siteConfig.domain}/tailwind-colors`,
     type: "website",
   },
@@ -41,9 +43,9 @@ export default function TailwindColorsPage() {
     <>
       <StructuredData
         data={buildWebPageSchema({
-          title: "Tailwind CSS Colors - All Swatches, Hex Codes & Class Names",
+          title: "Tailwind CSS Colors: v4 and v3 Hex Codes & Class Names",
           description:
-            "Browse all Tailwind CSS colors with hex codes and class names. Copy any shade from 50 to 950 instantly.",
+            "All 26 Tailwind CSS v4 color families with hex, OKLCH and class names, plus the v3 hex codes.",
           url,
         })}
       />

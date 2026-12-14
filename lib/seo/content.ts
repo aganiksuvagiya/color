@@ -4668,7 +4668,7 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "real-estate-websites",
-    title: "Best Colors for Real Estate Websites: 6 Realtor Color Palettes",
+    title: "Real Estate Color Palette: 6 Realtor Palettes With Hex Codes",
     paletteColors: ["#1E3A5F", "#1E40AF", "#64748B", "#B8860B", "#F8FAFC"],
     description:
       "6 real estate color palettes with hex codes for luxury agents, brokerages, coastal markets, commercial property, and land sales, each with a website preview.",
@@ -4994,7 +4994,7 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "law-firm-websites",
-    title: "Best Colors for Law Firm Websites: 6 Legal Color Palettes",
+    title: "Law Firm Color Palette: 6 Legal Palettes With Hex Codes",
     description:
       "6 law firm color palettes with hex codes for corporate, personal injury, family law, boutique, and estate planning firms, each with a website preview and WCAG contrast.",
     ...industryPaletteSets["law-firm-websites"],
@@ -5077,12 +5077,12 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "dental-websites",
-    title: "Best Colors for Dental Websites: 6 Dental Color Palettes",
+    title: "Dental Office Color Palette: 6 Website Palettes With Hex Codes",
     description:
-      "6 dental color palettes with hex codes for general, cosmetic, pediatric, orthodontic, and family practices, each shown on a sample website with its WCAG contrast.",
+      "6 dental office color palettes with hex codes for general, cosmetic, pediatric, orthodontic, and family practices, each shown on a sample website with its WCAG contrast.",
     ...industryPaletteSets["dental-websites"],
     answer:
-      "The best colors for dental websites are light blue and mint paired with clean white and soft neutrals - a lighter, friendlier version of the trust-blue used across healthcare. Dental practices need to feel clean and modern without the heavier, more clinical tone hospitals use, since most visitors are booking a routine or cosmetic appointment rather than dealing with a medical emergency.",
+      "The best colors for a dental office website are light blue and mint paired with clean white and soft neutrals - a lighter, friendlier version of the trust-blue used across healthcare. Dental practices need to feel clean and modern without the heavier, more clinical tone hospitals use, since most visitors are booking a routine or cosmetic appointment rather than dealing with a medical emergency.",
     intent: "commercial",
     keywords: [
       "best colors for dental website",
@@ -5271,10 +5271,10 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "beauty-salon-websites",
-    title: "Best Colors for Beauty Salon Websites: 6 Salon Color Palettes",
+    title: "Hair Salon Color Palette: 6 Beauty Salon Palettes With Hex Codes",
     paletteColors: ["#141414", "#C9A84C", "#5B2A4A", "#BE185D", "#FBF9F6"],
     description:
-      "6 beauty salon color palettes with hex codes for luxury, hair color, nail, med spa, barber and lash studios, each on a sample site with WCAG contrast.",
+      "6 hair and beauty salon color palettes with hex codes for luxury, hair color, nail, med spa, barber and lash studios, each on a sample site with contrast checks.",
     ...industryPaletteSets["beauty-salon-websites"],
     answer:
       "The best salon palettes start from a quiet base, ivory, white or black, with near-black text and one accent that fits the kind of salon: champagne gold for luxury, aubergine for hair color, raspberry for nails, deep teal for a med spa, red and navy for a barbershop. Keep the pale salon colors (blush, champagne, light rose gold) for backgrounds and badges, because they can't hold text: white on blush #F4C2C2 is 1.57:1. For the Book now button, go a shade deeper, like raspberry #BE185D (6.04:1 with white) or plain black.",
@@ -5376,10 +5376,10 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "photography-websites",
-    title: "Best Colors for Photography Websites: 6 Photographer Palettes",
+    title: "Photography Brand Color Palette: 6 Website Palettes With Hex Codes",
     paletteColors: ["#141210", "#C9A27E", "#FDFCFA", "#6E5E52", "#1F3A4D"],
     description:
-      "6 photography website color palettes with hex codes for airy, moody, newborn, commercial, studio and documentary work, each on a sample site with WCAG contrast.",
+      "6 photography brand color palettes with hex codes for airy, moody, newborn, commercial, studio and documentary work, each on a sample site with WCAG contrast.",
     ...industryPaletteSets["photography-websites"],
     answer:
       "The best background for a photography website is a neutral one at either end: a warm near-white like #FDFCFA for light, airy work or a warm near-black like #141210 for dark, moody work, with text at the opposite end and one quiet color for buttons. Pick the side your editing style lives on. Avoid a mid-gray page: on #757575, white text is 4.61:1 and black 4.56:1, so no text color reaches WCAG's 7:1 AAA level there. And any text you put on top of a photo needs a black overlay of about 55% to stay readable over the brightest highlights.",
@@ -5913,10 +5913,10 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "pet-websites",
-    title: "Best Colors for Pet Websites: 6 Pet & Vet Color Palettes",
+    title: "Pet Brand Color Palette: 6 Pet & Vet Palettes With Hex Codes",
     paletteColors: ["#115E59", "#F4A340", "#2747C4", "#A21CAF", "#E9DCC6"],
     description:
-      "6 pet color palettes with hex codes for vet clinics, pet stores, dog groomers, pet food brands, dog daycares and pet sitters, each on a sample site with WCAG contrast.",
+      "6 pet brand color palettes with hex codes for vet clinics, pet stores, dog groomers, pet food brands, dog daycares and pet sitters, each on a sample site with WCAG contrast.",
     ...industryPaletteSets["pet-websites"],
     answer:
       "Pet websites work best with one calm base color and one warm, friendly accent. Vet clinics lean on deep teal or blue with white, pet stores and daycares go brighter with blue, orange or yellow, groomers use soft pastels, and pet food brands use earthy greens and kraft tones. The usual trap is that the friendliest colors are too light for white text: white on orange #F4A340 is 2.07:1 and on teal #3E8E9E 3.77:1. Either deepen the color (#115E59 teal reaches 7.58:1) or put dark text on it.",

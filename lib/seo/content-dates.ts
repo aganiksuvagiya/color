@@ -1,9 +1,55 @@
+import { colorPalettesPath, getLibraryTags } from "@/lib/palette-library";
+import { converterSlugList } from "@/lib/seo/converter-specs";
+import { getShadeFamilies, shadesPath } from "@/lib/shades-data";
+
 // The date of each page's last significant content change (YYYY-MM-DD). It feeds the sitemap
 // <lastmod>, the Article schema's dateModified and the "Updated" line on the page, so the three
 // always agree. Only real dates: a lastmod of "now" on every request tells Google every URL
 // changed constantly, which makes it ignore lastmod for the whole site. Add a page here whenever
 // its content changes substantially; blog posts use their own `updated` date.
 export const contentUpdatedOn: Record<string, string> = {
+  // Pages that had no date until Dec 2026. Dates come from git: the day the page's text, data or
+  // links last changed, leaving out spacing, accessibility and prefetch work. On 2026-10-17 every
+  // page got its current layout, links and structured data, and the converters went live.
+  // Pages git can't date are left out on purpose: the template /colors and /tailwind pages,
+  // /generator, /explore and /trends. Older guides are left out too.
+  ...Object.fromEntries(
+    converterSlugList.map((slug) => [`/${slug}`, slug === "hex-to-rgba" ? "2026-10-29" : "2026-10-17"]),
+  ),
+  ...Object.fromEntries(getShadeFamilies().map((family) => [shadesPath(family.slug), "2026-10-17"])),
+  // Camel's hex code corrected.
+  "/shades-of-brown": "2026-11-18",
+  ...Object.fromEntries(
+    [
+      "/shades", "/color-palettes", "/palettes", "/color-palette-generator", "/color-palette-from-image", "/random-color-generator",
+      "/color-name-finder", "/about",
+      ...[
+        "gradient", "animation", "contrast-fixer", "design-tokens", "image-colors", "image-recolor", "palette-visualizer",
+        "color-harmony", "colorblind-simulator", "tailwind-scale", "color-psychology-explorer", "collage", "playground",
+      ].map((tool) => `/tools/${tool}`),
+    ].map((path) => [path, "2026-10-17"]),
+  ),
+  ...Object.fromEntries(["/color-wheel", "/color-mixing-chart", "/pastel-colors", "/tools/color-mixer"].map((path) => [path, "2026-10-21"])),
+  "/color-picker": "2026-10-24",
+  "/tools/contrast": "2026-10-24",
+  // Color-blind check added to every pair.
+  ...Object.fromEntries(["blue-and-green", "blue-and-black", "blue-and-red"].map((slug) => [`/color-combinations/${slug}`, "2026-11-27"])),
+  "/colors": "2026-12-09",
+  "/color-codes": "2026-12-09",
+  "/tools": "2026-12-09",
+  "/contact": "2026-12-10",
+  "/privacy": "2026-12-10",
+  // Palette sheet image and embed code added to every tag page.
+  ...Object.fromEntries(getLibraryTags().map((tag) => [colorPalettesPath(tag.slug), "2026-12-11"])),
+  // FAQ answers now in the page HTML; hub intros and quick answers rewritten.
+  ...Object.fromEntries(
+    [
+      "/", "/color-converter", "/brand-colors", "/color-meanings", "/comparisons", "/css-colors", "/accessibility", "/web-design",
+      "/marketing-colors", "/guides", "/explainers", "/best-colors-for", "/faqs", "/developer", "/color-psychology", "/color-combinations",
+    ].map((path) => [path, "2026-12-14"]),
+  ),
+  // v4 hex codes and the four new families, with v3 as an option.
+  "/tailwind-colors": "2026-12-14",
   "/best-colors-for/healthcare-websites": "2026-10-23",
   "/best-colors-for/dental-websites": "2026-10-23",
   "/best-colors-for/education-websites": "2026-10-23",
@@ -12,7 +58,6 @@ export const contentUpdatedOn: Record<string, string> = {
   "/best-colors-for/restaurant-websites": "2026-10-23",
   "/best-colors-for/real-estate-websites": "2026-10-23",
   "/best-colors-for/law-firm-websites": "2026-10-23",
-  "/color-palettes/christmas": "2026-10-23",
   ...Object.fromEntries(
     ["gold", "silver", "lavender", "turquoise", "navy", "maroon", "indigo", "violet", "magenta", "coral", "beige", "olive"].map((slug) => [`/color-meanings/${slug}`, "2026-10-29"]),
   ),

@@ -351,9 +351,12 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       "tailwind 500 shade hex",
       "tailwind color chart",
       "tailwind hex colors",
+      "tailwind v4 colors hex",
+      "tailwind v3 colors hex",
+      "tailwind oklch colors",
     ],
     answer:
-      "HueFlow's Tailwind CSS Colors page helps teams browse Tailwind shades quickly, compare scale values, and copy production-ready color references for component systems.",
+      "Tailwind CSS v4 has 26 color families with 11 shades each, 286 colors in all. Click any shade to copy its hex, OKLCH, RGB, HSL or class name, or switch to v3 for the older hex codes.",
     audience: "Frontend teams and Tailwind users shipping interfaces for startups, SaaS products, and marketing sites.",
     useCases: [
       "Find Tailwind shade values faster during implementation",
@@ -370,11 +373,15 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
     explainer: [
       {
         title: "What is the Tailwind color chart",
-        body: "Tailwind ships a default palette of 22 color families (slate, gray, red, orange... through to rose), each with an 11-step scale from 50 (lightest) to 950 (darkest). This page mirrors that full chart with the exact HEX value under every swatch.",
+        body: "Tailwind CSS v4 ships 26 color families, each with 11 steps from 50 (lightest) to 950 (darkest). Nine of them are grays: slate, gray, zinc, neutral and stone, plus mauve, olive, mist and taupe, which arrived in v4.2 in February 2026. The other 17 run from red through to rose. Tailwind v3 has 22 families, because it doesn't have the four new grays.",
       },
       {
-        title: "Using Tailwind colors in tailwind.config",
-        body: "The default palette is available out of the box via classes like bg-blue-500 or text-slate-900 - no config needed. To customize it, extend theme.colors in tailwind.config.js/ts with your own scale, or override a single family while keeping the rest of the default palette.",
+        title: "Why v4 and v3 hex codes differ",
+        body: "Tailwind v3 wrote its palette in hex. Version 4 redrew it in OKLCH, so most shades moved a little: blue-500 went from #3B82F6 to oklch(62.3% 0.214 259.815), which is #2B7FFF on an ordinary screen. Only 57 of the 242 shades that both versions share have the same hex. Tailwind doesn't publish hex codes for v4, so the ones here are its OKLCH values converted to sRGB. If your project is still on v3, switch the version above before you copy.",
+      },
+      {
+        title: "Adding your own colors",
+        body: "Classes like bg-blue-500 and text-slate-900 work without any setup. To add a color in v4, put a variable such as --color-brand-500: #2563EB inside @theme in your CSS file, and bg-brand-500 starts working. In v3, add it under theme.extend.colors in tailwind.config.js. The Copy CSS button on each family gives you the whole scale as an @theme block.",
       },
       {
         title: "Arbitrary values vs. theme colors",
@@ -395,12 +402,12 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       {
         question: "What are the HEX values for Tailwind colors?",
         answer:
-          "Every Tailwind color family has 11 shades (50-950), each with its own fixed HEX value - for example blue-500 is #3B82F6. Search a family above to see its full chart of exact HEX codes.",
+          "They depend on the version. Blue-500 is #3B82F6 in Tailwind v3 and #2B7FFF in v4, and red-500 is #EF4444 in v3 and #FB2C36 in v4. Every family has 11 shades, from 50 to 950. Pick v4 or v3 above, then search a family to see all its codes.",
       },
       {
         question: "How do I use Tailwind colors outside of a Tailwind project?",
         answer:
-          "Copy the HEX value for any shade and use it directly in plain CSS, design tools, or another framework - the values are just standard hex colors, not something tied to Tailwind's build process.",
+          "Copy the HEX value for any shade and paste it into plain CSS, a design tool or another framework. They are ordinary hex colors, so nothing about them needs Tailwind. The OKLCH values work in CSS too, in every current browser.",
       },
       {
         question: "Why does Tailwind's default palette work well as a starting point?",

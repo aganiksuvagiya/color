@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Color Scheme Generator: Lock, Shuffle & Export Palettes | HueFlow",
     description:
-      "Free color palette generator. Create beautiful color schemes, brand palettes, and UI color systems in seconds.",
+      "Free color scheme generator. Press space for a new scheme, lock the colors you like, and export to CSS, Tailwind or JSON.",
     type: "website",
   },
 };
@@ -37,7 +37,7 @@ export default function Page() {
       {/* No FAQ/HowTo markup here: the full-screen app shows neither, and Google's rules
           forbid marking up content that isn't visible on the page. */}
       <StructuredData data={buildSoftwareApplicationSchema()} />
-      <h1 className="sr-only">Color Palette Generator</h1>
+      <h1 className="sr-only">Color Scheme Generator</h1>
       <Suspense>
         <GeneratorPage />
       </Suspense>
