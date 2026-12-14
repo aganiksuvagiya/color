@@ -176,6 +176,8 @@ export type HubPage = {
   answer: string;
   goals: string[];
   featuredLinks: LinkItem[];
+  /** Shown on the page and sent as FAQ structured data, both from this list. */
+  faq?: FaqItem[];
 };
 
 // Contrast figures in data tables are computed from the hex codes, so the two can't disagree.
@@ -7187,6 +7189,32 @@ export const hubs: HubPage[] = [
         .filter((entry) => brandHubIndustries.includes(entry.slug))
         .map((entry) => ({ title: entry.title, href: `/best-colors-for/${entry.slug}`, label: "Industry palettes", paletteColors: entry.paletteColors })),
     ],
+    faq: [
+      {
+        question: "What colors do top brands use?",
+        answer:
+          "There's no single winner. Coca-Cola is known for red, PayPal for blue, Starbucks for green and McDonald's for red and yellow. What they share is that each one is known for one or two colors, not five.",
+      },
+      {
+        question: "What is brand color strategy?",
+        answer:
+          "Deciding which colors your brand uses, what each one is for and where it shouldn't go. It can fit on one page: a main color for buttons and links, one accent, a few neutrals for text and backgrounds, and which text color goes on each of them.",
+      },
+      {
+        question: "How do I choose brand colors?",
+        answer:
+          "Look at what your competitors use, then pick one main color that won't be mistaken for theirs. Check that white or dark text on it reaches 4.5:1, because it will end up on a button. Add a dark text color, a light background and one accent, and try the set on a real page before you settle on it.",
+      },
+      {
+        question: "What colors work best for tech and SaaS brands?",
+        answer: `Blue, indigo and violet are the usual choices. The shade matters more than the hue: #2563EB keeps white button text at ${ratio("#2563EB", "#FFFFFF")}, while the lighter #3B82F6 drops to ${ratio("#3B82F6", "#FFFFFF")} and misses WCAG AA.`,
+      },
+      {
+        question: "What colors work best for healthcare brands?",
+        answer:
+          "Blue is the safe start. In a 2003 survey of 232 people, 34% picked it for the word trust, more than any other color. Hospitals and insurers tend to use darker blues, while telehealth apps often go for brighter teals and greens.",
+      },
+    ],
   },
   {
     slug: "color-meanings",
@@ -7556,7 +7584,9 @@ const routePrefixes = {
   comparisons: "/comparisons",
   bestColorsFor: "/best-colors-for",
   faqs: "/faqs",
-} as const;
+  developer: "/developer",
+  colorPsychology: "/color-psychology",
+} as const satisfies Record<keyof typeof routeCollections, string>;
 
 function buildAutomaticRelatedLinks(entry: ContentEntry) {
   const sourceTokens = new Set([

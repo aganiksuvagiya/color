@@ -130,6 +130,7 @@ export function renderHub(path: string) {
           { name: hub.title, item: url },
         ])}
       />
+      {hub.faq && hub.faq.length > 0 && <StructuredData data={buildFaqSchema(hub.faq)} />}
       <HubPageView hub={hub} directory={directory} />
     </>
   );

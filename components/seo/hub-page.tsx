@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import type { HubPage } from "@/lib/seo/content";
 import { Header } from "@/components/header";
-import { Breadcrumbs, SmallTitle, eyebrow } from "@/components/seo/page-ui";
+import { Breadcrumbs, Faq, SmallTitle, eyebrow } from "@/components/seo/page-ui";
 
 export type HubDirectory = {
   heading: string;
@@ -157,6 +157,19 @@ export function HubPageView({ hub, directory }: { hub: HubPage; directory?: HubD
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ ── */}
+      {hub.faq && hub.faq.length > 0 && (
+        <section className="border-t border-black/[0.06]">
+          <div className="w-full px-6 py-14 sm:px-8 lg:px-12">
+            <p className={eyebrow}>FAQ</p>
+            <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">Questions about {hub.title.toLowerCase()}</h2>
+            <div className="mt-6 max-w-4xl">
+              <Faq items={hub.faq} />
+            </div>
           </div>
         </section>
       )}
