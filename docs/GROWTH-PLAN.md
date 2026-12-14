@@ -71,7 +71,7 @@ Helpers in the same file: `getShadeFamily`, `getResolvedShades` (sorted light to
 - `lib/palette-library.ts` holds about 200 hand-picked palettes of 4–5 colors each, tagged by color, style (pastel, neon, earthy, vintage, dark, minimal) and season.
 - Tag pages at `app/color-palettes/[tag]/page.tsx`, for URLs like `/color-palettes/pastel` and `/color-palettes/blue`. Each has palette cards with copy and "Open in generator", related tags, an intro and an FAQ.
 - A hub at `/color-palettes`.
-- They sit at a new path on purpose. `/palettes/[slug]` holds single named palettes, and those URLs must not change.
+- They sit at a new path on purpose, away from the single named palettes that used to be at `/palettes/[slug]`. Those eight pages were merged into the industry pages and guides on 2026-12-14 (owner's OK) and redirect from `lib/seo/merged-pages.ts`. Keep the redirects.
 - Link the library from the `/palettes` hub (`components/seo/palettes-hub-page.tsx`).
 
 ## Phase 3: Color chart and stronger color pages

@@ -42,66 +42,66 @@ const familyTraits: Record<string, { psychology: string; branding: string }> = {
   neutral: { psychology: "balance, restraint, and readability", branding: "luxury, editorial, enterprise, and interface support systems" },
 };
 
-const familyPairs: Record<string, { palette: string; gradient: string; brand: string; article: string }> = {
+// Related pages per hue family: two industry pages whose palettes lead with that color (or a brand
+// page), a gradient on /gradients and one guide.
+type PageLink = { title: string; href: string };
+
+const industry = (title: string, slug: string): PageLink => ({ title, href: `/best-colors-for/${slug}` });
+const conversionGuide: PageLink = { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" };
+const aiGuide: PageLink = { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" };
+const darkModeGuide: PageLink = { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" };
+const brandMistakesGuide: PageLink = { title: "Common brand color mistakes", href: "/guides/brand-color-palette-mistakes" };
+
+const familyPairs: Record<string, { pages: [PageLink, PageLink]; gradient: string; guide: PageLink }> = {
   red: {
-    palette: "dtc-energy-stack",
+    pages: [industry("Restaurant color palettes", "restaurant-websites"), industry("Fitness and gym color palettes", "fitness-websites")],
     gradient: "sunset-burst",
-    brand: "retail",
-    article: "conversion-color-strategy",
+    guide: conversionGuide,
   },
   orange: {
-    palette: "dtc-energy-stack",
+    pages: [industry("Moving company color palettes", "moving-company-websites"), industry("Construction color palettes", "construction-websites")],
     gradient: "apricot-launch",
-    brand: "saas",
-    article: "startup-website-color-strategy",
+    guide: conversionGuide,
   },
   yellow: {
-    palette: "dtc-energy-stack",
-    gradient: "sunset-burst",
-    brand: "education",
-    article: "conversion-color-strategy",
+    pages: [industry("Construction color palettes", "construction-websites"), industry("Education color palettes", "education-websites")],
+    gradient: "apricot-launch",
+    guide: conversionGuide,
   },
   green: {
-    palette: "fintech-growth-grid",
+    pages: [industry("Yoga and wellness color palettes", "yoga-and-wellness-studio-websites"), industry("Pet website color palettes", "pet-websites")],
     gradient: "mint-horizon",
-    brand: "healthcare",
-    article: "conversion-color-strategy",
+    guide: brandMistakesGuide,
   },
   teal: {
-    palette: "fintech-growth-grid",
-    gradient: "ocean-depth",
-    brand: "healthcare",
-    article: "ai-website-color-strategy",
+    pages: [industry("Healthcare color palettes", "healthcare-websites"), industry("Travel color palettes", "travel-websites")],
+    gradient: "forest-canopy",
+    guide: aiGuide,
   },
   blue: {
-    palette: "saas-trust-spectrum",
+    pages: [industry("SaaS color palettes", "saas-websites"), industry("Corporate color palettes", "corporate-websites")],
     gradient: "ocean-depth",
-    brand: "saas",
-    article: "ai-website-color-strategy",
+    guide: aiGuide,
   },
   purple: {
-    palette: "creative-orbit",
+    pages: [{ title: "Stripe brand colors", href: "/brand-colors/stripe" }, industry("Fintech color palettes", "fintech-brands")],
     gradient: "violet-aurora",
-    brand: "stripe",
-    article: "ai-website-color-strategy",
+    guide: aiGuide,
   },
   pink: {
-    palette: "creative-orbit",
-    gradient: "violet-aurora",
-    brand: "stripe",
-    article: "luxury-brand-color-strategy",
+    pages: [industry("Beauty salon color palettes", "beauty-salon-websites"), industry("Wedding color palettes", "wedding-websites")],
+    gradient: "rose-gold-bloom",
+    guide: brandMistakesGuide,
   },
   brown: {
-    palette: "wellness-nature-calm",
-    gradient: "forest-canopy",
-    brand: "retail",
-    article: "luxury-brand-color-strategy",
+    pages: [industry("Coffee shop color palettes", "coffee-shop-websites"), industry("Photography color palettes", "photography-websites")],
+    gradient: "sunset-burst",
+    guide: brandMistakesGuide,
   },
   neutral: {
-    palette: "luxury-editorial-noir",
+    pages: [industry("Luxury color palettes", "luxury-brand-websites"), industry("Portfolio color palettes", "portfolio-websites")],
     gradient: "midnight-metal",
-    brand: "healthcare",
-    article: "luxury-brand-color-strategy",
+    guide: darkModeGuide,
   },
 };
 
@@ -201,9 +201,8 @@ function buildColorRelatedLinks(descriptor: ColorDescriptor) {
     ...(isRedirectedColorMeaning(baseColorSlug)
       ? []
       : [{ title: `${display} color meaning`, href: `/color-meanings/${baseColorSlug}`, label: "Related color meaning" }]),
-    { title: `${descriptor.hueLabel} palettes`, href: `/palettes/${familyPair.palette}`, label: "Related palette" },
-    { title: `${descriptor.hueLabel} gradients`, href: `/gradients/${familyPair.gradient}`, label: "Related gradient" },
-    { title: `${descriptor.hueLabel} brand colors`, href: `/brand-colors/${familyPair.brand}`, label: "Related branding guide" },
+    ...familyPair.pages.map((link) => ({ ...link, label: "Related industry palettes" })),
+    { title: `${titleCase(familyPair.gradient)} gradient`, href: `/gradients#${familyPair.gradient}`, label: "Related gradient" },
     { title: `${descriptor.hueLabel} accessibility guide`, href: "/accessibility/color-contrast", label: "Related accessibility guide" },
     // Tailwind has no brown scale, and only a few families have a /css-colors page - skip the rest.
     ...(tailwindColorSlugs.includes(guideSlug)
@@ -212,7 +211,7 @@ function buildColorRelatedLinks(descriptor: ColorDescriptor) {
     ...(cssColorSlugs.includes(guideSlug)
       ? [{ title: `${descriptor.hueLabel} CSS guide`, href: `/css-colors/${guideSlug}`, label: "Related CSS page" }]
       : []),
-    { title: `${descriptor.hueLabel} strategy article`, href: `/guides/${familyPair.article}`, label: "Related article" },
+    { ...familyPair.guide, label: "Related article" },
   ];
 }
 
@@ -345,86 +344,6 @@ export function buildProgrammaticColorEntry(slug: string): ContentEntry | null {
       `It fits best for ${descriptor.branding}.`,
       `Its contrast against white is ${contrastOnWhite}:1, so accessibility should be validated before production use.`,
     ],
-  };
-}
-
-const industryProfiles: Record<string, { title: string; focus: string; colors: string[]; palettes: string[]; gradients: string[] }> = {
-  saas: {
-    title: "SaaS",
-    focus: "trust, product clarity, onboarding, and conversion",
-    colors: ["blue", "purple", "teal"],
-    palettes: ["saas-trust-spectrum", "creative-orbit"],
-    gradients: ["ocean-depth", "violet-aurora"],
-  },
-  fintech: {
-    title: "Fintech",
-    focus: "trust, growth, compliance, and product readability",
-    colors: ["blue", "green", "black"],
-    palettes: ["fintech-growth-grid", "saas-trust-spectrum"],
-    gradients: ["ocean-depth", "mint-horizon"],
-  },
-  healthcare: {
-    title: "Healthcare",
-    focus: "trust, calm, accessibility, and clarity",
-    colors: ["blue", "green", "teal"],
-    palettes: ["fintech-growth-grid", "saas-trust-spectrum"],
-    gradients: ["mint-horizon", "ocean-depth"],
-  },
-  retail: {
-    title: "Retail",
-    focus: "attention, urgency, merchandising, and conversion",
-    colors: ["red", "orange", "black"],
-    palettes: ["dtc-energy-stack", "luxury-editorial-noir"],
-    gradients: ["sunset-burst", "apricot-launch"],
-  },
-  education: {
-    title: "Education",
-    focus: "clarity, energy, trust, and motivation",
-    colors: ["blue", "orange", "yellow"],
-    palettes: ["saas-trust-spectrum", "dtc-energy-stack"],
-    gradients: ["apricot-launch", "ocean-depth"],
-  },
-};
-
-export function getProgrammaticBrandColorSlugs(): string[] {
-  return Object.keys(industryProfiles);
-}
-
-export function buildProgrammaticBrandColorEntry(slug: string): ContentEntry | null {
-  const profile = industryProfiles[slug];
-  if (!profile) {
-    return null;
-  }
-
-  const relatedLinks = [
-    ...profile.colors.map((color) => ({ title: `${titleCase(color)} color`, href: `/colors/${color}`, label: "Related color" })),
-    ...profile.palettes.map((palette) => ({ title: `${titleCase(palette)} palette`, href: `/palettes/${palette}`, label: "Related palette" })),
-    ...profile.gradients.map((gradient) => ({ title: `${titleCase(gradient)} gradient`, href: `/gradients/${gradient}`, label: "Related gradient" })),
-    { title: `${profile.title} accessibility guide`, href: "/accessibility/color-contrast", label: "Related accessibility guide" },
-    { title: `${profile.title} conversion guide`, href: "/guides/conversion-color-strategy", label: "Related article" },
-  ];
-
-  return {
-    slug,
-    title: `Best Brand Colors for ${profile.title}`,
-    description: `A ${profile.title.toLowerCase()} brand color guide covering trust, accessibility, palettes, gradients, and conversion patterns.`,
-    answer: `The best brand colors for ${profile.title.toLowerCase()} usually combine shades that support ${profile.focus}. The strongest brand systems connect individual colors to palettes, gradients, accessibility, psychology, and UI implementation so the brand stays consistent across every surface.`,
-    intent: "commercial",
-    keywords: [
-      `${profile.title.toLowerCase()} brand colors`,
-      `best colors for ${profile.title.toLowerCase()}`,
-      `${profile.title.toLowerCase()} website palette`,
-    ],
-    sections: [
-      { title: "Why it matters", body: `${profile.title} brands need colors that work across marketing, product UI, trust building, and accessibility. A disconnected palette usually causes lower clarity, weaker recall, and inconsistent conversion cues.` },
-      { title: "Best use cases", body: `Use these recommendations when building ${profile.title.toLowerCase()} homepages, onboarding flows, product dashboards, email systems, landing pages, and brand guidelines.` },
-      { title: "Common mistakes", body: `The most common mistake is copying category colors without differentiating the palette structure, accessibility rules, and semantic use of primary, accent, and status colors.` },
-    ],
-    faq: [
-      { question: `What color palette works for ${profile.title.toLowerCase()} brands?`, answer: `${profile.colors.map((color) => titleCase(color)).join(", ")} usually work best because they support ${profile.focus} while mapping cleanly to product and marketing systems.` },
-      { question: `How should ${profile.title.toLowerCase()} brands avoid generic colors?`, answer: `Differentiate through palette structure, accent logic, gradients, and typography rather than relying on one category-default hue alone.` },
-    ],
-    relatedLinks,
   };
 }
 

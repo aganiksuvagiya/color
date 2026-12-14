@@ -4,7 +4,7 @@ import { buildPageMetadata, renderHub } from "@/lib/seo/page-utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Resources",
-  description: "Color strategy resources for designers and developers - guides, tools, and implementation references.",
+  description: "Color tools, code charts, contrast guides and design token references for designers and developers, all on one page.",
   path: "/resources",
 });
 export const revalidate = false;

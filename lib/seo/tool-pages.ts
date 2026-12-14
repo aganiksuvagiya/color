@@ -230,8 +230,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       },
     ],
     relatedLinks: [
-      { title: "Gradient pages", href: "/gradients" },
-      { title: "Ocean depth gradient", href: "/gradients/ocean-depth" },
+      { title: "Named CSS gradients", href: "/gradients" },
       { title: "Color animation generator", href: "/tools/animation" },
       { title: "Conversion color strategy", href: "/guides/conversion-color-strategy" },
       { title: "Color mixer", href: "/tools/color-mixer" },
@@ -516,7 +515,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       { title: "Gradient generator", href: "/tools/gradient" },
       { title: "Website color extractor", href: "/tools/website-color-extractor" },
       { title: "Palettes hub", href: "/palettes" },
-      { title: "Luxury brand color strategy", href: "/guides/luxury-brand-color-strategy" },
+      { title: "Luxury color palettes", href: "/best-colors-for/luxury-brand-websites" },
       { title: "Best colors for photography websites", href: "/best-colors-for/photography-websites" },
     ],
   },
@@ -749,7 +748,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
     relatedLinks: [
       { title: "Gradient generator", href: "/tools/gradient" },
       { title: "Trending palettes", href: "/trends" },
-      { title: "Violet aurora gradient", href: "/gradients/violet-aurora" },
+      { title: "Violet Aurora gradient", href: "/gradients#violet-aurora" },
       { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
     ],
   },
@@ -1537,11 +1536,11 @@ export const blogPageContent = {
       href: "/explainers/how-color-psychology-affects-buyers",
     },
     {
-      title: "Blue vs Green for Trust",
-      excerpt: "Compare two high-usage trust colors and decide which works better for your product or brand.",
-      category: "Comparisons",
+      title: "What Color Represents Trust?",
+      excerpt: "Survey numbers for ten colors, whether blue or green is the better pick, and which blues to use.",
+      category: "FAQs",
       readTime: "5 min",
-      href: "/comparisons/blue-vs-green-for-trust",
+      href: "/faqs/trust-colors",
     },
     {
       title: "Best Colors for SaaS Websites",

@@ -173,7 +173,7 @@ const GUIDE_LINKS: { href: string; title: string; meta: string; colors: string[]
 
 const STORIES: { href: string; title: string }[] = [
   { href: "/guides/conversion-color-strategy", title: "Building a conversion-focused color strategy" },
-  { href: "/guides/luxury-brand-color-strategy", title: "Luxury brand color strategy, explained" },
+  { href: "/best-colors-for/luxury-brand-websites", title: "Luxury color palettes for websites" },
   { href: "/color-psychology", title: "Color psychology in web design" },
   { href: "/best-colors-for", title: "Best colors for SaaS, ecommerce, and more" },
   { href: "/accessibility", title: "Building an accessible color palette" },

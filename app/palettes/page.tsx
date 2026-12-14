@@ -5,6 +5,7 @@ import { PalettesLanding } from "@/components/seo/palettes-landing";
 import { StructuredData } from "@/components/seo/structured-data";
 import { colorPalettesPath, generatorHref, getLibraryPalettes, getLibraryTags, getPalettesForTag, type TagKind } from "@/lib/palette-library";
 import { getHubByPath } from "@/lib/seo/content";
+import { curatedPalettes } from "@/lib/seo/curated-palettes";
 import { buildHubMetadata } from "@/lib/seo/page-utils";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildFaqSchema, buildSpeakableSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
@@ -20,12 +21,6 @@ const FAQ = [
   { question: "How do I choose a color palette for my brand?", answer: "Start with your brand personality (trustworthy, bold, playful), pick a primary hue that matches, then build secondary and neutral tones. Use HueFlow's palette generator for instant results." },
 ];
 
-// Industry label for each curated palette page, from its slug.
-const INDUSTRIES: [string, string][] = [
-  ["saas", "SaaS"], ["fintech", "Fintech"], ["luxury", "Luxury"], ["dtc", "DTC"],
-  ["creative", "Creative"], ["wellness", "Wellness"], ["startup", "Startup"], ["dark", "Dark mode"],
-];
-
 // A spread of styles for the "Popular palettes" grid.
 const POPULAR = ["Miami Nights", "Desert Clay", "Baby Shower", "Midnight Code", "70s Lounge", "Emerald Estate", "Ocean Breeze", "Pumpkin Spice", "Lavender Field"];
 
@@ -39,18 +34,7 @@ export default function PalettesPage() {
   const library = getLibraryPalettes();
   const tags = getLibraryTags();
 
-  const curated = hub.featuredLinks
-    .filter((l) => l.paletteColors?.length)
-    .map((l) => {
-      const colors = l.paletteColors ?? [];
-      return {
-        title: l.title,
-        href: l.href,
-        industry: INDUSTRIES.find(([key]) => l.href.includes(key))?.[1] ?? "Other",
-        colors,
-        generatorHref: generatorHref({ name: l.title.replace(/ Palette$/, ""), colors }),
-      };
-    });
+  const curated = curatedPalettes.map((p) => ({ ...p, generatorHref: generatorHref(p) }));
 
   const popular = POPULAR.map((n) => library.find((p) => p.name === n))
     .filter((p): p is (typeof library)[number] => Boolean(p))
@@ -78,7 +62,7 @@ export default function PalettesPage() {
   return (
     <>
       <StructuredData data={buildWebPageSchema({ title: hub.title, description: hub.description, url })} />
-      <StructuredData data={buildCollectionPageSchema({ title: hub.title, description: hub.description, url, items: hub.featuredLinks.map((l) => ({ title: l.title, href: l.href })) })} />
+      <StructuredData data={buildCollectionPageSchema({ title: hub.title, description: hub.description, url, items: tags.map((t) => ({ title: `${t.name} color palettes`, href: colorPalettesPath(t.slug) })) })} />
       <StructuredData data={buildFaqSchema(FAQ)} />
       <StructuredData data={buildSpeakableSchema(["h1", "h2", ".hub-description", ".hub-answer"])} />
       <StructuredData

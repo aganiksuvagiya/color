@@ -107,15 +107,11 @@ export function HubPageView({ hub, directory }: { hub: HubPage; directory?: HubD
                 className="group overflow-hidden rounded-2xl ring-1 ring-black/[0.07] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-18px_rgba(28,23,18,0.35)]"
               >
                 {item.paletteColors && item.paletteColors.length > 0 ? (
-                  item.href.startsWith("/gradients/") ? (
-                    <div className="h-28 w-full" style={{ background: `linear-gradient(to right, ${item.paletteColors.join(", ")})` }} aria-hidden="true" />
-                  ) : (
-                    <div className="flex h-28 w-full" aria-hidden="true">
-                      {item.paletteColors.map((hex, i) => (
-                        <div key={i} className="flex-1" style={{ backgroundColor: hex }} />
-                      ))}
-                    </div>
-                  )
+                  <div className="flex h-28 w-full" aria-hidden="true">
+                    {item.paletteColors.map((hex, i) => (
+                      <div key={i} className="flex-1" style={{ backgroundColor: hex }} />
+                    ))}
+                  </div>
                 ) : (
                   <div className="flex h-28 w-full" aria-hidden="true">
                     {coverColors(item.title).map((c, i) => (

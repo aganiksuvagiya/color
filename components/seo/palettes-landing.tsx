@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { SectionTitle } from "@/components/seo/shades-page";
 import { SwatchStrip, useCopy } from "@/components/seo/swatch-strip";
 
-export type CuratedPalette = { title: string; href: string; industry: string; colors: string[]; generatorHref: string };
+export type CuratedPalette = { name: string; industry: string; colors: string[]; guide: { title: string; href: string }; generatorHref: string };
 export type LibraryCard = { id: string; name: string; colors: string[]; generatorHref: string };
 export type TagTile = { slug: string; name: string; href: string; count: number; strip: string[] };
 type Faq = { question: string; answer: string };
@@ -83,7 +83,7 @@ export function PalettesLanding({
       <section className="border-t border-black/[0.06]">
         <div className="w-full px-6 py-14 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <SectionTitle eyebrow="Curated" title="Brand palettes by industry" body="Complete color systems with roles, examples and guidance - open one for the full breakdown." />
+            <SectionTitle eyebrow="Curated" title="Brand palettes by industry" body="Click a color to copy it, open the palette in the generator, or read the guide for that kind of site." />
             <div role="tablist" aria-label="Filter by industry" className="flex flex-wrap gap-2">
               {industries.map((ind) => {
                 const on = industry === ind;
@@ -106,20 +106,20 @@ export function PalettesLanding({
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {shown.map((p) => (
-              <article key={p.href} className="group overflow-hidden rounded-2xl ring-1 ring-black/[0.07] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-18px_rgba(28,23,18,0.35)]">
+              <article key={p.name} className="group overflow-hidden rounded-2xl ring-1 ring-black/[0.07] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-18px_rgba(28,23,18,0.35)]">
                 <SwatchStrip colors={p.colors} height="h-40" copied={copied} onCopy={copy} className="" />
                 <div className="p-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c2410c]">{p.industry}</p>
                   <h3 className="mt-1.5 text-[17px] font-semibold tracking-[-0.02em]">
-                    <Link prefetch={false} href={p.href} className="transition hover:text-[#c2410c]">{p.title.replace(/ Palette$/, "")}</Link>
+                    {p.name}
                   </h3>
                   <p className="mt-1 truncate font-mono text-[11px] uppercase text-[#1c1712]/60">{p.colors.map((c) => c.slice(1)).join(" · ")}</p>
-                  <div className="mt-4 flex items-center gap-2">
-                    <Link prefetch={false} href={p.href} className="rounded-full bg-[#1c1712] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#c2410c]">
-                      View palette →
-                    </Link>
-                    <Link prefetch={false} href={p.generatorHref} className="rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#1c1712]/65 ring-1 ring-black/[0.12] transition hover:text-[#1c1712] hover:ring-black/25">
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <Link prefetch={false} href={p.generatorHref} aria-label={`Open ${p.name} in the generator`} className="rounded-full bg-[#1c1712] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#c2410c]">
                       Open in generator
+                    </Link>
+                    <Link prefetch={false} href={p.guide.href} className="rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-[#1c1712]/65 ring-1 ring-black/[0.12] transition hover:text-[#1c1712] hover:ring-black/25">
+                      {p.guide.title}
                     </Link>
                   </div>
                 </div>

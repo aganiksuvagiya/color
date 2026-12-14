@@ -1,7 +1,7 @@
 import { blogPath, blogPosts } from "@/lib/blog/posts";
 import { converterSlugList } from "@/lib/seo/converter-specs";
 import { routeCollections } from "@/lib/seo/content";
-import { getProgrammaticBrandColorSlugs, getProgrammaticColorSitemapPaths } from "@/lib/seo/programmatic";
+import { getProgrammaticColorSitemapPaths } from "@/lib/seo/programmatic";
 import { contentUpdatedOn } from "@/lib/seo/content-dates";
 import { siteConfig } from "@/lib/seo/site-config";
 import { colorPalettesPath, getLibraryTags } from "@/lib/palette-library";
@@ -62,7 +62,6 @@ export const staticPages = [
   page("/color-palettes", "weekly", 0.94),
   page("/color-codes", "weekly", 0.9),
   page("/palettes", "weekly", 0.92),
-  page("/gradients", "weekly", 0.9),
   page("/brand-colors", "weekly", 0.9),
   page("/color-meanings", "weekly", 0.88),
   page("/color-combinations", "weekly", 0.88),
@@ -111,11 +110,8 @@ export const colorsSitemap = dynamicEntries(
   0.8,
 );
 
-export const palettesSitemap = [
-  ...dynamicEntries(routeCollections.palettes.map((entry) => `/palettes/${entry.slug}`), "weekly", 0.82),
-  // Palette library tag pages (/color-palettes/pastel, /color-palettes/blue, ...).
-  ...dynamicEntries(getLibraryTags().map((tag) => colorPalettesPath(tag.slug)), "weekly", 0.88),
-];
+// Palette library tag pages (/color-palettes/pastel, /color-palettes/blue, ...).
+export const palettesSitemap = dynamicEntries(getLibraryTags().map((tag) => colorPalettesPath(tag.slug)), "weekly", 0.88);
 
 // "Shades of <color>" pages, served at their search-phrase URL (/shades-of-blue).
 export const shadesSitemap = dynamicEntries(
@@ -124,19 +120,12 @@ export const shadesSitemap = dynamicEntries(
   0.9,
 );
 
-export const gradientsSitemap = dynamicEntries(
-  routeCollections.gradients.map((entry) => `/gradients/${entry.slug}`),
-  "weekly",
-  0.8,
-);
+// The named gradients are all on /gradients. This file stays because robots.txt lists it and Search
+// Console may have it on record, and a sitemap with no URLs is reported as an error.
+export const gradientsSitemap = [page("/gradients", "weekly", 0.9)];
 
 export const brandColorsSitemap = dynamicEntries(
-  [
-    ...routeCollections.brandColors.map((entry) => `/brand-colors/${entry.slug}`),
-    ...getProgrammaticBrandColorSlugs()
-      .filter((slug) => !routeCollections.brandColors.some((entry) => entry.slug === slug))
-      .map((slug) => `/brand-colors/${slug}`),
-  ],
+  routeCollections.brandColors.map((entry) => `/brand-colors/${entry.slug}`),
   "weekly",
   0.82,
 );
@@ -148,7 +137,6 @@ export const guidesSitemap = dynamicEntries(
     ...routeCollections.comparisons.map((entry) => `/comparisons/${entry.slug}`),
     ...routeCollections.bestColorsFor.map((entry) => `/best-colors-for/${entry.slug}`),
     ...routeCollections.faqs.map((entry) => `/faqs/${entry.slug}`),
-    ...routeCollections.resources.map((entry) => `/resources/${entry.slug}`),
     ...routeCollections.accessibility.map((entry) => `/accessibility/${entry.slug}`),
     ...routeCollections.developer.map((entry) => `/developer/${entry.slug}`),
     ...routeCollections.colorPsychology.map((entry) => `/color-psychology/${entry.slug}`),

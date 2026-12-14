@@ -90,6 +90,8 @@ export const contentUpdatedOn: Record<string, string> = {
       "/colors/pink", "/colors/brown", "/colors/purple", "/css-colors/purple",
     ].map((path) => [path, "2026-12-14"]),
   ),
+  // All nine gradients moved onto the hub with their code and text checks.
+  "/gradients": "2026-12-14",
   // Short pages rewritten with computed contrast tables and cited sources.
   ...Object.fromEntries(
     ["/brand-colors/stripe", "/faqs/trust-colors", "/faqs/cta-colors", "/accessibility/color-contrast", "/accessibility/accessible-success-states"].map((path) => [path, "2026-12-14"]),

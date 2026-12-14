@@ -91,8 +91,8 @@ const relatedGroups = [
   // Without this group, related links to pairing pages were silently dropped from the sidebar.
   { label: "Color combinations",         match: "/color-combinations/" },
   { label: "Related color psychology",   match: "/color-psychology/" },
-  { label: "Related palettes",           match: "/palettes/" },
-  { label: "Related gradients",          match: "/gradients/" },
+  // Named gradients are anchors on the /gradients page.
+  { label: "Related gradients",          match: "/gradients#" },
   { label: "Accessibility guides",       match: "/accessibility/" },
   { label: "Branding guides",            match: "/brand-colors/" },
   { label: "Tailwind guides",            match: "/tailwind/" },
@@ -170,7 +170,7 @@ export function ContentPageView({
       label: group.label,
       links: group.match === "/"
         ? relatedLinks.filter((link) =>
-            ["/guides/", "/explainers/", "/comparisons/", "/faqs/", "/resources/", "/blog"].some((p) => link.href.startsWith(p))
+            ["/guides/", "/explainers/", "/comparisons/", "/faqs/", "/blog"].some((p) => link.href.startsWith(p))
           )
         : relatedLinks.filter((link) => link.href.startsWith(group.match)),
     }))

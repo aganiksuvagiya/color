@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 import { redirectedColorMeanings } from "./lib/seo/color-redirects";
 import { converterSlugList } from "./lib/seo/converter-specs";
+import { mergedPages } from "./lib/seo/merged-pages";
 
 const converterSlugPattern = converterSlugList.join("|");
 
@@ -42,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: "/tools/brand-analyzer", destination: "/tools/website-color-extractor", permanent: true },
       // Meaning pages whose content moved into a full /colors rewrite (see color-redirects.ts).
       { source: `/color-meanings/:slug(${redirectedColorMeanings.join("|")})`, destination: "/colors/:slug", permanent: true },
+      // Short pages merged into a stronger page on the same topic (see merged-pages.ts).
+      ...Object.entries(mergedPages).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
   async headers() {

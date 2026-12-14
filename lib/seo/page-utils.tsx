@@ -12,7 +12,7 @@ import { findEntry, findResolvedEntry, getCollection, getColorMeaningOverride, g
 import { richColorPages } from "@/lib/seo/color-pages-rich";
 import { richColorCombinations } from "@/lib/seo/color-combinations-rich";
 import { isRedirectedColorMeaning } from "@/lib/seo/color-redirects";
-import { buildProgrammaticBrandColorEntry, buildProgrammaticColorEntry, getHexDuplicateCanonicalSlug, getProgrammaticBrandColorSlugs, getProgrammaticColorDescriptor } from "@/lib/seo/programmatic";
+import { buildProgrammaticColorEntry, getHexDuplicateCanonicalSlug, getProgrammaticColorDescriptor } from "@/lib/seo/programmatic";
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
@@ -81,8 +81,7 @@ export function buildPageMetadata({
 }
 
 // Hubs only feature hand-authored entries as cards, but /colors and /color-meanings
-// have a page for every named color (and /brand-colors has programmatic industry
-// pages). Without a link from the hub those pages sit in the sitemap with no internal
+// have a page for every named color. Without a link from the hub those pages sit in the sitemap with no internal
 // links, and Google leaves them as "Discovered - currently not indexed". List the rest
 // A-Z so every indexable page is reachable from its hub.
 function getHubDirectory(path: string, featuredHrefs: Set<string>): HubDirectory | undefined {
@@ -97,13 +96,6 @@ function getHubDirectory(path: string, featuredHrefs: Set<string>): HubDirectory
       heading: path === "/colors" ? "All named colors A-Z" : "All color meanings A-Z",
       links: byName(links),
     };
-  }
-
-  if (path === "/brand-colors") {
-    const links = getProgrammaticBrandColorSlugs()
-      .map((slug) => ({ title: buildProgrammaticBrandColorEntry(slug)?.title ?? slug, href: `/brand-colors/${slug}` }))
-      .filter((link) => !featuredHrefs.has(link.href));
-    return links.length > 0 ? { heading: "More industries", links: byName(links) } : undefined;
   }
 
   return undefined;
@@ -157,11 +149,11 @@ const hubSeo: Record<string, { title: string; description: string }> = {
   },
   "/gradients": {
     title: "CSS Gradients: Free Gradient Colors & Generator",
-    description: "Browse named CSS gradients with ready-to-copy code for websites, apps and landing pages, or build your own in the free gradient generator.",
+    description: "9 named CSS gradients with CSS and Tailwind code to copy, and where white or dark text stays readable on each. Or build your own in the free generator.",
   },
   "/brand-colors": {
     title: "Brand Color Palettes by Industry & Company",
-    description: "See the color palettes behind SaaS, fintech, healthcare, luxury and iconic brands, and learn how to choose brand colors for your own business.",
+    description: "Brand color palettes for SaaS, fintech, healthcare, ecommerce, luxury and more, with hex codes and contrast checks, plus Stripe's brand colors.",
   },
   "/color-meanings": {
     title: "Color Meanings: What Each Color Symbolizes",
@@ -289,8 +281,6 @@ export function buildCollectionMetadata<
 function getAllCollections() {
   return {
     colors: getCollection("colors"),
-    palettes: getCollection("palettes"),
-    gradients: getCollection("gradients"),
     brandColors: getCollection("brandColors"),
     colorMeanings: getCollection("colorMeanings"),
     colorCombinations: getCollection("colorCombinations"),
@@ -302,7 +292,6 @@ function getAllCollections() {
     comparisons: getCollection("comparisons"),
     bestColorsFor: getCollection("bestColorsFor"),
     faqs: getCollection("faqs"),
-    resources: getCollection("resources"),
     developer: getCollection("developer"),
     colorPsychology: getCollection("colorPsychology"),
   };
@@ -398,15 +387,6 @@ const findCollectionEntry = cache(function findCollectionEntry<K extends keyof R
     if (rich && base) {
       return resolveContentEntry({ ...base, ...rich, authoredOnly: true });
     }
-  }
-
-  if (key === "brandColors") {
-    const resolved = findResolvedEntry("brandColors", slug);
-    if (resolved) {
-      return resolved;
-    }
-    const entry = buildProgrammaticBrandColorEntry(slug);
-    return entry ? resolveContentEntry(entry) : undefined;
   }
 
   return findResolvedEntry(key, slug);
@@ -530,14 +510,5 @@ export function renderEntryPage({
 }
 
 export function staticParamsFor<K extends keyof ReturnType<typeof getAllCollections>>(key: K) {
-  const authoredSlugs = getAllCollections()[key].map((entry) => entry.slug);
-
-  // brandColors also has programmatic-only profiles (e.g. retail, education) with no
-  // hand-authored entry - include them so those pages get statically generated too.
-  if (key === "brandColors") {
-    const programmaticSlugs = getProgrammaticBrandColorSlugs().filter((slug) => !authoredSlugs.includes(slug));
-    return [...authoredSlugs, ...programmaticSlugs].map((slug) => ({ slug }));
-  }
-
-  return authoredSlugs.map((slug) => ({ slug }));
+  return getAllCollections()[key].map((entry) => ({ slug: entry.slug }));
 }

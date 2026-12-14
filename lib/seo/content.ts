@@ -9,6 +9,8 @@ import {
   richColorMeaningSlugs,
   richColorPageSlugs,
 } from "./indexable-colors";
+import { curatedPalettes } from "./curated-palettes";
+import { namedGradients } from "./gradients";
 import { industryPaletteSets } from "./industry-palettes";
 import { getContrastRatio } from "@/lib/accessibility";
 import { hexToHsl } from "@/lib/color-utils";
@@ -203,8 +205,8 @@ const colors: ContentEntry[] = [
       { title: "SaaS dashboard", body: "Use a blue scale for product hierarchy, paired with neutral surfaces and amber alerts for contrast." },
     ],
     relatedLinks: [
-      { title: "Trusted SaaS palettes", href: "/palettes/saas-trust-spectrum" },
-      { title: "Blue gradients", href: "/gradients/ocean-depth" },
+      { title: "SaaS color palettes", href: "/best-colors-for/saas-websites" },
+      { title: "Ocean Depth gradient", href: "/gradients#ocean-depth" },
       { title: "Blue accessibility guide", href: "/accessibility/color-contrast" },
       { title: "Blue in Tailwind", href: "/tailwind/blue" },
       { title: "Blue CSS guide", href: "/css-colors/blue" },
@@ -231,8 +233,8 @@ const colors: ContentEntry[] = [
       { question: "Can green improve trust?", answer: "Green supports trust when paired with clean typography and strong contrast, but blue usually communicates institutional trust more directly." },
     ],
     relatedLinks: [
-      { title: "Growth-focused palettes", href: "/palettes/fintech-growth-grid" },
-      { title: "Green gradients", href: "/gradients/mint-horizon" },
+      { title: "Fintech color palettes", href: "/best-colors-for/fintech-brands" },
+      { title: "Mint Horizon gradient", href: "/gradients#mint-horizon" },
       { title: "Accessible success colors", href: "/accessibility/accessible-success-states" },
       { title: "Green CSS colors", href: "/css-colors/green" },
       { title: "Green in Tailwind", href: "/tailwind/green" },
@@ -288,7 +290,7 @@ const colors: ContentEntry[] = [
     relatedLinks: [
       { title: "Red and black combinations", href: "/color-combinations/red-and-black" },
       { title: "Best colors for ecommerce websites", href: "/best-colors-for/ecommerce-conversions" },
-      { title: "Red gradients", href: "/gradients/sunset-burst" },
+      { title: "Sunset Burst gradient", href: "/gradients#sunset-burst" },
       { title: "Marketing urgency colors", href: "/marketing-colors" },
       { title: "Red color meaning", href: "/color-meanings/red" },
     ],
@@ -312,10 +314,10 @@ const colors: ContentEntry[] = [
       { question: "What does purple communicate?", answer: "Purple commonly signals imagination, originality, quality, and premium positioning." },
     ],
     relatedLinks: [
-      { title: "Purple-led palettes", href: "/palettes/creative-orbit" },
+      { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
       { title: "Purple Tailwind classes", href: "/tailwind/purple" },
       { title: "Purple meaning guide", href: "/color-meanings/purple" },
-      { title: "Purple gradients", href: "/gradients/violet-aurora" },
+      { title: "Violet Aurora gradient", href: "/gradients#violet-aurora" },
       { title: "Purple CSS guide", href: "/css-colors/purple" },
     ],
   },
@@ -339,9 +341,9 @@ const colors: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Black and gold combinations", href: "/color-combinations/black-and-gold" },
-      { title: "Luxury ecommerce palettes", href: "/palettes/luxury-editorial-noir" },
+      { title: "Luxury color palettes", href: "/best-colors-for/luxury-brand-websites" },
       { title: "Black CSS colors", href: "/css-colors/black" },
-      { title: "Premium gradients", href: "/gradients/midnight-metal" },
+      { title: "Midnight Metal gradient", href: "/gradients#midnight-metal" },
       { title: "Black in Tailwind", href: "/tailwind/black" },
       { title: "Black color meaning", href: "/color-meanings/black" },
     ],
@@ -365,8 +367,8 @@ const colors: ContentEntry[] = [
       { question: "What does orange communicate?", answer: "Orange usually signals enthusiasm, friendliness, and momentum." },
     ],
     relatedLinks: [
-      { title: "Orange conversion palettes", href: "/palettes/dtc-energy-stack" },
-      { title: "Orange gradients", href: "/gradients/apricot-launch" },
+      { title: "Fitness and gym color palettes", href: "/best-colors-for/fitness-websites" },
+      { title: "Apricot Launch gradient", href: "/gradients#apricot-launch" },
       { title: "Orange in web design", href: "/web-design" },
       { title: "Orange accessibility rules", href: "/accessibility/color-contrast" },
       { title: "Orange in Tailwind", href: "/tailwind/orange" },
@@ -408,7 +410,7 @@ const colors: ContentEntry[] = [
       { title: "Tailwind yellow", href: "/tailwind/yellow" },
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "Yellow color meaning", href: "/color-meanings/yellow" },
-      { title: "Apricot launch gradient", href: "/gradients/apricot-launch" },
+      { title: "Apricot Launch gradient", href: "/gradients#apricot-launch" },
     ],
   },
   {
@@ -441,9 +443,9 @@ const colors: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Red color meaning", href: "/colors/red" },
-      { title: "Rose gold bloom gradient", href: "/gradients/rose-gold-bloom" },
+      { title: "Rose Gold Bloom gradient", href: "/gradients#rose-gold-bloom" },
       { title: "Pink color meaning", href: "/color-meanings/pink" },
-      { title: "Luxury brand color strategy", href: "/guides/luxury-brand-color-strategy" },
+      { title: "Beauty salon color palettes", href: "/best-colors-for/beauty-salon-websites" },
     ],
   },
   {
@@ -478,7 +480,7 @@ const colors: ContentEntry[] = [
       { title: "Blue color meaning", href: "/colors/blue" },
       { title: "Green color meaning", href: "/colors/green" },
       { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
-      { title: "Mint horizon gradient", href: "/gradients/mint-horizon" },
+      { title: "Mint Horizon gradient", href: "/gradients#mint-horizon" },
       { title: "Teal color meaning", href: "/color-meanings/teal" },
       { title: "Healthcare website color palettes", href: "/best-colors-for/healthcare-websites" },
     ],
@@ -584,9 +586,9 @@ const colors: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Wellness nature calm palette", href: "/palettes/wellness-nature-calm" },
+      { title: "Coffee shop color palettes", href: "/best-colors-for/coffee-shop-websites" },
       { title: "Brown color meaning", href: "/color-meanings/brown" },
-      { title: "Forest canopy gradient", href: "/gradients/forest-canopy" },
+      { title: "Forest Canopy gradient", href: "/gradients#forest-canopy" },
     ],
   },
   {
@@ -678,482 +680,12 @@ const colors: ContentEntry[] = [
       { title: "Healthcare website color guide", href: "/best-colors-for/healthcare-websites" },
       { title: "Color contrast checker", href: "/tools/contrast" },
       { title: "WCAG contrast guide", href: "/accessibility/color-contrast" },
-      { title: "Cool color palettes", href: "/palettes/fintech-growth-grid" },
-    ],
-  },
-];
-
-const palettes: ContentEntry[] = [
-  {
-    slug: "saas-trust-spectrum",
-    title: "SaaS Trust Spectrum Palette",
-    description: "A conversion-focused SaaS palette built around blue trust signals, crisp neutrals, and accessible accents.",
-    answer:
-      "The SaaS Trust Spectrum palette works because it combines blue-led trust cues with quiet neutrals and clear success or warning accents. It is especially effective for landing pages, dashboards, and onboarding flows.",
-    intent: "commercial",
-    keywords: ["best saas color palette", "blue saas palette", "trust palette for software"],
-    sections: [
-      { title: "Core colors", body: "Use navy and cobalt for structure, cloud neutrals for breathing room, and one mint accent for positive actions." },
-      { title: "Where it converts", body: "This palette tends to perform well on pricing pages, feature grids, and B2B landing pages where confidence beats hype." },
-      { title: "Implementation", body: "Create a 50-900 scale for the primary blue and reserve the brightest tone for buttons and links." },
-    ],
-    faq: [
-      { question: "What is the best color palette for SaaS websites?", answer: "A blue-led palette with accessible neutrals is the strongest default because it improves trust and keeps product hierarchy clear." },
-      { question: "What accent color fits blue SaaS branding?", answer: "Mint, teal, or soft amber usually add contrast without weakening trust." },
-    ],
-    paletteColors: ["#1E3A5F", "#2563EB", "#94A3B8", "#F1F5F9", "#10B981"],
-    relatedLinks: [
-      { title: "Blue color meaning", href: "/colors/blue" },
-      { title: "Fintech brand colors", href: "/brand-colors/fintech" },
-      { title: "Ocean depth gradient", href: "/gradients/ocean-depth" },
-    ],
-  },
-  {
-    slug: "fintech-growth-grid",
-    title: "Fintech Growth Grid Palette",
-    description: "A fintech palette balancing deep trust blues with optimistic greens for growth, savings, and investing products.",
-    answer:
-      "For fintech brands, the best palette usually combines dark blue trust anchors with a disciplined green success system. That pairing communicates security and progress without feeling too consumer-gimmicky.",
-    intent: "commercial",
-    keywords: ["fintech color palette", "best colors for fintech", "finance brand palette"],
-    sections: [
-      { title: "Trust plus momentum", body: "Blue handles reliability while green carries growth, portfolio wins, and account health." },
-      { title: "Product use cases", body: "This palette works well for account summaries, performance charts, onboarding, and wallet experiences." },
-      { title: "Avoid neon overload", body: "Overly bright greens can cheapen the brand. Use richer emerald tones for a more institutional feel." },
-    ],
-    faq: [
-      { question: "What color palette works for fintech brands?", answer: "Blue and green usually work best because they combine trust, clarity, and growth signals in one system." },
-      { question: "Should fintech use black instead?", answer: "Black can help premium positioning, but most fintech products still need blue or green to support trust and financial progress." },
-    ],
-    paletteColors: ["#1E3A5F", "#1D4ED8", "#059669", "#ECFDF5", "#D97706"],
-    relatedLinks: [
-      { title: "Green color meaning", href: "/colors/green" },
-      { title: "Fintech brand colors", href: "/brand-colors/fintech" },
-      { title: "Accessible success states", href: "/accessibility/accessible-success-states" },
-    ],
-  },
-  {
-    slug: "luxury-editorial-noir",
-    title: "Luxury Editorial Noir Palette",
-    description: "A black, ivory, and metallic accent palette for premium ecommerce, hospitality, and editorial brands.",
-    answer:
-      "Luxury brands often perform best with restrained palettes built around black, ivory, and one metallic or jewel accent. The goal is to increase perceived quality rather than maximize color variety.",
-    intent: "commercial",
-    keywords: ["luxury color palette", "premium brand colors", "black gold palette"],
-    sections: [
-      { title: "Premium hierarchy", body: "Black and ivory establish authority while gold, bronze, or plum accents create contrast without clutter." },
-      { title: "Best use cases", body: "Fashion, jewelry, premium skincare, hospitality, and boutique consulting brands benefit most from this approach." },
-      { title: "Conversion logic", body: "Luxury shoppers respond more to quality signals and restraint than to loud promotional energy." },
-    ],
-    faq: [
-      { question: "What colors feel luxurious?", answer: "Black, ivory, deep jewel tones, and metallic-inspired accents usually feel most premium." },
-      { question: "Should luxury websites use bright colors?", answer: "Usually only as selective accents because too much saturation can reduce the perception of refinement." },
-    ],
-    paletteColors: ["#0A0A0A", "#1C1C1C", "#B8962E", "#F5F0E8", "#FFFFFF"],
-    relatedLinks: [
-      { title: "Black color meaning", href: "/colors/black" },
-      { title: "Black and gold combination", href: "/color-combinations/black-and-gold" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
-    ],
-  },
-  {
-    slug: "creative-orbit",
-    title: "Creative Orbit Palette",
-    description: "A vibrant palette for AI tools, creator brands, and modern product launches that need standout visual personality.",
-    answer:
-      "Creative brands often need a palette with more personality than standard enterprise blue. A purple-led system with coral or electric accents can create memorability without sacrificing product usability.",
-    intent: "commercial",
-    keywords: ["creative brand palette", "ai product colors", "purple product palette"],
-    sections: [
-      { title: "Differentiation", body: "Purple and magenta help products feel imaginative and future-facing in crowded software categories." },
-      { title: "UI balance", body: "Keep core surfaces neutral and reserve the brighter colors for hero sections, highlights, and key CTA moments." },
-      { title: "Brand use cases", body: "This palette suits AI assistants, design tools, creator platforms, and launch campaigns." },
-    ],
-    faq: [
-      { question: "What is a good palette for AI products?", answer: "A distinct but usable palette often starts with purple, indigo, or deep blue, balanced by soft neutrals." },
-      { question: "Can colorful palettes still be accessible?", answer: "Yes, as long as text, buttons, and states use tested contrast ratios rather than relying on brightness alone." },
-    ],
-    paletteColors: ["#5B21B6", "#A855F7", "#EC4899", "#F59E0B", "#1F2937"],
-    relatedLinks: [
-      { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "Violet aurora gradient", href: "/gradients/violet-aurora" },
-      { title: "Tailwind purple guide", href: "/tailwind/purple" },
-    ],
-  },
-  {
-    slug: "wellness-nature-calm",
-    title: "Wellness Nature Calm Palette",
-    description: "A soft green, sage, and warm cream palette for wellness brands, health apps, and mindfulness products.",
-    answer:
-      "The Wellness Nature Calm palette works for health and wellness brands because it uses muted greens and warm creams that feel restorative without being clinical. It builds trust without medical coldness.",
-    intent: "commercial",
-    keywords: ["wellness color palette", "health app colors", "green wellness palette", "mindfulness brand colors"],
-    sections: [
-      { title: "Restorative without clinical", body: "Muted sage and warm cream feel human and approachable, unlike stark hospital whites and blues." },
-      { title: "Product use cases", body: "Ideal for meditation apps, supplement brands, yoga studios, mental health platforms, and organic food brands." },
-      { title: "Pairing with typography", body: "Use warm charcoal or dark green for text instead of black to keep the palette cohesive and soft." },
-    ],
-    faq: [
-      { question: "What palette works for wellness brands?", answer: "Soft greens, sage, warm creams, and muted teal usually feel most restorative and trustworthy for wellness." },
-      { question: "Can wellness brands use bold colors?", answer: "Sparingly. A single energetic accent like bright green or coral can add life without breaking the calm feel." },
-    ],
-    paletteColors: ["#4A7C59", "#87B99A", "#D4C5A9", "#F2EAD3", "#3D2B1F"],
-    relatedLinks: [
-      { title: "Green color meaning", href: "/colors/green" },
-      { title: "Mint horizon gradient", href: "/gradients/mint-horizon" },
-      { title: "Healthcare website colors guide", href: "/best-colors-for/healthcare-websites" },
-    ],
-  },
-  {
-    slug: "startup-bold-modern",
-    title: "Startup Bold Modern Palette",
-    description: "A high-energy palette for startup landing pages that need memorability, product energy, and modern credibility.",
-    answer:
-      "The Startup Bold Modern palette combines a confident dark neutral base with a vibrant action accent and a clean supporting hue. It gives early-stage brands a polished, energetic look without feeling unserious.",
-    intent: "commercial",
-    keywords: ["startup color palette", "bold startup colors", "modern brand palette", "launch page colors"],
-    sections: [
-      { title: "First impression", body: "A bold palette immediately communicates confidence and direction, which is critical for startups building credibility fast." },
-      { title: "Hero section role", body: "Use the bold accent on the headline CTA, badge, and hero illustration. Keep body copy and form elements on clean, neutral surfaces." },
-      { title: "Scaling into product", body: "As the product grows, the palette can evolve by adding semantic roles for states and data without replacing the core brand hues." },
-    ],
-    faq: [
-      { question: "What palette works for a startup website?", answer: "A modern dark base with one bold accent and a clean secondary creates credibility and energy at the same time." },
-      { question: "Should startups use trendy colors?", answer: "Trend-adjacent colors can help with early visibility, but the palette should still feel coherent in pitch decks, ads, and product UI." },
-    ],
-    paletteColors: ["#111827", "#6366F1", "#F59E0B", "#E5E7EB", "#FFFFFF"],
-    relatedLinks: [
-      { title: "Startup website color strategy", href: "/guides/startup-website-color-strategy" },
-      { title: "Violet aurora gradient", href: "/gradients/violet-aurora" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
-    ],
-  },
-  {
-    slug: "dark-mode-pro",
-    paletteColors: ["#0D1117", "#161B22", "#21262D", "#388BFD", "#3FB950"],
-    title: "Dark Mode Pro Palette",
-    description: "A professional dark UI palette for developer tools, dashboards, and data-heavy SaaS products.",
-    answer:
-      "The Dark Mode Pro palette gives developer tools and data-heavy apps a polished dark foundation with enough surface layering and accent contrast to stay usable across long work sessions.",
-    intent: "commercial",
-    keywords: ["dark mode palette", "dark ui palette", "developer tool colors", "dark dashboard colors"],
-    sections: [
-      { title: "Surface layering", body: "Use three to four dark tones for background, surface, raised card, and border to create depth without relying on borders alone." },
-      { title: "Accent at rest and active", body: "A single electric accent - blue, green, or orange - handles primary actions, active states, and focus rings across the whole product." },
-      { title: "Data and chart colors", body: "For dashboards, add four to six categorical colors that remain distinct even for users with common forms of color blindness." },
-    ],
-    faq: [
-      { question: "What is the best dark mode palette for SaaS?", answer: "A layered dark neutral system with one electric accent and semantic state colors typically works best for dense product UI." },
-      { question: "Should developer tools always use dark mode?", answer: "Dark mode is strongly preferred by most developers and power users, so dark-first design is usually the right call." },
-    ],
-    relatedLinks: [
-      { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
-      { title: "Contrast checker", href: "/tools/contrast" },
-      { title: "SaaS product UI color guide", href: "/guides/saas-product-ui-color-guide" },
-    ],
-  },
-  {
-    slug: "dtc-energy-stack",
-    paletteColors: ["#1A1A1A", "#F15B2A", "#FFFFFF", "#E8E8E8", "#D4380D"],
-    title: "DTC Energy Stack Palette",
-    description: "A high-conversion palette for ecommerce and DTC brands using warm action colors with grounded neutrals.",
-    answer:
-      "DTC and ecommerce brands often benefit from warm, action-oriented palettes built around orange, red, or coral, grounded by dark neutrals. These systems drive momentum without becoming chaotic.",
-    intent: "commercial",
-    keywords: ["ecommerce color palette", "dtc palette", "best colors for conversions"],
-    sections: [
-      { title: "Why it converts", body: "Warm action colors help CTAs and promotional blocks stand out, especially when paired with structured typography and enough white space." },
-      { title: "Best channels", body: "Use this palette across landing pages, paid campaign pages, and high-intent product detail pages." },
-      { title: "Design discipline", body: "Limit the palette to one warm action color plus one calm secondary hue so the page still feels premium." },
-    ],
-    faq: [
-      { question: "What colors increase conversions?", answer: "Colors that match audience expectations and create clear visual hierarchy usually convert best. Warm accents often help CTAs stand out." },
-      { question: "What colors attract customers?", answer: "Blue attracts trust-focused buyers, while warm colors like orange and red attract attention and urgency-driven clicks." },
-    ],
-    relatedLinks: [
-      { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Red color meaning", href: "/colors/red" },
-      { title: "Sunset burst gradient", href: "/gradients/sunset-burst" },
-    ],
-  },
-];
-
-const gradients: ContentEntry[] = [
-  {
-    slug: "ocean-depth",
-    paletteColors: ["#0C2E6E", "#1351B4", "#1E8FD8", "#38C4E8", "#A8E6F0"],
-    title: "Ocean Depth Gradient",
-    description: "A blue-to-cyan gradient for SaaS hero sections, trust-heavy product pages, and fintech marketing sites.",
-    answer:
-      "Ocean Depth is a strong gradient for SaaS and fintech because it blends institutional blue with energetic cyan. It feels modern without losing trust, which makes it useful for hero banners and onboarding surfaces.",
-    intent: "commercial",
-    keywords: ["blue gradient for saas", "fintech gradient", "trust gradient"],
-    sections: [
-      { title: "Where it works", body: "Use it in hero sections, login screens, product illustrations, and onboarding cards that need motion and depth." },
-      { title: "Accessibility note", body: "Do not place smaller text on the brightest midpoint without testing contrast. Overlay dark surfaces or use large display typography." },
-      { title: "Pairing", body: "Ocean Depth pairs naturally with blue-led palettes and silver or mint accents." },
-    ],
-    faq: [
-      { question: "What is the best gradient for SaaS websites?", answer: "Blue-led gradients with restrained contrast usually work best because they feel modern while preserving trust." },
-      { question: "Are gradients good for conversion pages?", answer: "Yes, when used to support hierarchy and brand personality rather than replacing clear layout structure." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "SaaS trust palette", href: "/palettes/saas-trust-spectrum" },
-      { title: "Blue color page", href: "/colors/blue" },
-      { title: "UI color guidance", href: "/web-design" },
-    ],
-  },
-  {
-    slug: "sunset-burst",
-    paletteColors: ["#C2410C", "#EA580C", "#F97316", "#FB923C", "#FED7AA"],
-    title: "Sunset Burst Gradient",
-    description: "A warm orange-to-red gradient for commerce, launch pages, promotions, and energetic creator brands.",
-    answer:
-      "Sunset Burst is best for warm, high-energy experiences that need urgency and momentum. It performs well on promotional sections, creator brand pages, and product launches that need visual lift.",
-    intent: "commercial",
-    keywords: ["warm conversion gradient", "orange red gradient", "marketing page gradient"],
-    sections: [
-      { title: "Marketing role", body: "Use this gradient on sale banners, launch hero panels, and mid-page breakouts where you want to create action." },
-      { title: "Brand fit", body: "It suits commerce, hospitality, entertainment, and social products better than regulated enterprise products." },
-      { title: "Contrast rules", body: "Warm gradients need dark overlays or strong white typography weights to remain readable." },
-    ],
-    faq: [
-      { question: "Do warm gradients improve conversions?", answer: "They can increase attention, especially for campaign pages, but clarity and offer quality still matter more than color alone." },
-      { question: "What industries fit orange-red gradients?", answer: "DTC, events, hospitality, entertainment, and creator brands usually benefit most." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "DTC energy stack palette", href: "/palettes/dtc-energy-stack" },
-      { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Marketing colors", href: "/marketing-colors" },
-    ],
-  },
-  {
-    slug: "violet-aurora",
-    paletteColors: ["#2E1065", "#4C1D95", "#7C3AED", "#A855F7", "#DDD6FE"],
-    title: "Violet Aurora Gradient",
-    description: "A purple-to-indigo gradient for AI products, creative tooling, and innovation-led landing pages.",
-    answer:
-      "Violet Aurora helps AI and creative software look distinctive by blending premium indigo depth with more imaginative violet energy. It is a strong choice for hero sections, launch pages, and feature callouts.",
-    intent: "commercial",
-    keywords: ["ai gradient", "purple gradient", "creative software gradient"],
-    sections: [
-      { title: "Best use cases", body: "Use it for innovation messaging, product launches, feature highlights, and illustrations for creative tools." },
-      { title: "Visual tone", body: "The gradient feels future-facing, but it needs calm neutrals around it to avoid visual overload." },
-      { title: "Product caution", body: "Keep form fields and dense UI elements on solid surfaces rather than inside the gradient itself." },
-    ],
-    faq: [
-      { question: "What gradient works for AI products?", answer: "Purple and indigo gradients often work well because they feel modern, creative, and differentiated." },
-      { question: "Should gradients be used in dashboards?", answer: "Mostly as accents, hero cards, or banners rather than as the background for dense data." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
-      { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
-    ],
-  },
-  {
-    slug: "mint-horizon",
-    paletteColors: ["#064E3B", "#059669", "#34D399", "#6EE7B7", "#A7F3D0"],
-    title: "Mint Horizon Gradient",
-    description: "A green-to-cyan gradient for health apps, wellness brands, and optimistic product states.",
-    answer:
-      "Mint Horizon works well for wellness, health, and growth-oriented brands because it blends calm green reassurance with lighter cyan freshness. It feels clean, positive, and product-friendly.",
-    intent: "commercial",
-    keywords: ["wellness gradient", "green cyan gradient", "health app colors"],
-    sections: [
-      { title: "Wellness positioning", body: "This gradient conveys renewal, cleanliness, and lightness, especially on landing pages and onboarding surfaces." },
-      { title: "Product role", body: "Use it for success modules, empty states, and growth-oriented dashboards rather than dense text surfaces." },
-      { title: "Companion colors", body: "Pair it with slate or charcoal neutrals to keep the system grounded and accessible." },
-    ],
-    faq: [
-      { question: "What colors work for wellness brands?", answer: "Soft greens, mints, teals, and warm neutrals usually perform best because they feel restorative and trustworthy." },
-      { question: "Can wellness colors still convert?", answer: "Yes, as long as the palette keeps enough contrast and hierarchy for calls to action." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Green color meaning", href: "/colors/green" },
-      { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
-      { title: "Accessible success states", href: "/accessibility/accessible-success-states" },
-    ],
-  },
-  {
-    slug: "midnight-metal",
-    paletteColors: ["#111111", "#1C1C1C", "#2D2D2D", "#6B7280", "#9CA3AF"],
-    title: "Midnight Metal Gradient",
-    description: "A charcoal-to-steel gradient for premium brands, dark product themes, and editorial surfaces.",
-    answer:
-      "Midnight Metal supports luxury positioning by adding depth without introducing loud hue shifts. It works especially well for premium ecommerce, automotive, and pro-grade software interfaces.",
-    intent: "commercial",
-    keywords: ["dark luxury gradient", "black silver gradient", "premium website gradient"],
-    sections: [
-      { title: "Use it sparingly", body: "This gradient is most effective in hero panels, section dividers, and visual frames rather than full-page coverage." },
-      { title: "Why it feels premium", body: "Low-chroma dark gradients increase polish and materiality while keeping the focus on typography and imagery." },
-      { title: "Accessibility", body: "Keep text large and bright enough because darker midtones can reduce contrast faster than expected." },
-    ],
-    faq: [
-      { question: "What gradient feels premium?", answer: "Dark, restrained gradients with subtle tonal variation tend to feel more premium than loud rainbow blends." },
-      { question: "Can gradients work for luxury websites?", answer: "Yes, especially when they are understated and paired with elegant typography and spacing." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Luxury editorial noir palette", href: "/palettes/luxury-editorial-noir" },
-      { title: "Black color meaning", href: "/colors/black" },
-      { title: "Luxury brand color guide", href: "/guides/luxury-brand-color-strategy" },
-    ],
-  },
-  {
-    slug: "rose-gold-bloom",
-    paletteColors: ["#9D174D", "#BE185D", "#EC4899", "#F9A8D4", "#B45309"],
-    title: "Rose Gold Bloom Gradient",
-    description: "A blush-to-gold gradient for beauty, fashion, and lifestyle brands that want warmth and luxury.",
-    answer:
-      "Rose Gold Bloom is ideal for beauty, fashion, and premium lifestyle brands because it blends soft blush warmth with gold richness. It feels feminine, elevated, and inviting without being aggressive.",
-    intent: "commercial",
-    keywords: ["rose gold gradient", "beauty brand gradient", "pink gold gradient", "luxury blush gradient"],
-    sections: [
-      { title: "Best brand fit", body: "Beauty, skincare, jewelry, wedding, and lifestyle brands benefit most from this warm, premium gradient." },
-      { title: "Usage guidance", body: "Use it in hero backgrounds, product card overlays, and campaign imagery rather than dense reading surfaces." },
-      { title: "Text contrast", body: "Dark plum or deep brown text works better than black on blush-gold gradients, keeping the palette cohesive." },
-    ],
-    faq: [
-      { question: "What gradient works for beauty brands?", answer: "Blush, rose gold, and peach gradients usually feel most appropriate for beauty and skincare because they feel warm, elegant, and inviting." },
-      { question: "Can rose gold feel professional?", answer: "Yes, especially when paired with restrained typography and clean white space. The key is not overusing the warmth." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Luxury editorial noir palette", href: "/palettes/luxury-editorial-noir" },
-      { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Luxury brand color strategy", href: "/guides/luxury-brand-color-strategy" },
-    ],
-  },
-  {
-    slug: "forest-canopy",
-    paletteColors: ["#14532D", "#166534", "#16A34A", "#059669", "#0D9488"],
-    title: "Forest Canopy Gradient",
-    description: "A deep green-to-teal gradient for sustainability, outdoor, and nature-oriented brand experiences.",
-    answer:
-      "Forest Canopy is a strong gradient for sustainability brands, outdoor products, and eco-conscious companies because it blends deep forest greens with fresher teal tones. It feels grounded and trustworthy.",
-    intent: "commercial",
-    keywords: ["green sustainability gradient", "eco brand gradient", "forest green gradient", "nature gradient"],
-    sections: [
-      { title: "Sustainability signal", body: "This gradient communicates environmental commitment and natural values, especially useful for certified organic, recycled, or eco-friendly products." },
-      { title: "Outdoor and adventure brands", body: "Deep greens and teals map naturally to the outdoors, making them effective for hiking, travel, and outdoor gear brands." },
-      { title: "Product integration", body: "Pair with earthy neutrals and warm creams to keep the system from feeling overly cool or corporate." },
-    ],
-    faq: [
-      { question: "What gradient works for sustainability brands?", answer: "Deep green to teal gradients communicate environmental trust while feeling modern and product-forward." },
-      { question: "Can green gradients work for tech brands?", answer: "Yes, especially for climate tech, agritech, and wellness tech where the green signal aligns with the brand mission." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Green color meaning", href: "/colors/green" },
-      { title: "Wellness nature calm palette", href: "/palettes/wellness-nature-calm" },
-      { title: "Healthcare website colors guide", href: "/best-colors-for/healthcare-websites" },
-    ],
-  },
-  {
-    slug: "deep-space-blue",
-    paletteColors: ["#0A1628", "#0F2A5C", "#1D4ED8", "#3B82F6", "#93C5FD"],
-    title: "Deep Space Blue Gradient",
-    description: "A dark navy-to-electric blue gradient for fintech, enterprise, and data-driven product hero sections.",
-    answer:
-      "Deep Space Blue combines the authority of dark navy with the energy of electric blue. It is a strong choice for hero sections, feature banners, and data-product landing pages that need to feel intelligent and modern.",
-    intent: "commercial",
-    keywords: ["dark blue gradient", "enterprise gradient", "navy electric blue gradient", "fintech hero gradient"],
-    sections: [
-      { title: "Enterprise credibility", body: "Dark navy signals seriousness and authority, while the electric blue lift adds forward momentum without losing institutional weight." },
-      { title: "Data product use cases", body: "Works well for analytics dashboards, security products, financial platforms, and B2B software that needs strong visual presence." },
-      { title: "Typography rules", body: "Light text with strong weight reads cleanly against this gradient. Avoid thin fonts in smaller sizes." },
-    ],
-    faq: [
-      { question: "What is the best gradient for enterprise websites?", answer: "Dark navy gradients with a clean blue highlight usually perform best because they feel sophisticated and technically capable." },
-      { question: "Can dark gradients work on mobile?", answer: "Yes, but reduce the saturation on the electric highlights slightly since they can feel more intense on OLED mobile screens." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "SaaS trust spectrum palette", href: "/palettes/saas-trust-spectrum" },
-      { title: "Blue color meaning", href: "/colors/blue" },
-      { title: "SaaS product UI color guide", href: "/guides/saas-product-ui-color-guide" },
-    ],
-  },
-  {
-    slug: "apricot-launch",
-    paletteColors: ["#FFEDD5", "#FED7AA", "#FB923C", "#F97316", "#EA580C"],
-    title: "Apricot Launch Gradient",
-    description: "A peach-to-orange gradient for onboarding, startups, and friendly high-action product moments.",
-    answer:
-      "Apricot Launch is useful when a product wants warmth and action without the hard edge of red. It works especially well for onboarding banners, education tools, and startup marketing pages.",
-    intent: "commercial",
-    keywords: ["friendly orange gradient", "startup gradient", "onboarding gradient"],
-    sections: [
-      { title: "Friendly action", body: "The gradient feels optimistic and welcoming, which makes it useful for signup prompts and launch announcements." },
-      { title: "Ideal audiences", body: "Early-stage products, education brands, and creator tools often benefit most from this energy." },
-      { title: "Balance with neutrals", body: "Warm gradients need calm backgrounds nearby so the interface does not feel constantly loud." },
-    ],
-    faq: [
-      { question: "What gradient works for startup websites?", answer: "Warm, optimistic gradients can work well if the brand wants energy and approachability more than institutional trust." },
-      { question: "Is orange good for onboarding?", answer: "Yes, orange can make onboarding feel welcoming and action-oriented when contrast is handled correctly." },
-    ],
-    relatedLinks: [
-      { title: "CSS gradient generator", href: "/tools/gradient" },
-      { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Startup website colors guide", href: "/guides/startup-website-color-strategy" },
-      { title: "DTC energy stack palette", href: "/palettes/dtc-energy-stack" },
+      { title: "Blue color palettes", href: "/color-palettes/blue" },
     ],
   },
 ];
 
 const brandColorEntries: ContentEntry[] = [
-  {
-    slug: "saas",
-    title: "Best Brand Colors for SaaS Companies",
-    description: "The strongest SaaS brand colors for trust, product clarity, demos, pricing pages, and B2B growth.",
-    answer:
-      "For most SaaS brands, blue is still the best foundation because it communicates trust and works naturally in product UI. The best-performing SaaS systems then add a secondary accent like teal, mint, or amber for differentiation.",
-    intent: "commercial",
-    keywords: ["best color for saas websites", "saas brand colors", "saas website palette"],
-    sections: [
-      { title: "Why SaaS defaults to blue", body: "Blue supports trust, clarity, and low-friction product exploration, especially in B2B contexts." },
-      { title: "Where to differentiate", body: "Use distinctive accent colors in illustrations, highlights, gradients, and secondary calls to action." },
-      { title: "Landing page guidance", body: "Use a strong neutral system so the product screenshots, pricing cards, and navigation remain clear." },
-    ],
-    faq: [
-      { question: "What is the best color for SaaS websites?", answer: "Blue is usually the strongest default because it signals trust and supports clear UI hierarchy." },
-      { question: "Should SaaS use bright colors?", answer: "Use bright colors as accents rather than as the entire system so trust remains intact." },
-    ],
-    relatedLinks: [
-      { title: "SaaS trust palette", href: "/palettes/saas-trust-spectrum" },
-      { title: "Blue color page", href: "/colors/blue" },
-      { title: "Ocean depth gradient", href: "/gradients/ocean-depth" },
-    ],
-  },
-  {
-    slug: "fintech",
-    title: "Best Brand Colors for Fintech Companies",
-    description: "A fintech color strategy balancing trust, compliance, wealth, and modern digital product design.",
-    answer:
-      "Fintech brands usually perform best with blue-led systems supported by green accents. Blue establishes trust and security, while green communicates growth, gain, and positive account health.",
-    intent: "commercial",
-    keywords: ["fintech brand colors", "best fintech colors", "finance website color palette"],
-    sections: [
-      { title: "Institutional trust", body: "Use deep blue for headers, navigation, and core interactions where security matters." },
-      { title: "Growth signals", body: "Use green for charts, positive deltas, and achievement states rather than spreading it everywhere." },
-      { title: "Premium option", body: "Add graphite or black if the brand wants to feel more investment-grade or wealth-oriented." },
-    ],
-    faq: [
-      { question: "What color palette works for fintech brands?", answer: "Blue and green usually work best because they combine trust, security, and growth." },
-      { question: "Can fintech brands use purple?", answer: "Only if the product is innovation-led and still grounded by stable neutrals and trust signals." },
-    ],
-    relatedLinks: [
-      { title: "Fintech growth palette", href: "/palettes/fintech-growth-grid" },
-      { title: "Green color page", href: "/colors/green" },
-      { title: "Comparison of SaaS vs fintech colors", href: "/comparisons/saas-vs-fintech-brand-colors" },
-    ],
-  },
   {
     slug: "healthcare",
     title: "Healthcare Brand Colors: What Different Types of Healthcare Companies Actually Signal",
@@ -3184,7 +2716,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Blue color meaning", href: "/colors/blue" },
       { title: "Green color meaning", href: "/colors/green" },
-      { title: "Fintech palette", href: "/palettes/fintech-growth-grid" },
+      { title: "Fintech color palettes", href: "/best-colors-for/fintech-brands" },
     ],
   },
   {
@@ -3206,8 +2738,8 @@ const combinations: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Black color page", href: "/colors/black" },
-      { title: "Luxury editorial noir", href: "/palettes/luxury-editorial-noir" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
+      { title: "Luxury color palettes", href: "/best-colors-for/luxury-brand-websites" },
+      { title: "Midnight Metal gradient", href: "/gradients#midnight-metal" },
     ],
   },
   {
@@ -3230,7 +2762,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Red color page", href: "/colors/red" },
       { title: "Marketing colors", href: "/marketing-colors" },
-      { title: "Sunset burst gradient", href: "/gradients/sunset-burst" },
+      { title: "Sunset Burst gradient", href: "/gradients#sunset-burst" },
     ],
   },
   {
@@ -3257,7 +2789,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Blue color meaning", href: "/colors/blue" },
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "DTC energy palette", href: "/palettes/dtc-energy-stack" },
+      { title: "Why blue and orange works", href: "/explainers/why-blue-and-orange-works" },
     ],
   },
   {
@@ -3282,8 +2814,8 @@ const combinations: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
-      { title: "Luxury editorial noir palette", href: "/palettes/luxury-editorial-noir" },
+      { title: "Purple color palettes", href: "/color-palettes/purple" },
+      { title: "Luxury color palettes", href: "/best-colors-for/luxury-brand-websites" },
     ],
   },
   {
@@ -3306,7 +2838,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Black color meaning", href: "/colors/black" },
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Apricot launch gradient", href: "/gradients/apricot-launch" },
+      { title: "Apricot Launch gradient", href: "/gradients#apricot-launch" },
     ],
   },
   {
@@ -3329,7 +2861,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Green color meaning", href: "/colors/green" },
       { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
+      { title: "Purple color palettes", href: "/color-palettes/purple" },
     ],
   },
   {
@@ -3355,7 +2887,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Purple color meaning", href: "/colors/purple" },
       { title: "Black color meaning", href: "/colors/black" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
+      { title: "Midnight Metal gradient", href: "/gradients#midnight-metal" },
     ],
   },
   {
@@ -3381,7 +2913,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Blue color meaning", href: "/colors/blue" },
       { title: "Black color meaning", href: "/colors/black" },
-      { title: "SaaS trust spectrum palette", href: "/palettes/saas-trust-spectrum" },
+      { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
     ],
   },
   {
@@ -3404,7 +2936,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Green color meaning", href: "/colors/green" },
       { title: "Black color meaning", href: "/colors/black" },
-      { title: "Fintech growth grid palette", href: "/palettes/fintech-growth-grid" },
+      { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
     ],
   },
   {
@@ -3427,7 +2959,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Red color meaning", href: "/colors/red" },
       { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "Sunset burst gradient", href: "/gradients/sunset-burst" },
+      { title: "Sunset Burst gradient", href: "/gradients#sunset-burst" },
     ],
   },
   {
@@ -3450,7 +2982,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Red color meaning", href: "/colors/red" },
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Apricot launch gradient", href: "/gradients/apricot-launch" },
+      { title: "Apricot Launch gradient", href: "/gradients#apricot-launch" },
     ],
   },
   {
@@ -3473,7 +3005,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Purple color meaning", href: "/colors/purple" },
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
+      { title: "Purple color palettes", href: "/color-palettes/purple" },
     ],
   },
   {
@@ -3519,7 +3051,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Blue color meaning", href: "/colors/blue" },
       { title: "Purple color meaning", href: "/colors/purple" },
-      { title: "SaaS trust spectrum palette", href: "/palettes/saas-trust-spectrum" },
+      { title: "SaaS color palettes", href: "/best-colors-for/saas-websites" },
     ],
   },
   {
@@ -3565,7 +3097,7 @@ const combinations: ContentEntry[] = [
     relatedLinks: [
       { title: "Green color meaning", href: "/colors/green" },
       { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Apricot launch gradient", href: "/gradients/apricot-launch" },
+      { title: "Apricot Launch gradient", href: "/gradients#apricot-launch" },
     ],
   },
 ];
@@ -3850,7 +3382,7 @@ const guides: ContentEntry[] = [
       { label: "Red", bestFor: "Urgency campaigns", strengths: "Attention and speed", watchouts: "Can feel stressful" },
     ],
     relatedLinks: [
-      { title: "DTC palette", href: "/palettes/dtc-energy-stack" },
+      { title: "Best colors for ecommerce websites", href: "/best-colors-for/ecommerce-conversions" },
       { title: "Marketing colors", href: "/marketing-colors" },
       { title: "CTA color FAQ", href: "/faqs/cta-colors" },
       { title: "Color psychology for email marketing", href: "/guides/email-marketing-color-psychology" },
@@ -3950,60 +3482,12 @@ const guides: ContentEntry[] = [
       { title: "Best colors for SaaS websites", href: "/best-colors-for/saas-websites" },
       { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
       { title: "Finance color palettes", href: "/best-colors-for/finance-websites" },
-      { title: "Creative orbit palette", href: "/palettes/creative-orbit" },
-      { title: "Dark mode pro palette", href: "/palettes/dark-mode-pro" },
+      { title: "Violet Aurora gradient", href: "/gradients#violet-aurora" },
       { title: "Indigo color page", href: "/colors/indigo" },
       { title: "Tailwind colors", href: "/tailwind-colors" },
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
       { title: "Palette generator", href: "/generator" },
-    ],
-  },
-  {
-    slug: "luxury-brand-color-strategy",
-    title: "Luxury Brand Color Strategy",
-    description: "How premium brands use black, ivory, deep jewel tones, and restrained accents to increase perceived value.",
-    answer:
-      "Luxury brands usually perform best with restrained color systems, not louder ones. Black, ivory, and deep accent tones help increase perceived quality because they create focus, contrast, and visual discipline.",
-    intent: "informational",
-    keywords: ["luxury brand colors", "premium color strategy", "best colors for luxury websites"],
-    sections: [
-      { title: "Perceived value", body: "Minimal palettes make spacing, imagery, and typography feel more expensive and curated." },
-      { title: "Where accents belong", body: "Use metallic-inspired or jewel accents in micro-moments, not everywhere." },
-      { title: "Digital implementation", body: "Premium websites should use softened blacks and warm whites for better comfort and polish." },
-    ],
-    faq: [
-      { question: "What colors feel luxurious?", answer: "Black, ivory, deep jewel tones, and restrained metallic accents usually feel most luxurious." },
-      { question: "Do luxury websites need many colors?", answer: "No. Fewer, better-controlled colors usually increase premium perception." },
-    ],
-    relatedLinks: [
-      { title: "Black color page", href: "/colors/black" },
-      { title: "Luxury palette", href: "/palettes/luxury-editorial-noir" },
-      { title: "Black and gold combination", href: "/color-combinations/black-and-gold" },
-    ],
-  },
-  {
-    slug: "startup-website-color-strategy",
-    title: "Startup Website Color Strategy",
-    description: "A guide to choosing startup colors that balance credibility, energy, and category differentiation.",
-    answer:
-      "Startup websites need a balance of credibility and memorability. The strongest systems usually pair a stable base color such as blue or indigo with a warmer accent that adds personality without reducing clarity.",
-    intent: "informational",
-    keywords: ["startup website colors", "best colors for startup websites", "saas startup palette"],
-    sections: [
-      { title: "Why startups miss the mark", body: "Many teams choose colors that look trendy in screenshots but do not support product hierarchy or trust." },
-      { title: "Safe structure", body: "Use one brand-leading hue, one accent, and a disciplined neutral system across site and app." },
-      { title: "Go-to-market fit", body: "Early-stage products need colors that work in ads, decks, landing pages, and product UI at the same time." },
-    ],
-    faq: [
-      { question: "What is the best color for startup websites?", answer: "Blue or indigo is the strongest default, with warmer accents for energy and recall." },
-      { question: "Should startups use bright gradients?", answer: "Only in selective moments so the brand still feels reliable and mature." },
-    ],
-    relatedLinks: [
-      { title: "SaaS brand colors", href: "/brand-colors/saas" },
-      { title: "Apricot launch gradient", href: "/gradients/apricot-launch" },
-      { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" },
-      { title: "Web design color trends for 2026", href: "/guides/color-trends-2026" },
     ],
   },
   {
@@ -4077,33 +3561,8 @@ const guides: ContentEntry[] = [
       { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" },
       { title: "Best CTA color FAQ", href: "/faqs/cta-colors" },
       { title: "Contrast checker", href: "/tools/contrast" },
-      { title: "Startup website color strategy", href: "/guides/startup-website-color-strategy" },
+      { title: "SaaS and startup color palettes", href: "/best-colors-for/saas-websites" },
       { title: "Common brand color mistakes", href: "/guides/brand-color-palette-mistakes" },
-    ],
-  },
-  {
-    slug: "ecommerce-color-strategy",
-    title: "Best Colors for Ecommerce Websites",
-    description: "A guide to choosing ecommerce colors that drive trust, improve product appeal, and increase purchase intent.",
-    answer:
-      "The best ecommerce colors combine trust-building neutrals with one clear action color for CTAs. Blue or dark navy anchors credibility while orange, coral, or warm red drives purchase momentum without feeling aggressive.",
-    intent: "informational",
-    keywords: ["best colors for ecommerce", "ecommerce website colors", "online store color palette", "best cta color for ecommerce"],
-    sections: [
-      { title: "Product page colors", body: "Keep product pages clean with neutral backgrounds so product imagery gets the visual attention it deserves. One action color handles add-to-cart clearly." },
-      { title: "Trust at checkout", body: "Checkout flows convert better when they feel calm. Use blue or deep neutral with a clear green confirmation state." },
-      { title: "Category page hierarchy", body: "Use color to guide users through categories, filters, and featured sections without creating visual overload." },
-    ],
-    faq: [
-      { question: "What is the best color for an ecommerce website?", answer: "A neutral base with one warm action color for CTAs typically works best because it keeps product imagery prominent and purchase paths obvious." },
-      { question: "What color increases online sales?", answer: "Orange and warm red can increase urgency-driven conversions, while blue supports higher-ticket trust-based purchases." },
-    ],
-    relatedLinks: [
-      { title: "DTC energy stack palette", href: "/palettes/dtc-energy-stack" },
-      { title: "Orange color meaning", href: "/colors/orange" },
-      { title: "Conversion color strategy guide", href: "/guides/conversion-color-strategy" },
-      { title: "Marketing colors", href: "/marketing-colors" },
-      { title: "Gradients vs solid colors: which converts better?", href: "/guides/gradient-vs-solid-website-backgrounds" },
     ],
   },
   {
@@ -4202,12 +3661,11 @@ const guides: ContentEntry[] = [
       { title: "W3C: Understanding WCAG 2.2, Non-text Contrast", href: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" },
     ],
     relatedLinks: [
-      { title: "Dark mode pro palette", href: "/palettes/dark-mode-pro" },
       { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
       { title: "Finance color palettes", href: "/best-colors-for/finance-websites" },
       { title: "Black color page", href: "/colors/black" },
-      { title: "Luxury editorial noir palette", href: "/palettes/luxury-editorial-noir" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
+      { title: "Luxury color palettes", href: "/best-colors-for/luxury-brand-websites" },
+      { title: "Midnight Metal gradient", href: "/gradients#midnight-metal" },
       { title: "Tailwind colors", href: "/tailwind-colors" },
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
@@ -4256,10 +3714,10 @@ const guides: ContentEntry[] = [
       { question: "Should SaaS products use dark mode?", answer: "Yes, especially for developer tools, dashboards, and pro applications where users spend long sessions." },
     ],
     relatedLinks: [
-      { title: "SaaS trust spectrum palette", href: "/palettes/saas-trust-spectrum" },
+      { title: "SaaS color palettes", href: "/best-colors-for/saas-websites" },
       { title: "Design token generator", href: "/tools/design-tokens" },
       { title: "Accessibility checker", href: "/tools/contrast" },
-      { title: "Startup website color strategy", href: "/guides/startup-website-color-strategy" },
+      { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
     ],
   },
   {
@@ -4309,7 +3767,7 @@ const guides: ContentEntry[] = [
     },
     relatedLinks: [
       { title: "Color playground", href: "/tools/playground" },
-      { title: "Startup website color strategy", href: "/guides/startup-website-color-strategy" },
+      { title: "SaaS and startup color palettes", href: "/best-colors-for/saas-websites" },
       { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
     ],
   },
@@ -4410,8 +3868,8 @@ const guides: ContentEntry[] = [
       body: "Ask what the page's main job is. If it's persuasion - a hero, a launch announcement, a landing page above the fold - a gradient can help set the mood. If the page's job is a transaction or a decision - pricing, checkout, a form - go solid. Mixing the two within one product page (gradient hero, solid everything below) is usually the safest default.",
     },
     relatedLinks: [
-      { title: "Violet aurora gradient", href: "/gradients/violet-aurora" },
-      { title: "Midnight metal gradient", href: "/gradients/midnight-metal" },
+      { title: "Violet Aurora gradient", href: "/gradients#violet-aurora" },
+      { title: "Midnight Metal gradient", href: "/gradients#midnight-metal" },
       { title: "Contrast checker tool", href: "/tools/contrast" },
     ],
   },
@@ -4463,7 +3921,7 @@ const guides: ContentEntry[] = [
     relatedLinks: [
       { title: "Design token generator", href: "/tools/design-tokens" },
       { title: "Homepage color mistakes", href: "/guides/homepage-color-mistakes-hurting-conversions" },
-      { title: "Color system overview", href: "/resources/color-system-overview" },
+      { title: "Corporate color palettes", href: "/best-colors-for/corporate-websites" },
     ],
   },
   {
@@ -4540,7 +3998,7 @@ const explainers: ContentEntry[] = [
     relatedLinks: [
       { title: "What blue means in color psychology", href: "/color-meanings/blue" },
       { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
-      { title: "Blue vs green for trust", href: "/comparisons/blue-vs-green-for-trust" },
+      { title: "What color represents trust?", href: "/faqs/trust-colors" },
       { title: "Healthcare website color palettes", href: "/best-colors-for/healthcare-websites" },
     ],
   },
@@ -4563,7 +4021,7 @@ const explainers: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Marketing colors", href: "/marketing-colors" },
-      { title: "Color psychology in marketing", href: "/color-psychology/color-psychology-in-marketing" },
+      { title: "Warm vs. cool colors", href: "/color-psychology/warm-vs-cool-colors" },
       { title: "What colors increase conversions?", href: "/guides/conversion-color-strategy" },
     ],
   },
@@ -4619,60 +4077,6 @@ const explainers: ContentEntry[] = [
 ];
 
 const comparisons: ContentEntry[] = [
-  {
-    slug: "saas-vs-fintech-brand-colors",
-    title: "SaaS vs Fintech Brand Colors",
-    description: "A comparison of color strategy differences between SaaS and fintech brands targeting US buyers.",
-    answer:
-      "SaaS and fintech both lean on trust colors, but fintech needs more visible security and financial credibility. SaaS can usually introduce more personality through gradients, accent colors, and playful secondary hues.",
-    intent: "informational",
-    keywords: ["saas vs fintech colors", "fintech brand colors vs saas", "best color for saas websites"],
-    sections: [
-      { title: "Shared foundation", body: "Both categories often start with blue because clarity and trust matter early in the user journey." },
-      { title: "Where fintech is stricter", body: "Fintech usually needs darker anchors, stronger neutrals, and more restrained visual experimentation." },
-      { title: "Where SaaS can stretch", body: "SaaS brands often have more room for personality in gradients, hero accents, and motion design." },
-    ],
-    faq: [
-      { question: "What is the best color for SaaS websites?", answer: "Blue is still the strongest SaaS default, especially when supported by distinctive accents." },
-      { question: "What palette works for fintech brands?", answer: "Blue plus green is usually the best fintech combination for trust and growth." },
-    ],
-    comparisonRows: [
-      { label: "SaaS", bestFor: "Product clarity and trust", strengths: "Flexible accents and gradients", watchouts: "Can look generic" },
-      { label: "Fintech", bestFor: "Security and growth", strengths: "Credibility and clear status cues", watchouts: "Can feel too conservative" },
-    ],
-    relatedLinks: [
-      { title: "SaaS brand colors", href: "/brand-colors/saas" },
-      { title: "Fintech brand colors", href: "/brand-colors/fintech" },
-      { title: "Fintech palette", href: "/palettes/fintech-growth-grid" },
-    ],
-  },
-  {
-    slug: "blue-vs-green-for-trust",
-    title: "Blue vs Green for Trust",
-    description: "Compare blue and green when deciding which color to use for credibility, product trust, and conversion.",
-    answer:
-      "Blue is usually better for pure trust, while green is better for growth and positive progress. If a brand needs institutional credibility, start with blue. If it needs optimism and momentum, add green as support.",
-    intent: "informational",
-    keywords: ["blue vs green trust", "best trust color", "blue or green for websites"],
-    sections: [
-      { title: "Blue's advantage", body: "Blue feels more stable and universal, which makes it stronger in regulated or higher-risk decisions." },
-      { title: "Green's advantage", body: "Green adds positivity, wellness, and growth cues that blue alone may not communicate." },
-      { title: "Best combined strategy", body: "Use blue for the core system and green for positive states, outcomes, and supporting brand cues." },
-    ],
-    faq: [
-      { question: "What color improves trust?", answer: "Blue is usually the strongest trust color, especially in finance, healthcare, and enterprise software." },
-      { question: "Is green trustworthy too?", answer: "Yes, but it tends to communicate growth and wellness more than institutional credibility." },
-    ],
-    comparisonRows: [
-      { label: "Blue", bestFor: "Trust-first brands", strengths: "Stable and clear", watchouts: "Common in many categories" },
-      { label: "Green", bestFor: "Growth-first brands", strengths: "Positive and optimistic", watchouts: "Can lose authority alone" },
-    ],
-    relatedLinks: [
-      { title: "Blue color page", href: "/colors/blue" },
-      { title: "Green color page", href: "/colors/green" },
-      { title: "Blue and green combination", href: "/color-combinations/blue-and-green" },
-    ],
-  },
   {
     slug: "hueflow-vs-coolors",
     title: "HueFlow vs Coolors: Which Free Color Tool Should You Use?",
@@ -4779,6 +4183,10 @@ const bestColorsFor: ContentEntry[] = [
         answer: "Mostly neutrals: a light gray canvas, white cards, slate text and one blue for actions. Status colors go on top as pills with a word in them: #15803D on #DCFCE7 (4.57:1), #B45309 on #FEF3C7 (4.51:1) and #B91C1C on #FEE2E2 (5.30:1).",
       },
       {
+        question: "What are the best colors for a startup website?",
+        answer: "Start from the Startup Landing Page palette above: violet #6D28D9 for buttons and links (7.10:1 with white text), a pale violet #F5F3FF section background, near-black #1E1B4B text and one pink badge. If violet feels too common in your market, swap in another color that holds white text, such as blue #2563EB (5.17:1) or green #047857 (5.48:1), and leave the rest as it is.",
+      },
+      {
         question: "What makes a SaaS color palette look modern?",
         answer: "Fewer colors, not newer ones. A soft white or near-black background, off-black text instead of pure black, one saturated action color like violet #6D28D9 (7.10:1 with white) and one small accent. A matching dark theme helps too.",
       },
@@ -4806,7 +4214,7 @@ const bestColorsFor: ContentEntry[] = [
       { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
       { title: "Fintech brand colors", href: "/best-colors-for/fintech-brands" },
       { title: "Best colors for corporate websites", href: "/best-colors-for/corporate-websites" },
-      { title: "SaaS brand colors", href: "/brand-colors/saas" },
+      { title: "Stripe brand colors", href: "/brand-colors/stripe" },
       { title: "Indigo color page", href: "/colors/indigo" },
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
@@ -4884,6 +4292,10 @@ const bestColorsFor: ContentEntry[] = [
         answer: "A blue, indigo or violet dark enough for white button text, near-black text, a white or very light background and one bright second color for the card and the icon. For example: #6D28D9 buttons (7.10:1 with white) with a pale yellow badge, or black buttons with a lime #C6F432 card.",
       },
       {
+        question: "How are fintech brand colors different from SaaS colors?",
+        answer: "Less in the hue than in where it has to work. Both often start from blue, indigo or violet. A SaaS palette lives mostly on a website and a dashboard. A fintech palette also goes on a card, an app icon and a long list of payments, so it needs a logo that holds up on black, a card color with readable type on it, such as #111111 on lime #C6F432 (14.74:1), and clear colors for pending, failed and refunded.",
+      },
+      {
         question: "What colors should a fintech logo use?",
         answer: "One or two colors that hold up on white and on black, because the logo will show up in light and dark mode. A mid tone such as #8B5CF6 (4.23:1 on white, 4.96:1 on black) works in both. A navy mark needs a light version for dark screens.",
       },
@@ -4911,9 +4323,9 @@ const bestColorsFor: ContentEntry[] = [
     ],
     relatedLinks: [
       { title: "Finance color palettes: gains, losses and dashboards", href: "/best-colors-for/finance-websites" },
-      { title: "SaaS vs fintech brand colors", href: "/comparisons/saas-vs-fintech-brand-colors" },
-      { title: "Best brand colors for fintech companies", href: "/brand-colors/fintech" },
-      { title: "Fintech growth grid palette", href: "/palettes/fintech-growth-grid" },
+      { title: "Stripe brand colors", href: "/brand-colors/stripe" },
+      { title: "What color represents trust?", href: "/faqs/trust-colors" },
+      { title: "Best colors for insurance websites", href: "/best-colors-for/insurance-websites" },
       { title: "Best colors for SaaS websites", href: "/best-colors-for/saas-websites" },
       { title: "Mobile app color guide", href: "/guides/mobile-app-color-guide" },
       { title: "Dark mode color palettes", href: "/guides/dark-mode-color-guide" },
@@ -5060,7 +4472,7 @@ const bestColorsFor: ContentEntry[] = [
     relatedLinks: [
       { title: "Best colors for dental websites", href: "/best-colors-for/dental-websites" },
       { title: "Healthcare brand colors", href: "/brand-colors/healthcare" },
-      { title: "Wellness nature calm palette", href: "/palettes/wellness-nature-calm" },
+      { title: "Yoga and wellness color palettes", href: "/best-colors-for/yoga-and-wellness-studio-websites" },
       { title: "Teal color page", href: "/colors/teal" },
       { title: "Azure color page", href: "/colors/azure" },
       { title: "Why blue builds trust", href: "/explainers/why-blue-builds-trust" },
@@ -5176,7 +4588,7 @@ const bestColorsFor: ContentEntry[] = [
       { title: "Best colors for beauty salon websites", href: "/best-colors-for/beauty-salon-websites" },
       { title: "Best colors for restaurant websites", href: "/best-colors-for/restaurant-websites" },
       { title: "Conversion color strategy", href: "/guides/conversion-color-strategy" },
-      { title: "DTC energy stack palette", href: "/palettes/dtc-energy-stack" },
+      { title: "Best CTA button colors", href: "/faqs/cta-colors" },
       { title: "Orange color page", href: "/colors/orange" },
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "WCAG color contrast guide", href: "/accessibility/color-contrast" },
@@ -6871,7 +6283,7 @@ const bestColorsFor: ContentEntry[] = [
       { title: "Best colors for fitness and gym websites", href: "/best-colors-for/fitness-websites" },
       { title: "Best colors for beauty salon websites", href: "/best-colors-for/beauty-salon-websites" },
       { title: "Why gym brands go black and orange", href: "/explainers/why-gym-brands-go-black-and-orange" },
-      { title: "Wellness nature calm palette", href: "/palettes/wellness-nature-calm" },
+      { title: "Best colors for healthcare websites", href: "/best-colors-for/healthcare-websites" },
       { title: "Green color meaning", href: "/color-meanings/green" },
       { title: "Lavender color meaning", href: "/color-meanings/lavender" },
       { title: "Teal color page", href: "/colors/teal" },
@@ -7579,32 +6991,6 @@ const faqs: ContentEntry[] = [
   },
 ];
 
-const resources: ContentEntry[] = [
-  {
-    slug: "color-system-overview",
-    title: "How HueFlow's Color System Works",
-    description: "An overview of how HueFlow organizes colors - from individual hex codes to palettes, gradients, brand references, and accessibility tools.",
-    answer:
-      "HueFlow covers color from every angle: individual color pages with psychology, shades, and palettes; brand color references; accessibility contrast tools; CSS and Tailwind integration; and a palette generator for designers.",
-    intent: "informational",
-    keywords: ["color system", "color tools", "color palette generator", "hueflow features"],
-    sections: [
-      { title: "Color pages", body: "Every color in the HueFlow library includes hex, RGB, and HSL values, WCAG contrast scores, shades and tints, complementary palettes, and real-world usage examples." },
-      { title: "Palette generator", body: "The generator creates 5-color systems with semantic roles - primary, neutral, accent, success, and warning - ready for CSS variables or Tailwind config export." },
-      { title: "Brand references", body: "HueFlow documents official brand colors for major companies so designers can match, complement, or study how leading brands use color." },
-    ],
-    faq: [
-      { question: "What can I do with HueFlow?", answer: "Generate color palettes, explore individual colors with full format conversions, check accessibility contrast, browse brand colors, and export to CSS or Tailwind - all free, no signup required." },
-      { question: "Is HueFlow free to use?", answer: "Yes, fully free. Generate unlimited palettes, save them to your browser, and share via link with no account needed." },
-    ],
-    relatedLinks: [
-      { title: "Color palette generator", href: "/generator" },
-      { title: "Explore colors", href: "/explore" },
-      { title: "Brand colors", href: "/brand-colors" },
-    ],
-  },
-];
-
 const developerEntries: ContentEntry[] = [
   {
     slug: "design-tokens",
@@ -7719,32 +7105,9 @@ const colorPsychologyEntries: ContentEntry[] = [
       { question: "Can a brand mix warm and cool as equals?", answer: "It's possible but risky - most successful systems pick one temperature as the base and use the other sparingly as accent, rather than splitting evenly." },
     ],
     relatedLinks: [
-      { title: "Color psychology in marketing", href: "/color-psychology/color-psychology-in-marketing" },
+      { title: "Does color affect buying decisions?", href: "/explainers/how-color-psychology-affects-buyers" },
       { title: "Blue color meaning", href: "/color-meanings/blue" },
       { title: "Orange color meaning", href: "/color-meanings/orange" },
-    ],
-  },
-  {
-    slug: "color-psychology-in-marketing",
-    title: "Color Psychology in Marketing",
-    description: "How color choice affects perceived urgency, trust, and price sensitivity across marketing campaigns.",
-    answer:
-      "In marketing, color psychology mostly affects perceived urgency and trust rather than the product itself - the same offer can read as a scam in one palette and premium in another purely from color choice.",
-    intent: "informational",
-    keywords: ["color psychology marketing", "color psychology advertising", "best colors for marketing"],
-    sections: [
-      { title: "Urgency signals", body: "Red and orange increase perceived urgency, which is why sale banners lean on them - but overuse trains an audience to ignore every banner equally." },
-      { title: "Trust signals", body: "Blue is the most consistent trust signal across categories, which is why it dominates finance and B2B marketing specifically." },
-      { title: "Price perception", body: "Black and gold read as premium and can support higher perceived pricing; bright saturated colors read as accessible and mass-market." },
-    ],
-    faq: [
-      { question: "Does color psychology actually affect sales?", answer: "It affects perception (urgency, trust, price tier) more directly than it affects raw conversion rate, which depends more on offer clarity and audience fit." },
-      { question: "What color sells the most?", answer: "There's no universal answer - the right color depends on whether the offer needs to feel urgent, trustworthy, or premium." },
-    ],
-    relatedLinks: [
-      { title: "Warm vs cool colors", href: "/color-psychology/warm-vs-cool-colors" },
-      { title: "Marketing colors hub", href: "/marketing-colors" },
-      { title: "Conversion color strategy", href: "/guides/conversion-color-strategy" },
     ],
   },
   {
@@ -7772,6 +7135,13 @@ const colorPsychologyEntries: ContentEntry[] = [
   },
 ];
 
+// Industry pages shown on /brand-colors next to the brand guides. The short /brand-colors/<industry>
+// pages redirect to these.
+const brandHubIndustries = [
+  "saas-websites", "fintech-brands", "healthcare-websites", "ecommerce-conversions", "education-websites", "finance-websites",
+  "luxury-brand-websites", "corporate-websites", "insurance-websites", "nonprofit-websites",
+];
+
 export const hubs: HubPage[] = [
   {
     slug: "colors",
@@ -7787,31 +7157,36 @@ export const hubs: HubPage[] = [
     slug: "palettes",
     path: "/palettes",
     title: "Color Palettes",
-    description: "Browse curated palettes for SaaS, fintech, luxury, DTC, AI, and conversion-focused design systems.",
+    description: "Copy the hex codes of a ready-made palette, or open it in the generator and change it.",
     answer:
-      "Each palette page shows how colors work together in a specific context - SaaS, fintech, luxury ecommerce, and more - with real examples and ready-to-use color combinations.",
+      "Eight five-color palettes for common kinds of sites, from SaaS to wellness, plus the palette library sorted by style, color and season.",
     goals: ["Browse palettes by industry", "Copy ready-to-use color combinations", "Open a palette in the generator"],
-    featuredLinks: palettes.map((entry) => ({ title: entry.title, href: `/palettes/${entry.slug}`, paletteColors: entry.paletteColors })),
+    featuredLinks: curatedPalettes.map((p) => ({ title: p.guide.title, href: p.guide.href, paletteColors: p.colors })),
   },
   {
     slug: "gradients",
     path: "/gradients",
     title: "Gradients",
-    description: "Gradient generators, use cases, and named gradients for websites, apps, launch pages, and brand systems.",
+    description: "Copy one for a hero, a banner or a card, and see where text on it stays readable.",
     answer:
-      "Each gradient page ties a specific gradient to its color family, category, and UI use case - so you can find gradients that actually fit your design context.",
-    goals: ["Browse named gradients by mood", "Copy CSS for any gradient", "Build a custom one in the generator"],
-    featuredLinks: gradients.map((entry) => ({ title: entry.title, href: `/gradients/${entry.slug}`, paletteColors: entry.paletteColors })),
+      "Nine named gradients with CSS and Tailwind code, and the part of each one where white or dark text passes WCAG AA.",
+    goals: ["Copy the CSS or Tailwind code", "See where text stays readable", "Build a custom one in the generator"],
+    featuredLinks: namedGradients.map((g) => ({ title: `${g.name} gradient`, href: `/gradients#${g.slug}`, paletteColors: g.colors })),
   },
   {
     slug: "brand-colors",
     path: "/brand-colors",
     title: "Brand Colors",
-    description: "Industry and company color strategy pages for SaaS, fintech, healthcare, luxury, and iconic brands.",
+    description: "Brand color palettes by industry, plus Stripe's own colors in hex.",
     answer:
-      "Each brand color page breaks down the palette behind a specific industry or company - what colors they use, why they work, and how to apply the same strategy to your own brand.",
-    goals: ["See real brand color breakdowns", "Compare palettes across industries", "Apply the same logic to your own brand"],
-    featuredLinks: brandColorEntries.map((entry) => ({ title: entry.title, href: `/brand-colors/${entry.slug}` })),
+      "Pick the industry closest to yours. Each palette page shows six or more color sets on a sample website, with the job of every color and its measured contrast, so you can see which one carries a button, a badge or body text before you copy it.",
+    goals: ["Find palettes for your industry", "See each color on a sample site", "Check contrast before you copy"],
+    featuredLinks: [
+      ...brandColorEntries.map((entry) => ({ title: entry.title, href: `/brand-colors/${entry.slug}`, label: "Brand guide", paletteColors: entry.hexVariants?.map((v) => v.hex) })),
+      ...bestColorsFor
+        .filter((entry) => brandHubIndustries.includes(entry.slug))
+        .map((entry) => ({ title: entry.title, href: `/best-colors-for/${entry.slug}`, label: "Industry palettes", paletteColors: entry.paletteColors })),
+    ],
   },
   {
     slug: "color-meanings",
@@ -7854,7 +7229,7 @@ export const hubs: HubPage[] = [
     featuredLinks: [
       { title: "Best colors for SaaS websites", href: "/best-colors-for/saas-websites" },
       { title: "AI website color palettes", href: "/guides/ai-website-color-strategy" },
-      { title: "Startup website color strategy", href: "/guides/startup-website-color-strategy" },
+      { title: "Best colors for ecommerce websites", href: "/best-colors-for/ecommerce-conversions" },
     ],
   },
   {
@@ -7934,7 +7309,13 @@ export const hubs: HubPage[] = [
     answer:
       "Comparison pages help designers and developers make confident decisions by mapping tradeoffs clearly - when to use one color over another, what each communicates, and where each performs best.",
     goals: ["Compare options side by side", "See clear tradeoffs, not just opinions", "Decide with confidence"],
-    featuredLinks: comparisons.map((entry) => ({ title: entry.title, href: `/comparisons/${entry.slug}` })),
+    featuredLinks: [
+      ...comparisons.map((entry) => ({ title: entry.title, href: `/comparisons/${entry.slug}` })),
+      { title: "Blue or green for trust? Survey data for ten colors", href: "/faqs/trust-colors" },
+      { title: "Best CTA button colors: 12 options compared for contrast", href: "/faqs/cta-colors" },
+      { title: "Gradients vs. solid colors for website backgrounds", href: "/guides/gradient-vs-solid-website-backgrounds" },
+      { title: "Warm vs. cool colors: when to use each", href: "/color-psychology/warm-vs-cool-colors" },
+    ],
   },
   {
     slug: "best-colors-for",
@@ -7960,11 +7341,21 @@ export const hubs: HubPage[] = [
     slug: "resources",
     path: "/resources",
     title: "Resources",
-    description: "Strategic resources covering site architecture, content systems, and search growth operations.",
+    description: "The main HueFlow tools, color charts and guides in one list.",
     answer:
-      "Resource pages document HueFlow's approach to color systems, design tooling, and content so designers, developers, and teams can get the most from the platform.",
-    goals: ["See how HueFlow approaches color systems", "Understand the tooling and content behind it", "Get the most out of the platform"],
-    featuredLinks: resources.map((entry) => ({ title: entry.title, href: `/resources/${entry.slug}` })),
+      "Start with a tool if you need a result now, such as a palette or a contrast check. Use the charts to look up a code, and the developer guides when the colors go into a codebase or Figma.",
+    goals: ["Find a tool or a chart fast", "Look up a color code", "Move a palette into code or Figma"],
+    featuredLinks: [
+      { title: "All color tools", href: "/tools", label: "Tools" },
+      { title: "Color palette generator", href: "/color-palette-generator", label: "Tools" },
+      { title: "Contrast checker", href: "/tools/contrast", label: "Tools" },
+      { title: "Color codes chart: HEX, RGB and HSL", href: "/color-codes", label: "Charts" },
+      { title: "Tailwind CSS color codes", href: "/tailwind-colors", label: "Charts" },
+      { title: "Color mixing chart", href: "/color-mixing-chart", label: "Charts" },
+      { title: "WCAG color contrast guide", href: "/accessibility/color-contrast", label: "Guides" },
+      { title: "Design tokens for color, type and spacing", href: "/developer/design-tokens", label: "Guides" },
+      { title: "Figma variables for color handoff", href: "/developer/figma-variables", label: "Guides" },
+    ],
   },
   {
     slug: "developer",
@@ -7993,8 +7384,6 @@ export const hubs: HubPage[] = [
 
 export const routeCollections = {
   colors,
-  palettes,
-  gradients,
   brandColors: brandColorEntries,
   colorMeanings: colorMeaningEntries,
   colorCombinations: combinations,
@@ -8006,7 +7395,6 @@ export const routeCollections = {
   comparisons,
   bestColorsFor,
   faqs,
-  resources,
   developer: developerEntries,
   colorPsychology: colorPsychologyEntries,
 };
@@ -8057,9 +7445,7 @@ export const folderStructure = [
   "app/colors/page.tsx",
   "app/colors/[slug]/page.tsx",
   "app/palettes/page.tsx",
-  "app/palettes/[slug]/page.tsx",
   "app/gradients/page.tsx",
-  "app/gradients/[slug]/page.tsx",
   "app/brand-colors/page.tsx",
   "app/brand-colors/[slug]/page.tsx",
   "app/color-meanings/page.tsx",
@@ -8085,7 +7471,6 @@ export const folderStructure = [
   "app/faqs/page.tsx",
   "app/faqs/[slug]/page.tsx",
   "app/resources/page.tsx",
-  "app/resources/[slug]/page.tsx",
   "app/sitemap.xml/route.ts",
   "app/sitemap-pages.xml/route.ts",
   "app/sitemap-colors.xml/route.ts",
@@ -8160,8 +7545,6 @@ function tokenizeForRelations(value: string) {
 
 const routePrefixes = {
   colors: "/colors",
-  palettes: "/palettes",
-  gradients: "/gradients",
   brandColors: "/brand-colors",
   colorMeanings: "/color-meanings",
   colorCombinations: "/color-combinations",
@@ -8173,7 +7556,6 @@ const routePrefixes = {
   comparisons: "/comparisons",
   bestColorsFor: "/best-colors-for",
   faqs: "/faqs",
-  resources: "/resources",
 } as const;
 
 function buildAutomaticRelatedLinks(entry: ContentEntry) {
