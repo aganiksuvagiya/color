@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Callout, ColorFeature, ColorOfYearTable, Palette, PaletteGrid } from "@/components/blog/blog-blocks";
 import { formatDate } from "@/lib/blog/posts";
 import {
+  AQUA_SPLASH_CODE,
   COTY_AS_OF,
   PANTONE_2027,
   PANTONE_GUIDE_SLUG,
   PANTONE_HISTORY,
+  TIFFANY_BLUE_ESTIMATE,
   allCoty2027Picks,
   hasPantoneGuide,
   type CotyFamily,
@@ -17,6 +19,9 @@ import { contrastRatio } from "@/lib/pastel-colors";
 
 const INK = "#1C1712";
 const WHITE = "#FFFFFF";
+// The CSS named colors, for the Aqua Splash comparison.
+const CSS_TEAL = "#008080";
+const CSS_AQUA = "#00FFFF";
 /** HSL saturation at or below this counts as "toned down" in the patterns section. */
 const MUTED_SATURATION = 14;
 
@@ -33,6 +38,9 @@ const list = (items: string[]) =>
 
 export function ColorOfTheYear2027Post() {
   const pantone = PANTONE_2027;
+  const estimate = pantone && !pantone.hex ? pantone.estimates?.[0]?.hex : undefined;
+  // The comparison section is written for Aqua Splash and needs its estimate for the swatches.
+  const aquaSplash = pantone?.code === AQUA_SPLASH_CODE && estimate ? pantone : null;
   const picks = allCoty2027Picks(pantone);
   const asOf = formatDate(COTY_AS_OF);
   const inFamily = (f: CotyFamily) => picks.filter((p) => p.family === f);
@@ -196,9 +204,57 @@ export function ColorOfTheYear2027Post() {
             </p>
           ) : (
             <p>
-              Pantone doesn&apos;t give a free screen value for {pantone.name}. Its HEX sits behind Pantone Connect, the paid app, so we&apos;ve left it blank instead of guessing. If you need it on a screen, match it by eye against Pantone&apos;s own swatch, and check text contrast once you&apos;ve picked a value.
+              Pantone doesn&apos;t give a free screen value for {pantone.name}. Its HEX sits behind Pantone Connect, the paid app, so the table above leaves it blank.
+              {estimate ? (
+                <>
+                  {" "}Color sites list {list(pantone.estimates!.map((e) => `${e.hex} for the ${e.swatch} swatch`))}. Pantone hasn&apos;t published either, so treat them as estimates. On {estimate}, dark text ({INK}) gives {fmt(ratio(estimate, INK))} and white text gives {fmt(ratio(estimate, WHITE))}
+                  {ratio(estimate, WHITE) < 4.5 && ratio(estimate, INK) >= 4.5 ? ", so it needs dark text." : "."}
+                </>
+              ) : null}
+              {" "}If you need it on a screen, compare your value with Pantone&apos;s own swatch, and check text contrast once you&apos;ve picked one.
             </p>
           )}
+          {aquaSplash ? (
+            <>
+              <h3 id="aqua-splash-compared">Aqua Splash vs Aqua Sky, teal, seafoam and Tiffany blue</h3>
+              <p>
+                Pantone describes Aqua Splash as a blue-green. Without an official screen value, the easiest way to picture it is next to blue-greens you already know.
+              </p>
+              <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  { hex: estimate, label: "Aqua Splash", note: "estimate" },
+                  { hex: TIFFANY_BLUE_ESTIMATE, label: "Tiffany blue", note: "common estimate" },
+                  { hex: CSS_TEAL, label: "teal", note: "CSS keyword" },
+                  { hex: CSS_AQUA, label: "aqua", note: "CSS keyword" },
+                ].map((s) => (
+                  <div key={s.label} className="min-w-0 overflow-hidden rounded-xl ring-1 ring-black/[0.07]">
+                    <div className="h-16" style={{ backgroundColor: s.hex }} />
+                    <div className="p-2.5">
+                      <p className="text-[14px] font-semibold">{s.label}</p>
+                      <p className="font-mono text-[12px] text-[#1c1712]/65">{s.hex} · {s.note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <ul>
+                <li>
+                  <strong>Aqua Sky (PANTONE 14-4811), Pantone&apos;s 2003 pick:</strong> almost the same color. Pantone&apos;s six-digit codes describe the color itself: the first pair is lightness (11 is the lightest, 19 the darkest), the middle pair is hue, and the last pair is chroma, or how strong the color is. The two codes share lightness 14 and hue 48 and differ by one step of chroma, so Aqua Splash is the same light blue-green, one step stronger.
+                </li>
+                <li>
+                  <strong>Teal:</strong> much darker. The CSS keyword <code>teal</code> is {CSS_TEAL}, a deep blue-green that carries white text at {fmt(ratio(CSS_TEAL, WHITE))}. Aqua Splash is a light color, so it works as a background behind dark text instead.
+                </li>
+                <li>
+                  <strong>Seafoam:</strong> there&apos;s no standard seafoam. CSS has no keyword for it, and paint brands and color sites each use their own. It usually means a pale, soft green with a little blue in it. Aqua Splash sits halfway between blue and green, so next to most seafoams it looks bluer.
+                </li>
+                <li>
+                  <strong>Tiffany blue:</strong> the closest well-known match. It&apos;s also a Pantone color, but a private one: Pantone made 1837 Blue for Tiffany &amp; Co. alone, named after the year the company was founded, and Tiffany says it isn&apos;t publicly available. Neither color has an official screen value, and the usual estimates are close: {estimate} for Aqua Splash and {TIFFANY_BLUE_ESTIMATE} for Tiffany blue. Both are light, slightly green blues, but with two estimates there&apos;s no way to say how close the real swatches are.
+                </li>
+                <li>
+                  <strong>CSS <code>aqua</code>:</strong> nothing like it. In CSS, <code>aqua</code> is {CSS_AQUA}, the same as <code>cyan</code>: a full-strength screen color, far brighter and more saturated than Pantone&apos;s aqua. Don&apos;t use the keyword as a stand-in.
+                </li>
+              </ul>
+            </>
+          ) : null}
         </>
       ) : (
         <p>

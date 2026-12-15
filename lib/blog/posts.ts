@@ -3,10 +3,13 @@
 // the blog index, the sitemap and /llms.txt lives here so it stays in one place.
 
 import {
+  AQUA_SPLASH_CODE,
   COTY_AS_OF,
+  COTY_EDITED,
   PANTONE_2027,
   PANTONE_GUIDE_SLUG,
   PANTONE_HISTORY,
+  TIFFANY_BLUE_ESTIMATE,
   allCoty2027Picks,
   hasPantoneGuide,
   type PantonePick,
@@ -78,6 +81,13 @@ const COTY_SOURCES: BlogSource[] = [
   { title: "HEX reference: Valspar Cottage Door (Composite Paint)", url: "https://compositepaint.com/colors/valspar-cottage-door/" },
 ];
 
+const AQUA_SPLASH_SOURCES: BlogSource[] = [
+  { title: "HEX estimates for Aqua Splash 14-4812 TCX and TPG (hextoral, unofficial)", url: "https://hextoral.com/hex-color/85CED1/pantone-fashion-home-interiors/" },
+  { title: "Color Confidence: how to read Pantone six-digit codes (lightness, hue, chroma)", url: "https://colorconfidence.com/pages/how-to-read-your-colour-references" },
+  { title: "Wikipedia: Tiffany Blue (Pantone 1837 Blue)", url: "https://en.wikipedia.org/wiki/Tiffany_Blue" },
+  { title: "MDN: CSS named colors (teal, aqua, cyan)", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/named-color" },
+];
+
 /** The 2027 roundup. Title, answer, FAQ and dates follow PANTONE_2027, so the Pantone update is a data edit. */
 function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
   const picks = allCoty2027Picks(pantone);
@@ -88,6 +98,9 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
   const otherPicks =
     "Celery (Sherwin-Williams), Webster Green (Benjamin Moore), Grounded (Behr), Cottage Door (Valspar), Artifact (Glidden), Deep Rooted (Dutch Boy), Birthday Cake (Dulux Canada), Mauve Classic (Rust-Oleum), Vantage Point (Clark+Kensington), Quiet Peace (California Paints) and Country Soil (PPG). WGSN and Coloro picked Luminous Blue, Dulux Soulful Sage, Graham & Brown Rose Earth, Dunn-Edwards French Press Coffee, C2 Pueblo, Little Greene Marle, Minwax Pickled Oak and James Hardie Midnight Black.";
   const pantoneHex = pantone?.hex ? `, with the screen value ${pantone.hex}` : "";
+  const estimates = pantone && !pantone.hex ? (pantone.estimates ?? []) : [];
+  // The comparison section and its two FAQ entries are written for Aqua Splash (see the post body).
+  const aquaSplash = pantone?.code === AQUA_SPLASH_CODE && estimates.length ? pantone : null;
 
   return {
     slug: "color-of-the-year-2027",
@@ -104,14 +117,15 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
     category: "Trends",
     published: "2026-10-23",
     // The later of the reveal and our last check, so a day-after edit still shows its own date.
-    updated: pantone && pantone.announcedIso > COTY_AS_OF ? pantone.announcedIso : COTY_AS_OF,
-    readMinutes: 11,
+    updated: [COTY_AS_OF, COTY_EDITED, ...(pantone ? [pantone.announcedIso] : [])].sort().at(-1)!,
+    readMinutes: aquaSplash ? 12 : 11,
     cover: pantone?.hex ? [pantone.hex, "#E0DDBD", "#64806C", "#7A8F97", "#A6613C"] : ["#E0DDBD", "#64806C", "#615E50", "#7A8F97", "#A6613C"],
     keywords: [
       "color of the year 2027",
       "2027 color of the year",
       "pantone color of the year 2027",
       ...(pantone ? [`pantone ${pantone.name.toLowerCase()}`, `${pantone.name.toLowerCase()} hex code`] : []),
+      ...(aquaSplash ? ["aqua splash vs tiffany blue", "aqua splash vs teal", "aqua splash vs aqua sky"] : []),
       "sherwin williams color of the year 2027",
       "benjamin moore color of the year 2027",
       "behr color of the year 2027",
@@ -129,6 +143,7 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
       { id: "each-color", title: "Each color, and how to use it" },
       { id: "pinks", title: "Dulux Canada and Rust-Oleum: two pinks" },
       { id: "pantone", title: pantone ? `Pantone's 2027 color: ${pantone.name}` : "What about Pantone's 2027 color?" },
+      ...(aquaSplash ? [{ id: "aqua-splash-compared", title: "Aqua Splash vs Aqua Sky, teal, seafoam and Tiffany blue" }] : []),
       { id: "pantone-history", title: "Every Pantone Color of the Year since 2000" },
       { id: "screens", title: "Using the 2027 colors on screens" },
       { id: "faq", title: "FAQ" },
@@ -149,6 +164,18 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
             question: "Has Pantone announced its 2027 Color of the Year?",
             answer: `Not as of ${asOf}. Pantone usually reveals its Color of the Year in early December, and its Color of the Year page lists a 2027 event in Miami on December 3, 2026. Its 2026 pick was Cloud Dancer (PANTONE 11-4201), a soft off-white with the screen value #F0EEE9.`,
           },
+      ...(aquaSplash
+        ? [
+            {
+              question: "Does Aqua Splash have an official hex code?",
+              answer: `No. Pantone keeps the screen value for ${aquaSplash.code} Aqua Splash behind Pantone Connect, its paid app, and its announcement doesn't give one. Color sites list ${listOf(estimates.map((e) => `${e.hex} for the ${e.swatch} swatch`))}, but those are unofficial estimates.`,
+            },
+            {
+              question: "Is Aqua Splash the same as Tiffany blue?",
+              answer: `No, though they're close. Tiffany blue is Pantone 1837 Blue, a private color made only for Tiffany & Co. Neither has an official screen value. The usual estimates are ${estimates[0].hex} for Aqua Splash and ${TIFFANY_BLUE_ESTIMATE} for Tiffany blue, both light, slightly green blues. Aqua Splash's nearest public relative is Aqua Sky (PANTONE 14-4811), Pantone's 2003 pick, one step of chroma away.`,
+            },
+          ]
+        : []),
       {
         question: "What were Pantone's last five Colors of the Year?",
         answer: `${pastPantone}. Pantone has named a color every year since 2000, and named two in 2016 and 2021.`,
@@ -179,7 +206,7 @@ function colorOfTheYear2027Post(pantone: PantonePick | null): BlogPost {
           "Celery and Cottage Door are the gentlest: Celery is light and reads almost like a warm neutral, and Cottage Door is a soft gray-blue. Webster Green, Grounded and Deep Rooted are deeper and work best on a single wall, cabinets, a front door or a small room.",
       },
     ],
-    sources: pantone ? [pantone.source, ...COTY_SOURCES] : COTY_SOURCES,
+    sources: [...(pantone ? [pantone.source] : []), ...(aquaSplash ? AQUA_SPLASH_SOURCES : []), ...COTY_SOURCES],
     related: [
       ...(hasPantoneGuide(pantone) ? [{ title: `Pantone ${pantone.name}`, href: `/blog/${PANTONE_GUIDE_SLUG}` }] : []),
       { title: "Color wheel", href: "/color-wheel" },

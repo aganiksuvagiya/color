@@ -30,6 +30,8 @@ export type PantonePick = {
   hexSource?: string;
   /** Sentence shown under the HEX on the guide page in place of the paint-sample note. */
   hexNote?: string;
+  /** Unofficial screen values that color sites list, shown (labeled as estimates) only while there's no official `hex`. */
+  estimates?: { hex: string; swatch: string }[];
   /** e.g. "Dec 3, 2026" */
   announced: string;
   /** YYYY-MM-DD, becomes the posts' `updated` date. */
@@ -51,6 +53,9 @@ export type PantonePick = {
 /** The day the list below was last checked against the brands' announcements. */
 export const COTY_AS_OF = "2026-12-03";
 
+/** The day the roundup's text last changed for another reason (Dec 15: the Aqua Splash comparison). */
+export const COTY_EDITED = "2026-12-15";
+
 /**
  * Pantone's 2027 Color of the Year, from Pantone's press release of December 1, 2026. Pantone keeps
  * the screen value behind Pantone Connect (its free color-finder page shows "#XXXXXX"), so there is
@@ -62,6 +67,10 @@ export const PANTONE_2027: PantonePick | null = {
   announced: "Dec 1, 2026",
   announcedIso: "2026-12-01",
   look: "A light, clear aqua that sits halfway between blue and green. Its code is one number off Aqua Sky (14-4811), Pantone's 2003 pick.",
+  estimates: [
+    { hex: "#85CED1", swatch: "cotton (TCX)" },
+    { hex: "#85D0D1", swatch: "paper (TPG)" },
+  ],
   family: "blue",
   source: {
     title: "Pantone Color of the Year 2027: PANTONE 14-4812 Aqua Splash (Pantone press release)",
@@ -70,6 +79,11 @@ export const PANTONE_2027: PantonePick | null = {
 };
 
 export const PANTONE_GUIDE_SLUG = "pantone-color-of-the-year-2027";
+
+/** The roundup's comparison section and its two FAQ entries are written for Aqua Splash only. */
+export const AQUA_SPLASH_CODE = "PANTONE 14-4812";
+/** Tiffany's 1837 Blue has no official screen value; this is the estimate most often given (Wikipedia, Figma). */
+export const TIFFANY_BLUE_ESTIMATE = "#81D8D0";
 
 /** True once PANTONE_2027 has a HEX and guide content, which is when the guide page goes live. */
 export const hasPantoneGuide = (p: PantonePick | null): p is PantonePick & { hex: string; guide: NonNullable<PantonePick["guide"]> } =>
