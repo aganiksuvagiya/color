@@ -4,6 +4,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
 import { toolPageContent } from "@/lib/seo/tool-pages";
+import { buildShareTags } from "@/lib/seo/share-tags";
 
 export const metadata: Metadata = {
   title: "Tailwind CSS Colors: v4 and v3 Hex Codes & Class Names",
@@ -24,13 +25,12 @@ export const metadata: Metadata = {
     "tailwind green",
   ],
   alternates: { canonical: `${siteConfig.domain}/tailwind-colors` },
-  openGraph: {
+  ...buildShareTags({
     title: "Tailwind CSS Colors: v4 and v3 Hex Codes & Class Names",
     description:
       "All 26 Tailwind CSS v4 color families with hex, OKLCH and class names. Switch to v3 for the older hex codes.",
-    url: `${siteConfig.domain}/tailwind-colors`,
-    type: "website",
-  },
+    path: "/tailwind-colors",
+  }),
 };
 
 const url = `${siteConfig.domain}/tailwind-colors`;

@@ -5,11 +5,17 @@ import { TrendsPage } from "@/components/trends-page";
 import { colorPalettesPath, getLibraryTags, getPalettesForTag } from "@/lib/palette-library";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildShareTags } from "@/lib/seo/share-tags";
+
+const title = "Trending Color Palettes & Color Schemes";
+const description =
+  "Explore curated trending color palettes and color schemes for SaaS, ecommerce, mobile apps and branding projects. Copy hex codes or open any palette in the generator.";
 
 export const metadata: Metadata = {
-  title: "Trending Color Palettes & Color Schemes",
+  title,
   alternates: { canonical: "/trends" },
-  description: "Explore curated trending color palettes and color schemes for SaaS, ecommerce, mobile apps and branding projects. Copy hex codes or open any palette in the generator.",
+  description,
+  ...buildShareTags({ title, description, path: "/trends" }),
 };
 
 // Shown on the page and emitted as FAQ structured data, so the two always match.

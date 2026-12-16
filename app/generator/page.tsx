@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { GeneratorPage } from "@/components/generator/generator-page";
 import { StructuredData } from "@/components/seo/structured-data";
 import { buildSoftwareApplicationSchema } from "@/lib/seo/schema";
+import { buildShareTags } from "@/lib/seo/share-tags";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +24,12 @@ export const metadata: Metadata = {
     "free color scheme maker",
     "online color palette generator",
   ],
-  openGraph: {
+  ...buildShareTags({
     title: "Color Scheme Generator: Lock, Shuffle & Export Palettes | HueFlow",
     description:
       "Free color scheme generator. Press space for a new scheme, lock the colors you like, and export to CSS, Tailwind or JSON.",
-    type: "website",
-  },
+    path: "/generator",
+  }),
 };
 
 export default function Page() {

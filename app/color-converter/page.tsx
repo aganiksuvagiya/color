@@ -3,6 +3,7 @@ import { ColorConverter } from "@/components/color-converter";
 import { StructuredData } from "@/components/seo/structured-data";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildShareTags } from "@/lib/seo/share-tags";
 
 export const metadata: Metadata = {
   title: "Color Converter: HEX, RGB, HSL, CMYK & OKLCH Online",
@@ -27,13 +28,12 @@ export const metadata: Metadata = {
     "oklch converter",
   ],
   alternates: { canonical: `${siteConfig.domain}/color-converter` },
-  openGraph: {
+  ...buildShareTags({
     title: "Color Converter - HEX to RGB, RGB to HEX, HSL Converter",
     description:
       "Free online color converter. Convert HEX to RGB, RGB to HEX, HEX to HSL instantly.",
-    url: `${siteConfig.domain}/color-converter`,
-    type: "website",
-  },
+    path: "/color-converter",
+  }),
 };
 
 const url = `${siteConfig.domain}/color-converter`;

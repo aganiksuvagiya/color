@@ -3,6 +3,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { ToolLanding } from "@/components/seo/tool-landing";
 import { buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema, buildWebApplicationSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildShareTags } from "@/lib/seo/share-tags";
 
 export const metadata: Metadata = {
   title: "Free Color Palette Generator: Create Palettes Online",
@@ -23,13 +24,12 @@ export const metadata: Metadata = {
     "color palette generator free",
   ],
   alternates: { canonical: `${siteConfig.domain}/color-palette-generator` },
-  openGraph: {
+  ...buildShareTags({
     title: "Free Color Palette Generator: Create Palettes Online | HueFlow",
     description:
       "HueFlow's free color palette generator: create color palettes for websites, apps and brands in seconds.",
-    url: `${siteConfig.domain}/color-palette-generator`,
-    type: "website",
-  },
+    path: "/color-palette-generator",
+  }),
 };
 
 const url = `${siteConfig.domain}/color-palette-generator`;

@@ -3,6 +3,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { ToolLanding } from "@/components/seo/tool-landing";
 import { buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema, buildWebApplicationSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildShareTags } from "@/lib/seo/share-tags";
 
 export const metadata: Metadata = {
   title: "Color Palette From Image - Free Online Extractor",
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
     "brand palette from image",
   ],
   alternates: { canonical: `${siteConfig.domain}/color-palette-from-image` },
-  openGraph: {
+  ...buildShareTags({
     title: "Color Palette From Image - Free Online Extractor",
-    description: "Upload a photo and generate a color palette from image dominant colors instantly.",
-    url: `${siteConfig.domain}/color-palette-from-image`,
-    type: "website",
-  },
+    description:
+      "Upload a photo and generate a color palette from image dominant colors instantly.",
+    path: "/color-palette-from-image",
+  }),
 };
 
 const url = `${siteConfig.domain}/color-palette-from-image`;

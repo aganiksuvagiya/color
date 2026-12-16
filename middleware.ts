@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 import { findNamedColorByHex, findNamedColorBySlug, normalizeHexColor } from "@/lib/color-names";
+import { isRedirectedColorMeaning } from "@/lib/seo/color-redirects";
 
 const HEX_COLOR_ROUTE = /^\/(colors|color-meanings)\/([^/]+)\/?$/;
 
@@ -23,6 +24,33 @@ function isArbitraryHexSlug(pathname: string) {
 
   const hex = normalizeHexColor(slug);
   return hex !== null && !findNamedColorByHex(hex);
+}
+
+// A hex slug that spells a named color (/colors/ffd700 is gold) used to render a full page
+// with a canonical to /colors/gold. Google kept crawling about 30 of them and filed them under
+// "Crawled - currently not indexed" (SEO audit 2026-12-14), so send them to the named page
+// instead. The target is the page the canonical pointed at: a meaning page that itself
+// redirects (redirectedColorMeanings) goes straight to /colors/<name>, so there is no chain.
+function hexDuplicateTarget(pathname: string): string | null {
+  const match = HEX_COLOR_ROUTE.exec(pathname);
+  if (!match) return null;
+
+  let slug: string;
+  try {
+    slug = decodeURIComponent(match[2]).toLowerCase();
+  } catch {
+    return null;
+  }
+  if (findNamedColorBySlug(slug)) return null;
+
+  const hex = normalizeHexColor(slug);
+  const named = hex ? findNamedColorByHex(hex) : undefined;
+  if (!named) return null;
+
+  if (match[1] === "color-meanings" && !isRedirectedColorMeaning(named.slug)) {
+    return `/color-meanings/${named.slug}`;
+  }
+  return `/colors/${named.slug}`;
 }
 
 // These routes render on-demand for any slug not prerendered at build time
@@ -50,6 +78,14 @@ export const config = {
 };
 
 export default async function middleware(request: NextRequest) {
+  const duplicateTarget = hexDuplicateTarget(request.nextUrl.pathname);
+  if (duplicateTarget) {
+    const url = request.nextUrl.clone();
+    url.pathname = duplicateTarget;
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
+
   if (isArbitraryHexSlug(request.nextUrl.pathname)) {
     return new NextResponse("Not found", {
       status: 404,

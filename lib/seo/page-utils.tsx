@@ -186,17 +186,24 @@ const hubSeo: Record<string, { title: string; description: string }> = {
     title: "CSS Colors: Variables, Tokens & Theming Guide",
     description: "CSS color guides for custom properties, design tokens, theming and scalable design-system colors, with copy-ready code.",
   },
+  // The four below were written for these hubs but never used: the pages set the bare titles
+  // "Guides", "Explainers", "Comparisons" and "Resources" (SEO audit 2026-12-14). Rewritten
+  // 2026-12-16 to match what each hub lists today.
   "/guides": {
-    title: "Color Guides: Color Theory & Brand Color Selection",
-    description: "In-depth color guides covering color theory, color selection for websites and brands, and practical palette-building steps.",
+    title: "Website Color Guides: Dark Mode, Mobile, SaaS & More",
+    description: "Guides to choosing website and app colors: dark mode, mobile apps, SaaS interfaces, AI products, color-blind users, email and 2026 trends.",
   },
   "/explainers": {
-    title: "Color Theory Explained: Quick Answers",
-    description: "Short, clear explainers on color theory, branding and design fundamentals. One color question answered thoroughly per page.",
+    title: "Color Psychology Explained: Trust, Buying & Pairings",
+    description: "Why blue sites don't all feel trustworthy, what research says about color and buying, why gyms use black and orange, and why blue and orange pair well.",
   },
   "/comparisons": {
-    title: "Color Comparisons: Which Color Should You Choose?",
-    description: "Side-by-side color comparisons that help you choose between colors, color categories and brand color strategies.",
+    title: "Color Comparisons: Blue vs Green, Warm vs Cool & More",
+    description: "Blue or green, gradient or solid, warm or cool, HueFlow or Coolors: the options side by side, and when each one makes sense.",
+  },
+  "/resources": {
+    title: "Color Resources: Tools, Code Charts & Developer Guides",
+    description: "Color tools, code charts, contrast guides and design token references for designers and developers, all on one page.",
   },
   "/faqs": {
     title: "Color FAQs: Answers to Common Color Questions",

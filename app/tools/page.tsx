@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { buildShareTags } from "@/lib/seo/share-tags";
 import { Header } from "@/components/header";
 import Link from "next/link";
 
+const title = "Free Color Tools: Palette, Contrast, Gradient & More";
+const description =
+  "Free online color tools for designers and developers: palette generator, color picker, contrast checker, gradient generator, color converter, image and website color extractors and more.";
+
 export const metadata: Metadata = {
-  title: "Free Color Tools: Palette, Contrast, Gradient & More",
+  title,
   alternates: { canonical: "/tools" },
-  description: "Free online color tools for designers and developers: palette generator, color picker, contrast checker, gradient generator, color converter, image and website color extractors and more.",
+  description,
+  ...buildShareTags({ title, description, path: "/tools" }),
 };
 
 const tools = [

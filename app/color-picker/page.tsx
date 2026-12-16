@@ -4,6 +4,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { buildBreadcrumbSchema, buildFaqSchema, buildHowToSchema, buildWebApplicationSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/site-config";
 import { toolPageContent } from "@/lib/seo/tool-pages";
+import { buildShareTags } from "@/lib/seo/share-tags";
 
 // The picker tool and its text live on this search-phrase URL; /tools/picker 308s here.
 const page = toolPageContent.picker;
@@ -27,12 +28,12 @@ export const metadata: Metadata = {
     "pick a color online",
   ],
   alternates: { canonical: url },
-  openGraph: {
+  ...buildShareTags({
     title,
-    description: "Pick any color and instantly get HEX, RGB, and HSL values, plus matching shades and tints.",
-    url,
-    type: "website",
-  },
+    description:
+      "Pick any color and instantly get HEX, RGB, and HSL values, plus matching shades and tints.",
+    path: "/color-picker",
+  }),
 };
 
 export default function ColorPickerPage() {

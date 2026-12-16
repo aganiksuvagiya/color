@@ -3352,7 +3352,6 @@ const cssColorEntries: ContentEntry[] = cssColorSlugs.map((color) => ({
   faq: [
     ...cssKeywordContent(color).faq,
     { question: `Should ${color} be hard-coded in CSS?`, answer: "Usually no. Semantic variables make product changes safer and more scalable." },
-    { question: `Can CSS ${color} values help SEO?`, answer: "Not directly, but a consistent design system supports better UX, engagement, and content clarity." },
   ],
   relatedLinks: [
     { title: `${color[0].toUpperCase()}${color.slice(1)} Tailwind guide`, href: `/tailwind/${color}` },
@@ -7588,36 +7587,6 @@ export function getCollection<K extends keyof typeof routeCollections>(key: K) {
 export function findEntry<K extends keyof typeof routeCollections>(key: K, slug: string) {
   return routeCollections[key].find((entry) => entry.slug === slug);
 }
-
-const clusterTopics = [
-  "SaaS",
-  "Fintech",
-  "Healthcare",
-  "Ecommerce",
-  "Luxury",
-  "AI",
-  "Startup",
-  "DTC",
-  "Education",
-  "Real estate",
-];
-
-const clusterAngles = [
-  "color palette strategy",
-  "brand color psychology",
-  "homepage color ideas",
-  "CTA color tests",
-  "trust-building colors",
-  "accessible UI colors",
-  "gradient ideas",
-  "design token system",
-  "Tailwind color setup",
-  "conversion color examples",
-];
-
-export const clusterIdeas = clusterTopics.flatMap((topic) =>
-  clusterAngles.map((angle) => `${topic} ${angle}`),
-).slice(0, 100);
 
 export const folderStructure = [
   "app/colors/page.tsx",

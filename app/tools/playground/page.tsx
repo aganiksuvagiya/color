@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildShareTags } from "@/lib/seo/share-tags";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { ColorPlayground } from "@/components/color-playground";
 
+const title = "Color Playground";
+const description =
+  "Interactively adjust hue, saturation, lightness, and contrast to preview a live UI theme in real time.";
+
 export const metadata: Metadata = {
-  title: "Color Playground",
+  title,
   alternates: { canonical: "/tools/playground" },
-  description: "Interactively adjust hue, saturation, lightness, and contrast to preview a live UI theme in real time.",
+  description,
+  ...buildShareTags({ title, description, path: "/tools/playground" }),
 };
 
 export default function PlaygroundPage() {

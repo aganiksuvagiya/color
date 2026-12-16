@@ -1,5 +1,4 @@
 import { blogPath, blogPosts } from "@/lib/blog/posts";
-import { clusterIdeas } from "@/lib/seo/content";
 import { converterPairs } from "@/lib/seo/converter-pages";
 import { siteConfig } from "@/lib/seo/site-config";
 import { toolPageContent } from "@/lib/seo/tool-pages";
@@ -87,9 +86,6 @@ export async function GET() {
     "- Tool and converter pages begin with a 40-60 word direct answer, then give steps, a worked example, a reference table and FAQs.",
     "- Structured data (JSON-LD) on pages includes WebPage, WebApplication, HowTo, FAQPage, BreadcrumbList and SpeakableSpecification where relevant.",
     "- Full text of the key pages is available at " + `${d}/llms-full.txt`,
-    "",
-    "## High-value query clusters",
-    ...clusterIdeas.slice(0, 20).map((idea) => `- ${idea}`),
     "",
     "## Discovery files",
     `${d}/llms.txt`,
