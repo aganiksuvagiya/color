@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 
+import { StructuredData } from "@/components/seo/structured-data";
 import { buildPageMetadata, renderHub } from "@/lib/seo/page-utils";
+import { buildSpeakableSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Best Colors For",
-  description: "High-intent pages answering the best colors for SaaS, fintech, ecommerce, AI, and more.",
+  title: "Best Colors For Every Industry & Use Case",
+  description: "Discover the best colors for your website, brand, or app — expert color guides for SaaS, healthcare, fitness, finance, education, and more.",
   path: "/best-colors-for",
 });
 export const revalidate = false;
 
 export default function BestColorsForPage() {
-  return renderHub("/best-colors-for");
+  return (
+    <>
+      <StructuredData data={buildSpeakableSchema(["h1", "h2", ".hub-description", ".hub-answer"])} />
+      {renderHub("/best-colors-for")}
+    </>
+  );
 }
