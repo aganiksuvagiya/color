@@ -6,6 +6,7 @@ import { Header } from "./header";
 import { ToolPageSections } from "@/components/seo/tool-page-sections";
 import { findClosestColorName } from "@/lib/color-names";
 import { toolPageContent } from "@/lib/seo/tool-pages";
+import { toSolidColor } from "@/lib/svg-solid-color";
 
 const HEX_PATTERN = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/g;
 
@@ -82,6 +83,9 @@ function HexField({ value, onCommit }: { value: string; onCommit: (hex: string) 
 export function SvgImageRecolor() {
   const [originalSvg, setOriginalSvg] = useState<string | null>(null);
   const [colorMap, setColorMap] = useState<Record<string, string>>({});
+  // One color for the whole file ("Make it white"), used instead of the per-color swaps while set.
+  const [solid, setSolid] = useState<string | null>(null);
+  const [darkBg, setDarkBg] = useState(false);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [fileName, setFileName] = useState("image");
   const [dragging, setDragging] = useState(false);
@@ -92,13 +96,15 @@ export function SvgImageRecolor() {
 
   const recoloredSvg = useMemo(() => {
     if (!originalSvg) return null;
-    return applyRecolor(originalSvg, colorMap);
-  }, [originalSvg, colorMap]);
+    return solid ? toSolidColor(originalSvg, solid) : applyRecolor(originalSvg, colorMap);
+  }, [originalSvg, colorMap, solid]);
 
   const loadSvgText = useCallback((text: string, name: string) => {
     const clean = sanitizeSvg(text);
     setOriginalSvg(clean);
     setColorMap({});
+    setSolid(null);
+    setDarkBg(false);
     setFileName(name);
     const colors = extractColors(clean);
     setSelectedColor(colors[0] ?? null);
@@ -132,21 +138,35 @@ export function SvgImageRecolor() {
   }, [loadDemo]);
 
   function setReplacement(originalHex: string, newHex: string) {
+    if (solid) {
+      // Leaving one-color mode: keep every listed color at the solid color, then apply this change.
+      setColorMap({ ...Object.fromEntries(originalColors.map((hex) => [hex, solid])), [originalHex]: newHex });
+      setSolid(null);
+      return;
+    }
     setColorMap(prev => ({ ...prev, [originalHex]: newHex }));
+  }
+
+  function makeSolid(hex: string) {
+    setSolid(hex);
+    // A white icon disappears on the light checkerboard, so the preview turns dark for light colors.
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    setDarkBg(0.299 * r + 0.587 * g + 0.114 * b > 186);
   }
 
   function resetColor(originalHex: string) {
     setColorMap(prev => { const next = { ...prev }; delete next[originalHex]; return next; });
   }
 
-  function resetAll() { setColorMap({}); }
+  function resetAll() { setColorMap({}); setSolid(null); setDarkBg(false); }
 
   function handleDownload() {
     if (!recoloredSvg) return;
     const blob = new Blob([recoloredSvg], { type: "image/svg+xml" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `${fileName}-recolored.svg`; a.click();
+    const suffix = solid === "#ffffff" ? "white" : solid === "#000000" ? "black" : "recolored";
+    a.href = url; a.download = `${fileName}-${suffix}.svg`; a.click();
     URL.revokeObjectURL(url);
   }
 
@@ -157,10 +177,11 @@ export function SvgImageRecolor() {
     });
   }
 
-  const changedCount = Object.keys(colorMap).length;
-  const hasChanges = changedCount > 0;
-  const currentOf = (hex: string) => colorMap[hex] ?? hex;
-  const dots = (originalColors.length ? originalColors.map(currentOf) : ["#6366f1", "#10b981", "#f59e0b"]).slice(0, 5);
+  const changedCount = solid ? originalColors.length : Object.keys(colorMap).length;
+  const hasChanges = changedCount > 0 || solid !== null;
+  const currentOf = (hex: string) => solid ?? colorMap[hex] ?? hex;
+  // The header dots skip one-color mode: five white dots would vanish on the white page.
+  const dots = (originalColors.length ? originalColors.map((hex) => colorMap[hex] ?? hex) : ["#6366f1", "#10b981", "#f59e0b"]).slice(0, 5);
 
   return (
     <div className="min-h-screen bg-white text-[#1c1712]">
@@ -180,9 +201,9 @@ export function SvgImageRecolor() {
             <span className="text-[#1c1712]/20">/</span>
             <Link prefetch={false} href="/tools" className="transition hover:text-[#1c1712]/70">Tools</Link>
             <span className="text-[#1c1712]/20">/</span>
-            <span className="text-[#1c1712]/60">SVG Recolor</span>
+            <span className="text-[#1c1712]/60">SVG Color Changer</span>
           </nav>
-          <h1 className="mt-8 text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[3.5rem]">SVG Image Recolor</h1>
+          <h1 className="mt-8 text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[3.5rem]">SVG Color Changer</h1>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <span className="flex -space-x-1.5" aria-hidden="true">
               {dots.map((c, i) => (
@@ -190,7 +211,8 @@ export function SvgImageRecolor() {
               ))}
             </span>
             <p className="text-[16px] text-[#1c1712]/60">
-              <span className="font-semibold text-[#1c1712]/80">Free, and your file never leaves the browser.</span> Upload an SVG, swap any of its colors, then copy the code or download it.
+              <span className="font-semibold text-[#1c1712]/80">Free, and your file never leaves the browser.</span> Upload an SVG, swap any of its colors or make the whole
+              thing white or black in one click, then copy the code or download it.
             </p>
           </div>
         </section>
@@ -209,8 +231,10 @@ export function SvgImageRecolor() {
                 <div
                   className="flex min-h-[18rem] items-center justify-center p-6 sm:min-h-[26rem] sm:p-10 [&_svg]:h-auto [&_svg]:max-h-[22rem] [&_svg]:max-w-full"
                   style={{
-                    backgroundColor: "#ffffff",
-                    backgroundImage: "linear-gradient(45deg, #f3f3f3 25%, transparent 25%, transparent 75%, #f3f3f3 75%), linear-gradient(45deg, #f3f3f3 25%, transparent 25%, transparent 75%, #f3f3f3 75%)",
+                    backgroundColor: darkBg ? "#1c1712" : "#ffffff",
+                    backgroundImage: darkBg
+                      ? "linear-gradient(45deg, #2a241e 25%, transparent 25%, transparent 75%, #2a241e 75%), linear-gradient(45deg, #2a241e 25%, transparent 25%, transparent 75%, #2a241e 75%)"
+                      : "linear-gradient(45deg, #f3f3f3 25%, transparent 25%, transparent 75%, #f3f3f3 75%), linear-gradient(45deg, #f3f3f3 25%, transparent 25%, transparent 75%, #f3f3f3 75%)",
                     backgroundSize: "20px 20px",
                     backgroundPosition: "0 0, 10px 10px",
                   }}
@@ -235,6 +259,9 @@ export function SvgImageRecolor() {
                   Upload SVG
                 </button>
                 <button onClick={loadDemo} className={ghostBtn}>Try demo</button>
+                <button onClick={() => setDarkBg((v) => !v)} aria-pressed={darkBg} disabled={!recoloredSvg} className={ghostBtn}>
+                  {darkBg ? "Light background" : "Dark background"}
+                </button>
                 {recoloredSvg && <span className="hidden truncate font-mono text-[12px] text-[#1c1712]/60 sm:inline">{fileName}.svg</span>}
                 <div className="ml-auto flex flex-wrap items-center gap-2">
                   <button onClick={copySvgCode} disabled={!recoloredSvg} className={ghostBtn}>Copy SVG</button>
@@ -253,6 +280,51 @@ export function SvgImageRecolor() {
 
             {/* Colors */}
             <div className="min-w-0 rounded-2xl ring-1 ring-black/[0.07]">
+              {originalSvg && (
+                <div className="border-b border-black/[0.06] px-5 py-5 sm:px-6">
+                  <h2 className={label}>Make the whole SVG white or black</h2>
+                  <p className="mt-1 text-[13px] leading-5 text-[#1c1712]/60">
+                    Every fill, stroke and gradient becomes one color, including black, currentColor and shapes with no color set.
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {[
+                      { hex: "#ffffff", name: "Make it white" },
+                      { hex: "#000000", name: "Make it black" },
+                    ].map((option) => (
+                      <button
+                        key={option.hex}
+                        onClick={() => makeSolid(option.hex)}
+                        aria-pressed={solid === option.hex}
+                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition ${
+                          solid === option.hex ? "bg-[#1c1712] text-white" : "text-[#1c1712]/75 ring-1 ring-black/[0.12] hover:text-[#1c1712] hover:ring-black/25"
+                        }`}
+                      >
+                        <span className="h-4 w-4 rounded-full ring-1 ring-black/20" style={{ backgroundColor: option.hex }} aria-hidden="true" />
+                        {option.name}
+                      </button>
+                    ))}
+                    <label
+                      className={`relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full px-4 py-2 text-[13px] font-semibold transition ${
+                        solid && solid !== "#ffffff" && solid !== "#000000" ? "bg-[#1c1712] text-white" : "text-[#1c1712]/75 ring-1 ring-black/[0.12] hover:text-[#1c1712] hover:ring-black/25"
+                      }`}
+                    >
+                      <span
+                        className="h-4 w-4 rounded-full ring-1 ring-black/20"
+                        style={{ background: solid && solid !== "#ffffff" && solid !== "#000000" ? solid : "conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444)" }}
+                        aria-hidden="true"
+                      />
+                      Another color
+                      <input
+                        type="color"
+                        value={solid ?? "#e8531f"}
+                        onChange={(e) => makeSolid(e.target.value.toLowerCase())}
+                        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                        aria-label="Make the whole SVG another color"
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
                 <div>
                   <p className={label}>Colors in this image</p>
@@ -271,7 +343,7 @@ export function SvgImageRecolor() {
               {originalColors.length === 0 ? (
                 <p className="border-t border-black/[0.06] px-5 py-5 text-[14px] leading-6 text-[#1c1712]/60 sm:px-6">
                   {originalSvg
-                    ? "No HEX colors found in this file. This tool swaps #RRGGBB and #RGB values, so named colors like \"red\" are left as they are."
+                    ? "No HEX colors found in this file. Swapping one color at a time works on #RRGGBB and #RGB values, so named colors like \"red\" are left as they are. Make it white or black above still changes the whole file."
                     : "Upload an SVG to see its colors here."}
                 </p>
               ) : (

@@ -14,7 +14,8 @@ export const contentUpdatedOn: Record<string, string> = {
   // Pages git can't date are left out on purpose: the template /colors and /tailwind pages,
   // /generator, /explore and /trends. Older guides are left out too.
   ...Object.fromEntries(
-    converterSlugList.map((slug) => [`/${slug}`, slug === "hex-to-rgba" ? "2026-10-29" : "2026-10-17"]),
+    // /hex-to-rgba: full 0-100% hex opacity table added 2026-12-18.
+    converterSlugList.map((slug) => [`/${slug}`, slug === "hex-to-rgba" ? "2026-12-18" : "2026-10-17"]),
   ),
   ...Object.fromEntries(getShadeFamilies().map((family) => [shadesPath(family.slug), "2026-10-17"])),
   // Camel's hex code corrected.
@@ -123,7 +124,10 @@ export const contentUpdatedOn: Record<string, string> = {
   "/best-colors-for/insurance-websites": "2026-11-25",
   "/best-colors-for/nonprofit-websites": "2026-11-25",
   "/best-colors-for/fintech-brands": "2026-11-25",
-  "/tools/website-color-extractor": "2026-12-09",
+  // URL and no-extension wording, extension FAQ (2026-12-18).
+  "/tools/website-color-extractor": "2026-12-18",
+  // Make it white / black / one color (2026-12-18); overrides the 2026-10-17 tools list above.
+  "/tools/image-recolor": "2026-12-18",
   "/tools/text-to-color-palette": "2026-12-09",
   // Per-color CSS keyword lists and contrast added (2026-12-09).
   ...Object.fromEntries(["blue", "green", "purple", "orange", "black"].map((slug) => [`/css-colors/${slug}`, "2026-12-09"])),

@@ -494,8 +494,8 @@ export function WebsiteColorExtractor() {
           </nav>
           <h1 className="mt-8 text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[3.5rem]">Website Color Extractor</h1>
           <p className="hub-description mt-5 max-w-3xl text-[16px] leading-7 text-[#1c1712]/60">
-            <span className="font-semibold text-[#1c1712]/80">Paste any website address.</span> Get its complete color palette, the primary and secondary brand
-            colors, and the exact text, button and background colors, with HEX codes ready to copy. Free, no signup.
+            <span className="font-semibold text-[#1c1712]/80">Paste any website URL to extract its colors.</span> Get its complete color palette, the primary and
+            secondary brand colors, and the exact text, button and background colors, with HEX codes ready to copy. No browser extension to install, free, no signup.
           </p>
         </section>
 

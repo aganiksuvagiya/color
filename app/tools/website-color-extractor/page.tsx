@@ -34,7 +34,7 @@ export default function Page() {
           ],
         })}
       />
-      <StructuredData data={buildHowToSchema({ title: `How to use the ${page.title}`, description: page.description, steps: page.howToSteps })} />
+      <StructuredData data={buildHowToSchema({ title: "How to extract colors from a website", description: page.description, steps: page.howToSteps })} />
       <StructuredData data={buildFaqSchema(page.faq)} />
       <StructuredData
         data={buildBreadcrumbSchema([

@@ -529,12 +529,14 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
   "website-color-extractor": {
     slug: "website-color-extractor",
     path: "/tools/website-color-extractor",
-    title: "Website Color Extractor: Get Any Site's Colors & HEX Codes",
+    title: "Extract Colors From a Website: Paste a URL, Get HEX Codes",
     description:
-      "Enter any website URL to extract its color palette: primary and secondary brand colors, text, button and background colors with HEX codes. Free, no signup.",
+      "Paste a website URL to extract its colors: primary and secondary brand colors, text, button and background colors, all with HEX codes. No browser extension, no signup.",
     keywords: [
       "website color extractor",
       "extract colors from website",
+      "extract colors from website url",
+      "website color extractor without extension",
       "color palette from website",
       "website color picker",
       "find website colors",
@@ -555,7 +557,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       "See whether a site's text and button colors pass WCAG contrast",
     ],
     howToSteps: [
-      "Type or paste a website address, like stripe.com, and press Extract colors.",
+      "Type or paste a website URL, like stripe.com, and press Extract colors.",
       "Review the complete palette and the primary, secondary and accent picks, each with the reason it was chosen.",
       "Check the text, button and background colors, with the WCAG contrast of each text and button pair.",
       "Copy any HEX code, or export the colors as CSS variables, Tailwind tokens or JSON.",
@@ -583,7 +585,12 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       {
         question: "How do I find out what colors a website uses?",
         answer:
-          "Paste the site's address into the Website Color Extractor. It returns the complete palette with HEX codes, the colors used for text, buttons and backgrounds, and its best pick for the primary and secondary brand colors.",
+          "Paste the site's URL into the Website Color Extractor. It returns the complete palette with HEX codes, the colors used for text, buttons and backgrounds, and its best pick for the primary and secondary brand colors.",
+      },
+      {
+        question: "Do I need a browser extension to extract colors from a website?",
+        answer:
+          "No. Everything happens on this page: paste the URL and HueFlow reads the site's HTML and CSS for you, so there is nothing to install. An eyedropper extension tells you the color of one spot you click. This tool lists every color the page uses and where each one is used.",
       },
       {
         question: "How does it decide the primary and secondary colors?",
@@ -812,11 +819,14 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
   "image-recolor": {
     slug: "image-recolor",
     path: "/tools/image-recolor",
-    title: "SVG Recolor Tool: Change SVG Colors Online",
+    title: "SVG Color Changer: Recolor SVG Files Online",
     description:
-      "Free SVG recolor tool: upload an SVG icon or illustration, swap any of its colors, preview the result and download the recolored file.",
+      "Free SVG color changer: upload an SVG icon or logo, swap any of its colors or make it white or black in one click, then download it. Runs in your browser.",
     keywords: [
       "svg color changer",
+      "change svg to white",
+      "make svg white",
+      "change svg to black",
       "recolor svg online",
       "change svg colors",
       "svg icon recolor tool",
@@ -827,7 +837,7 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
       "change color of svg file",
     ],
     answer:
-      "HueFlow's SVG Image Recolor lets teams swap any fill or stroke color inside an SVG icon or illustration and instantly preview and export the recolored file, without editing code by hand.",
+      "HueFlow's SVG Color Changer swaps any fill or stroke color inside an SVG icon, logo or illustration, or turns the whole file white, black or any one color, and lets you preview and download the result without editing code by hand.",
     audience: "Designers and developers adapting icons, logos, and illustrations to match a brand palette.",
     useCases: [
       "Match a stock SVG icon set to a brand color palette",
@@ -836,11 +846,21 @@ export const toolPageContent: Record<ToolPageSeoConfig["slug"], ToolPageSeoConfi
     ],
     howToSteps: [
       "Upload an SVG file or try the demo illustration.",
-      "Review the list of colors detected inside the SVG.",
-      "Click any color swatch and choose its replacement.",
-      "Preview the recolored result and download the updated SVG file.",
+      "To turn the whole file one color, click Make it white or Make it black.",
+      "To change single colors, click a color in the list and choose its replacement.",
+      "Preview the result and download the updated SVG file or copy its code.",
     ],
     faq: [
+      {
+        question: "How do I change an SVG to white?",
+        answer:
+          "Upload the SVG and click Make it white. Every fill, stroke and gradient color becomes #FFFFFF, and shapes with no color set, which SVG draws black by default, get a white fill too. The preview switches to a dark background so you can see the result. Then copy the code or download the file.",
+      },
+      {
+        question: "What does Make it white or black leave alone?",
+        answer:
+          "Parts set to no fill (fill=\"none\") stay empty, so outline icons keep their shape. Opacity values stay the same, and PNG or JPG pictures embedded inside the SVG keep their own colors.",
+      },
       {
         question: "Does this work with raster images like JPG or PNG?",
         answer:

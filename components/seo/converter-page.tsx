@@ -3,7 +3,80 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { ConverterTool } from "@/components/seo/converter-tool";
 import { Breadcrumbs, Dots, Faq, RelatedLinks, eyebrow } from "@/components/seo/page-ui";
-import { converterPairs, getReverseConverter, type ConverterPair } from "@/lib/seo/converter-pages";
+import { converterPairs, getReverseConverter, hexOpacitySteps, type ConverterPair } from "@/lib/seo/converter-pages";
+
+const CHECKERBOARD = {
+  backgroundColor: "#ffffff",
+  backgroundImage:
+    "linear-gradient(45deg, #e5e5e5 25%, transparent 25%, transparent 75%, #e5e5e5 75%), linear-gradient(45deg, #e5e5e5 25%, transparent 25%, transparent 75%, #e5e5e5 75%)",
+  backgroundSize: "8px 8px",
+  backgroundPosition: "0 0, 4px 4px",
+};
+
+/** Every opacity from 100% to 0% with its HEX alpha pair, in five short columns. */
+function HexOpacityTable() {
+  const steps = hexOpacitySteps();
+  const columns = [steps.slice(0, 21), steps.slice(21, 41), steps.slice(41, 61), steps.slice(61, 81), steps.slice(81)];
+
+  return (
+    <section className="border-t border-black/[0.06]">
+      <div className="w-full px-6 py-14 sm:px-8 lg:px-12">
+        <p className={eyebrow}>Opacity in HEX</p>
+        <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">Hex opacity table</h2>
+        <p className="mt-3 max-w-3xl text-[15px] leading-7 text-[#1c1712]/60">
+          The last two digits of an 8-digit HEX code set the opacity. Find the percentage you want and add its pair to your color: 50% blue is
+          #3B82F6 + 80 = <span className="font-mono text-[14px] text-[#1c1712]/80">#3B82F680</span>.
+        </p>
+        <div className="mt-8 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {columns.map((column) => (
+            <table key={column[0].percent} className="w-full overflow-hidden rounded-xl text-left text-[14px] ring-1 ring-black/[0.07]">
+              <caption className="sr-only">
+                Opacity {column[0].percent}% to {column[column.length - 1].percent}% in HEX
+              </caption>
+              <thead>
+                <tr className="border-b border-black/[0.07] bg-[#fafafa] text-[12px] uppercase tracking-[0.1em] text-[#1c1712]/60">
+                  <th scope="col" className="px-4 py-2.5 font-semibold">Opacity</th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">HEX</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.05]">
+                {column.map((step) => (
+                  <tr key={step.percent}>
+                    <td className="px-4 py-1.5">
+                      <span className="flex items-center gap-2.5">
+                        <span className="h-3.5 w-3.5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15" style={CHECKERBOARD} aria-hidden="true">
+                          <span className="block h-full w-full" style={{ backgroundColor: `#3B82F6${step.hex}` }} />
+                        </span>
+                        {step.percent}%
+                      </span>
+                    </td>
+                    <td className="px-4 py-1.5 font-mono text-[13px] text-[#1c1712]/80">{step.hex}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+        <div className="mt-8 grid max-w-5xl gap-4 lg:grid-cols-2">
+          <div className="rounded-xl p-5 ring-1 ring-black/[0.07]">
+            <h3 className="text-[15px] font-semibold">Why 50% can be 80 or 7F</h3>
+            <p className="mt-2 text-[14px] leading-6 text-[#1c1712]/65">
+              Multiply the opacity by 255, round to a whole number and write it in base 16. 50% is 0.5 × 255 = 127.5, which rounds up to 128, or 80 in
+              HEX. Some tables round down and give 7F (127) instead. The two differ by less than half a percent, so either one works.
+            </p>
+          </div>
+          <div className="rounded-xl p-5 ring-1 ring-black/[0.07]">
+            <h3 className="text-[15px] font-semibold">Where the pair goes: CSS vs Android</h3>
+            <p className="mt-2 text-[14px] leading-6 text-[#1c1712]/65">
+              CSS puts the opacity pair last (#RRGGBBAA, so #3B82F680). Android color resources and Flutter put it first (#AARRGGBB and 0xAARRGGBB, so
+              #803B82F6 and 0x803B82F6). Using the wrong order gives a different color, not just a different opacity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /** One "<format> to <format>" converter page: tool, worked example, sample table, FAQ and links to sibling converters. */
 export function ConverterPairView({ pair }: { pair: ConverterPair }) {
@@ -102,6 +175,8 @@ export function ConverterPairView({ pair }: { pair: ConverterPair }) {
           </div>
         </div>
       </section>
+
+      {pair.slug === "hex-to-rgba" && <HexOpacityTable />}
 
       {/* ── FAQ ── */}
       <section className="border-t border-black/[0.06]">

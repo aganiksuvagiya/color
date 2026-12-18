@@ -299,7 +299,41 @@ function buildPair([from, to, exampleHex]: [ColorFormat, ColorFormat, string]): 
   };
 }
 
-export const converterPairs: ConverterPair[] = converterPairSpecs.map(buildPair);
+/** Opacity from 100% down to 0% with its HEX alpha pair: round(percent × 255 ÷ 100) in base 16. */
+export function hexOpacitySteps(): Array<{ percent: number; hex: string }> {
+  return Array.from({ length: 101 }, (_, i) => {
+    const percent = 100 - i;
+    return { percent, hex: Math.round((percent * 255) / 100).toString(16).padStart(2, "0").toUpperCase() };
+  });
+}
+
+// The HEX to RGBA page also carries the full hex opacity table, so its title, description and FAQ
+// say so. "Hex opacity table" is searched on its own, and the old 2020 tables have no converter.
+function withOpacityTable(pair: ConverterPair): ConverterPair {
+  if (pair.slug !== "hex-to-rgba") return pair;
+  return {
+    ...pair,
+    title: "HEX to RGBA Converter & Hex Opacity Table (0–100%)",
+    description:
+      "Convert 8-digit HEX codes to RGBA instantly, with the full 0–100% hex opacity table (50% is 80), the formula and why Android writes the alpha first. Free, no signup.",
+    keywords: [...pair.keywords, "hex opacity table", "hex opacity", "hex alpha chart", "50% opacity hex"],
+    faq: [
+      ...pair.faq,
+      {
+        question: "What is 50% opacity in hex?",
+        answer:
+          "80. Half of 255 is 127.5, which rounds to 128, written 80 in HEX, so 50% black is #00000080. Some charts round down to 7F instead; the difference can't be seen. The hex opacity table on this page lists every percentage from 0 to 100.",
+      },
+      {
+        question: "Why does Android put the opacity first?",
+        answer:
+          "Android and Flutter write colors as AARRGGBB, with the alpha pair at the start, while CSS writes RRGGBBAA, with it at the end. So 50% blue is #3B82F680 in CSS and #803B82F6 in an Android color resource. Move the pair when you copy colors between them.",
+      },
+    ],
+  };
+}
+
+export const converterPairs: ConverterPair[] = converterPairSpecs.map(buildPair).map(withOpacityTable);
 
 export const converterSlugs = converterPairs.map((p) => p.slug);
 
