@@ -280,8 +280,9 @@ export function SvgImageRecolor() {
 
             {/* Colors */}
             <div className="min-w-0 rounded-2xl ring-1 ring-black/[0.07]">
-              {originalSvg && (
-                <div className="border-b border-black/[0.06] px-5 py-5 sm:px-6">
+              {/* Always rendered, so the heading is in the server HTML; disabled until an SVG is loaded. */}
+              <fieldset disabled={!originalSvg} className="m-0 min-w-0 border-0 border-b border-black/[0.06] p-0 disabled:opacity-60">
+                <div className="px-5 py-5 sm:px-6">
                   <h2 className={label}>Make the whole SVG white or black</h2>
                   <p className="mt-1 text-[13px] leading-5 text-[#1c1712]/60">
                     Every fill, stroke and gradient becomes one color, including black, currentColor and shapes with no color set.
@@ -324,7 +325,7 @@ export function SvgImageRecolor() {
                     </label>
                   </div>
                 </div>
-              )}
+              </fieldset>
               <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
                 <div>
                   <p className={label}>Colors in this image</p>
