@@ -2,6 +2,7 @@ import {
   FORMAT_LABEL,
   formatters,
   parseHex,
+  parsers,
   rgbToHsl,
   rgbToOklab,
   rgbToOklch,
@@ -105,7 +106,9 @@ const ALPHA_STEPS = ["FF", "E6", "CC", "BF", "99", "80", "66", "40", "33", "1A",
 const f2 = (n: number) => String(Math.round(n * 100) / 100);
 const f3 = (n: number) => String(Math.round(n * 1000) / 1000);
 
-function toRgbSteps(from: ColorFormat, rgb: RGB, exampleFrom: string): string[] {
+// `rgb` gives the source values shown (they round to exampleFrom); `out` is what those rounded
+// values convert back to, which is the result the converter itself shows.
+function toRgbSteps(from: ColorFormat, rgb: RGB, exampleFrom: string, out: RGB): string[] {
   const hexPairs = [rgb.r, rgb.g, rgb.b].map((v) => Math.round(v).toString(16).padStart(2, "0").toUpperCase());
   switch (from) {
     case "hex": {
@@ -133,14 +136,14 @@ function toRgbSteps(from: ColorFormat, rgb: RGB, exampleFrom: string): string[] 
       return [
         `Convert saturation and lightness to fractions: S = ${f2(sn)}, L = ${f2(ln)} (hue H = ${h}).`,
         `Compute chroma C = (1 - |2L - 1|) x S = ${f3(c)}, then X = C x (1 - |(H / 60) mod 2 - 1|) = ${f3(x)} and m = L - C / 2 = ${f3(m)}.`,
-        `Pick (R', G', B') from the hue sector, add m to each, and multiply by 255 to get R = ${rgb.r}, G = ${rgb.g}, B = ${rgb.b}.`,
+        `Pick (R', G', B') from the hue sector, add m to each, and multiply by 255 to get R = ${out.r}, G = ${out.g}, B = ${out.b}.`,
       ];
     }
     case "cmyk": {
       const { c, m, y, k } = rgbToCmyk(rgb);
       return [
         `Convert the percentages to fractions: C = ${f2(c / 100)}, M = ${f2(m / 100)}, Y = ${f2(y / 100)}, K = ${f2(k / 100)}.`,
-        `Apply R = 255 x (1 - C) x (1 - K), G = 255 x (1 - M) x (1 - K), B = 255 x (1 - Y) x (1 - K) to get R = ${rgb.r}, G = ${rgb.g}, B = ${rgb.b}.`,
+        `Apply R = 255 x (1 - C) x (1 - K), G = 255 x (1 - M) x (1 - K), B = 255 x (1 - Y) x (1 - K) and round to get R = ${out.r}, G = ${out.g}, B = ${out.b}.`,
       ];
     }
     case "oklch": {
@@ -149,7 +152,7 @@ function toRgbSteps(from: ColorFormat, rgb: RGB, exampleFrom: string): string[] 
       return [
         `Convert OKLCH to OKLab: a = C x cos(h) = ${f3(c * Math.cos(hr))} and b = C x sin(h) = ${f3(c * Math.sin(hr))}, with L = ${f3(l)}.`,
         "Multiply the OKLab values by the inverse OKLab matrices to get linear-light sRGB.",
-        `Apply the sRGB gamma curve and scale to 0 to 255: R = ${rgb.r}, G = ${rgb.g}, B = ${rgb.b}. Colors outside the sRGB gamut are clamped.`,
+        `Apply the sRGB gamma curve and scale to 0 to 255: R = ${out.r}, G = ${out.g}, B = ${out.b}. Colors outside the sRGB gamut are clamped.`,
       ];
     }
   }
@@ -227,8 +230,12 @@ function buildPair([from, to, exampleHex]: [ColorFormat, ColorFormat, string]): 
   const slug = `${from}-to-${to}`;
   const rgb = parseHex(exampleHex)!;
   const exampleFrom = formatters[from](rgb);
-  const exampleTo = formatters[to](rgb);
-  const exampleName = findClosestColorName(rgbToHex(rgb));
+  // HSL and CMYK values are rounded, so convert the example back from the rounded value, as the
+  // converter does. Using the starting HEX instead showed cmyk(87%, 64%, 0%, 15%) = #1D4ED8 while
+  // the converter, correctly, gives #1C4ED9.
+  const rgbFrom = parsers[from](exampleFrom) ?? rgb;
+  const exampleTo = formatters[to](rgbFrom);
+  const exampleName = findClosestColorName(rgbToHex(rgbFrom));
 
   const method =
     from === "rgb"
@@ -237,12 +244,13 @@ function buildPair([from, to, exampleHex]: [ColorFormat, ColorFormat, string]): 
         ? TO_RGB_METHOD[from]
         : `first convert the ${fromLabel} value to RGB, then ${FROM_RGB_METHOD[to]}`;
 
-  const steps = [...toRgbSteps(from, rgb, exampleFrom), ...fromRgbSteps(to, rgb)];
+  const steps = [...toRgbSteps(from, rgb, exampleFrom, rgbFrom), ...fromRgbSteps(to, rgbFrom)];
 
   // On the RGBA page each sample gets a different alpha, so the table doubles as an opacity chart.
   const samples = SAMPLE_COLORS.map(([name, hex], i) => {
     const c = parseHex(to === "rgba" ? hex + ALPHA_STEPS[i] : hex)!;
-    return { name, hex, from: formatters[from](c), to: formatters[to](c) };
+    const fromValue = formatters[from](c);
+    return { name, hex, from: fromValue, to: formatters[to](parsers[from](fromValue) ?? c) };
   });
 
   return {

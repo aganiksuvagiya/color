@@ -24,9 +24,9 @@ const wcagContrast: SourceLink = { title: "WCAG 2.2: Contrast (Minimum), W3C", h
 
 export const richColorCombinations: Record<string, CombinationRewrite> = {
   "green-and-purple": {
-    title: "Do Green and Purple Go Together? 4 Palettes",
+    title: "Do Green and Purple Go Together? Meaning & 4 Palettes",
     description:
-      "Yes, green and purple go together. Whether they're complementary, the best third colors, the Mardi Gras and suffragette history, and 4 palettes with hex codes.",
+      "Yes, green and purple go together. What the pair means (Mardi Gras, the suffragettes), whether they're complementary, the best third colors and 4 palettes.",
     answer:
       "Yes, green and purple go together, and the pair can look soft or dramatic. On the painter's color wheel they aren't complementary: purple's opposite is yellow and green's is red. On a screen they nearly are, since CSS purple #800080 (hue 300°) and green #008000 (hue 120°) sit exactly opposite each other. Make one clearly lighter or softer than the other, and add a neutral such as cream, gray or gold.",
     keyTakeaways: [
@@ -41,16 +41,16 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
         body: "Yes. Nature pairs them all the time: lavender and lilac flowers on green stems, irises, thistles, purple basil. The two hues sit far apart on the color wheel, so they never look like a near-miss, and yet both feel natural. The one combination to avoid is two equally bright versions, such as neon green next to neon purple. At the same lightness and saturation the edge between them seems to vibrate, and the eye has nowhere to rest. Let one color lead and the other support: a sage room with a plum velvet chair, or a deep purple brand with a mint accent.",
       },
       {
+        title: "What do green and purple mean together?",
+        body: "On their own, green usually stands for nature, growth and calm, and purple for creativity, imagination and luxury, so together the pair reads as natural but a little unexpected. Two famous color schemes give it a more specific meaning. New Orleans Mardi Gras uses purple, green and gold: the Rex organization first named the colors before its first parade in 1872, and after a color-themed parade in 1892 said they stood for justice, faith and power. Mardi Gras 2027 falls on Tuesday 9 February. In Britain, the Women's Social and Political Union adopted purple, white and green in 1908. Emmeline Pethick-Lawrence chose them: purple for the royal blood of every suffragette, white for purity and green for hope. If you are looking for a spiritual meaning, chakra and aura traditions link green with the heart and healing and violet with intuition; those are beliefs, not results of color research.",
+      },
+      {
         title: "Are purple and green complementary colors?",
         body: "It depends on the color wheel. On the traditional painter's wheel, with red, yellow and blue as primaries, purple's complement is yellow and green's is red. Green and purple are two of the three secondary colors, so together with orange they form a triad, not a complementary pair. On the screen (RGB) wheel the answer is closer to yes: CSS purple #800080 has a hue of 300° and CSS green #008000 a hue of 120°, exactly 180° apart. That's why a saturated green and purple look so vivid together on a monitor. Bluer purples, such as rebeccapurple #663399 at 270°, sit a little off the exact opposite, which softens the clash.",
       },
       {
         title: "What color goes with green and purple?",
         body: "A third color gives the pair something to rest on. Cream or warm white is the easiest choice and makes both colors look cleaner. Gold or mustard turns the pair festive; with purple and green it becomes the Mardi Gras palette. Soft gray or charcoal makes it modern and calm. Blush pink suits lavender and sage for a garden look, and black with deep plum and emerald gives a jewel-toned evening palette. Avoid a third strong hue such as red or orange unless you want something deliberately loud.",
-      },
-      {
-        title: "Green and purple in Mardi Gras and the suffragette movement",
-        body: "Two famous color schemes use the pair. New Orleans Mardi Gras uses purple, green and gold: the Rex organization first named the colors before its first parade in 1872, and after a color-themed parade in 1892 said they stood for justice, faith and power. In Britain, the Women's Social and Political Union adopted purple, white and green in 1908. Emmeline Pethick-Lawrence chose them: purple for the royal blood of every suffragette, white for purity and green for hope.",
       },
       {
         title: "Green and purple on a website",
@@ -67,6 +67,7 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
       { question: "Are purple and green complementary colors?", answer: "Not on the painter's wheel, where purple's complement is yellow and green's is red. On the screen wheel, CSS purple #800080 (hue 300°) and green #008000 (hue 120°) are exact opposites." },
       { question: "What color goes with green and purple?", answer: "Cream or white, gold, soft gray, charcoal, blush pink or black. Gold makes it the Mardi Gras palette; cream and gray make it calm and modern." },
       { question: "What do purple and green represent?", answer: "With gold, they are the Mardi Gras colors, which Rex said stood for justice, faith and power. With white, they were the British suffragette colors, with green standing for hope." },
+      { question: "What are purple and green called together?", answer: "They are two of the three secondary colors, and with orange they form the secondary triad. With gold added they are known as the Mardi Gras colors." },
       { question: "Do purple and green match in clothes?", answer: "Yes. Pair a muted green with a light purple (olive with lilac) or a dark purple with a fresh green (plum with mint). Avoid two bright shades at once." },
     ],
     paletteColors: ["#663399", "#800080", "#9370DB", "#228B22", "#2E8B57", "#8FBC8F"],
@@ -264,9 +265,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "purple-and-gold": {
-    title: "Is Purple and Gold a Good Combination? 4 Palettes",
+    title: "Is Purple and Gold a Good Combination? Meaning & 4 Palettes",
     description:
-      "Purple and gold is a classic rich pairing. Why it looks royal, the colors that go with it, readable text pairs, and 4 purple and gold palettes with hex codes.",
+      "Yes. What purple and gold mean and why they look royal, the colors that go with them, readable text pairs, and 4 purple and gold palettes with hex codes.",
     answer:
       "Yes. Purple and gold is one of the classic rich-looking pairs. On the painter's color wheel purple's opposite is yellow, and gold is a deep yellow, so the two contrast strongly in hue, and a deep purple beside a light gold contrasts in lightness too. Both have long links with royalty and wealth. Use a deep, slightly muted purple with gold as the accent, and add cream or ivory so it looks elegant rather than costume-like.",
     keyTakeaways: [
@@ -281,8 +282,8 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
         body: "Yes, and it's one of the easiest ways to make a design look rich. The pair works on two levels at once: the hues sit nearly opposite on the color wheel, and a dark purple next to a light gold gives strong contrast in lightness. The style depends on the shades. A deep, slightly gray purple with a soft metallic gold looks elegant and modern; bright violet with yellow-gold looks festive and sporty; lilac with champagne looks romantic.",
       },
       {
-        title: "Why purple and gold look royal",
-        body: "Purple's royal reputation comes from Tyrian purple, a dye made from sea snails that was slow and expensive to produce. In Rome it became a sign of rank, and by the 4th century AD only the emperor was allowed to wear it, which is why \"donning the purple\" came to mean becoming emperor. Gold has signaled wealth for even longer. Put the two together and the association is instant, which is why the pair turns up on awards, invitations and luxury packaging.",
+        title: "What do purple and gold mean together?",
+        body: "Royalty, wealth and achievement. Purple's royal reputation comes from Tyrian purple, a dye made from sea snails that was slow and expensive to produce. In Rome it became a sign of rank, and by the 4th century AD only the emperor was allowed to wear it, which is why \"donning the purple\" came to mean becoming emperor. Gold has signaled wealth for even longer. Put the two together and the association is instant, which is why the pair turns up on awards, invitations and luxury packaging.",
       },
       {
         title: "Purple and gold in sport and celebrations",
@@ -326,9 +327,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "purple-and-black": {
-    title: "Do Purple and Black Go Together? 4 Palettes",
+    title: "Do Purple and Black Go Together? Meaning & 4 Palettes",
     description:
-      "Yes, purple and black go together, if the purple is light enough. What purple and black make, the best third colors, dark-mode contrast and 4 palettes.",
+      "Yes, if the purple is light enough. What purple and black mean, what they make when mixed, the best third colors, dark-mode contrast and 4 palettes.",
     answer:
       "Yes. Purple and black go together well, especially in dark designs: black makes purple look richer, and purple keeps black from feeling flat. The catch is lightness. A dark purple such as CSS purple #800080 measures only 2.2:1 against black, so the two blur together. Use a lighter purple (lavender, lilac or a bright violet) against black, or a deep purple with plenty of white or light gray.",
     keyTakeaways: [
@@ -341,6 +342,10 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
       {
         title: "Do purple and black go together?",
         body: "Yes. Black is a neutral, so it never fights with a hue; it simply makes the color next to it look deeper and more saturated. Purple on black looks rich, a little mysterious and very modern, which is why the pair is everywhere in gaming, nightlife and dark-mode apps. The only thing to watch is lightness. Dark purples are already close to black, so a deep plum on a black background reads as one dark mass. Lift the purple (lilac, lavender, bright violet) or add white so the eye can separate them.",
+      },
+      {
+        title: "What do purple and black mean together?",
+        body: "Purple usually suggests creativity, mystery and luxury, and black power, elegance and formality, so together they read as dramatic, mysterious and a little gothic. The pair has an older meaning too. In 19th-century Britain a widow wore full black first and later moved to half-mourning, when gray, lavender, mauve and purple were allowed, so black with purple was once a sign of mourning. Today it more often means night and fun: gaming, nightlife and Halloween, where orange joins the pair. The asexual pride flag, created in 2010, uses black, gray, white and purple stripes.",
       },
       {
         title: "Is purple and black a good combination?",
@@ -367,6 +372,7 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
       { question: "Do purple and black go together?", answer: "Yes. Black makes purple look richer. Choose a purple that's clearly lighter than black, such as lavender or bright violet, or add white between them." },
       { question: "Is purple and black a good combination?", answer: "Yes, for dark-mode apps, gaming, nightlife, gothic or luxury looks. Deep plum on black can look muddy, so lift the purple or add white or silver." },
       { question: "Does purple go well with black clothes?", answer: "Yes. A purple accent on black clothes, such as a scarf, tie or bag, is a classic evening look. A lighter purple stands out more than a dark one." },
+      { question: "What do purple and black mean?", answer: "Mystery, drama and luxury: purple adds creativity and black adds power and formality. In Victorian Britain purple with black was also a half-mourning combination." },
       { question: "What does purple and black make?", answer: "Mixing black into purple makes a shade: darker purples such as plum, eggplant and aubergine. A hue with black added is called a shade." },
       { question: "What colors go with purple and black?", answer: "White, light gray, silver, gold, lavender or lilac, and for dark mode a single bright accent such as hot pink, teal or lime." },
       { question: "Is purple text readable on black?", answer: "Only if the purple is light. Lilac #C4B5FD reaches 10.6:1 on near-black, but CSS purple #800080 on black is just 2.2:1." },
@@ -447,9 +453,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "green-and-red": {
-    title: "Do Green and Red Go Together? 4 Palettes",
+    title: "Do Green and Red Go Together? Meaning & 4 Palettes",
     description:
-      "Red and green are complementary, so they pop, but they're also the hardest pair for color-blind people. When they work, what goes with them, and 4 palettes.",
+      "Red and green are complementary, so they pop. What the pair means, why it's the hardest pair for color-blind people, what goes with it, and 4 palettes.",
     answer:
       "Yes, with care. Red and green are complementary on the painter's color wheel, so each makes the other look brighter, which is why the pair reads instantly as Christmas. Two problems come with that: bright versions vibrate against each other, and about 1 in 12 men have red–green color blindness, for whom a red and a green of similar lightness can look almost the same. Use one deep and one light shade, and never rely on red versus green alone to carry meaning.",
     keyTakeaways: [
@@ -462,6 +468,10 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
       {
         title: "Do green and red go together?",
         body: "Yes. As complements they balance each other perfectly in hue: think holly berries, a red apple on a green leaf, watermelon, poinsettias. That strength is also the risk. Two bright, equally saturated versions seem to vibrate along their edge, and a red-and-green design can look like a holiday decoration whether you want that or not. Muted versions (brick red with olive, rose with sage, burgundy with forest green) look grown-up and work all year.",
+      },
+      {
+        title: "What do red and green mean together?",
+        body: "It depends on where you see them. In December they mean Christmas: holly berries, poinsettias, wrapping paper. On a traffic light or a screen, red means stop or danger and green means go or safe, which is why they are the default colors for error and success messages. On US stock charts green means a price went up and red that it went down; in mainland China it's the other way round, and red means a rise. Many national flags pair them as well, among them Portugal, Bangladesh and, with white, Italy and Mexico. Because so many signals rely on the pair, it matters that many color-blind people can't tell them apart easily.",
       },
       {
         title: "Are red and green complementary colors?",
@@ -488,6 +498,7 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
       { question: "Do green and red go together?", answer: "Yes. They are complementary on the painter's wheel. Use one deep and one light shade, or muted versions like burgundy and sage, so they don't vibrate." },
       { question: "Does green match with red?", answer: "Yes, as complements they balance each other. Bright versions look festive; muted versions such as brick and olive work all year." },
       { question: "Are red and green complementary colors?", answer: "Yes, on the traditional red-yellow-blue wheel. On a screen, red's exact opposite is cyan and green's is magenta, but red and green still contrast strongly in hue." },
+      { question: "What do red and green mean together?", answer: "Christmas in December, stop and go on traffic lights and screens, and down and up on US stock charts, where green is a gain and red a loss. In mainland China red means a rise." },
       { question: "What color is in between green and red?", answer: "On a screen, yellow: red and green light mix to #FFFF00. Mixed as paint, red and green make a brown or gray." },
       { question: "What color goes with green and red?", answer: "Cream, white, gold, silver, natural wood, navy or charcoal. Use one of the pair as the main color to avoid a Christmas look." },
       { question: "Can color-blind people see red and green together?", answer: "Many can't tell them apart if they're similar in lightness. Up to 1 in 12 men have red–green color blindness, so pair a dark green with a light red and add labels." },
@@ -508,9 +519,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "black-and-gold": {
-    title: "What Colors Go With Black and Gold? 4 Palettes",
+    title: "What Colors Go With Black and Gold? Meaning & 4 Palettes",
     description:
-      "The best colors to add to black and gold, from ivory and emerald to burgundy and teal, plus readable gold text, Art Deco and sport examples, and 4 palettes.",
+      "The best colors to add to black and gold, from ivory and emerald to teal, what the pair means, readable gold text, Art Deco and sport examples, and 4 palettes.",
     answer:
       "Black and gold is one of the most reliable luxury pairs, and it's easy to extend. The best colors to add are warm whites (ivory, cream), deep emerald or teal, burgundy, and soft gray. Gold reads very well on black: metallic gold #D4AF37 measures 9.9:1 against pure black, so it can carry text and logos on a dark background. On white it can't, at only 2.1:1.",
     keyTakeaways: [
@@ -525,12 +536,12 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
         body: "Yes. It's one of the quickest ways to make something look premium: black gives depth and weight, gold gives warmth and a sense of value. It suits luxury packaging, hotels, invitations, awards, watches and anything with an evening mood. The pair works best with restraint. A black surface with fine gold lines, a gold logo or a single gold button looks expensive; large flat areas of gold tend to look like yellow on a screen, because a screen can't show metallic shine.",
       },
       {
-        title: "What colors go with black and gold?",
-        body: "Ivory, cream and warm white are the classic partners and stop the palette from feeling heavy. Emerald and deep green add a jewel-tone richness; deep teal adds a cool contrast and a touch of Art Deco. Burgundy and wine make it warm and opulent, good for winter and weddings. Soft gray and taupe keep it modern and quiet. Blush pink softens it for weddings. Avoid bright primaries such as red, royal blue or lime, which make black and gold look like team colors.",
+        title: "What does black and gold mean?",
+        body: "Luxury, wealth, prestige and formality. Gold has signaled value for thousands of years, and black adds depth and seriousness, so together they read as expensive and a little formal: perfume, watches, hotels, awards and black-tie invitations. The pair is also a staple of Art Deco-inspired design, with its geometric patterns, lacquer and gilt. In sport, black and gold belongs to Pittsburgh. The Steelers have used it since the club began, the one exception being the 1943 season, when they merged with the Philadelphia Eagles, and the city's Pirates and Penguins wear it too. If your palette is meant for something other than sport, adding ivory or emerald keeps it from looking like a jersey.",
       },
       {
-        title: "Black and gold in design and sport",
-        body: "Black and gold is a staple of Art Deco-inspired design, with its geometric patterns, lacquer and gilt. It's also a sporting classic: the Pittsburgh Steelers have used black and gold since the club began, the one exception being the 1943 season, when they merged with the Philadelphia Eagles. If your palette is meant for something other than sport, adding ivory or emerald keeps it from looking like a jersey.",
+        title: "What colors go with black and gold?",
+        body: "Ivory, cream and warm white are the classic partners and stop the palette from feeling heavy. Emerald and deep green add a jewel-tone richness; deep teal adds a cool contrast and a touch of Art Deco. Burgundy and wine make it warm and opulent, good for winter and weddings. Soft gray and taupe keep it modern and quiet. Blush pink softens it for weddings. Avoid bright primaries such as red, royal blue or lime, which make black and gold look like team colors.",
       },
       {
         title: "Black and gold on a website",
@@ -680,9 +691,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "black-and-orange": {
-    title: "What Colors Go With Black and Orange? 4 Palettes",
+    title: "What Colors Go With Black and Orange? Meaning & 4 Palettes",
     description:
-      "What goes with black and orange: white, gray, cream and brown. Why the pair stands out, Halloween and monarch-butterfly examples, and 4 palettes with hex codes.",
+      "What goes with black and orange: white, gray, cream and brown. What the pair means, Halloween and monarch-butterfly examples, and 4 palettes with hex codes.",
     answer:
       "Black and orange are a high-contrast pair: bright orange #FFA500 measures 10.6:1 against black, so it stands out from far away. White and gray are the safest third colors; cream, brown and gold soften the pair. It's the classic Halloween combination, the pattern of the monarch butterfly and the colors of teams such as the San Francisco Giants. Use orange as the accent unless you want a Halloween look.",
     keyTakeaways: [
@@ -697,12 +708,12 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
         body: "Yes, strongly. Orange is light and warm, black is dark and neutral, so the pair has huge lightness contrast and orange seems to glow. That's why it reads from far away, in sport, safety gear and seasonal campaigns. The pair's one drawback is that it's strongly tied to Halloween. To use it outside October, keep orange to accents, add white or gray, or choose a burnt orange or rust instead of pumpkin.",
       },
       {
-        title: "What colors go with black and orange?",
-        body: "White is the cleanest third color and the easiest for text. Light and mid grays make the pair industrial and modern. Cream and warm brown soften it and suit coffee, food and outdoor brands. Gold or mustard keeps it warm. A small amount of deep blue or teal adds a cool contrast, since blue is orange's complement. Purple with black and orange is the full Halloween palette.",
+        title: "What do black and orange mean?",
+        body: "Energy, warmth and attention, with a hint of danger. Nature uses the pair as a signal: the monarch butterfly's black, orange and white wings are warning colors, and tigers wear orange and black stripes. Orange and black are the colors of Halloween, from pumpkins to black cats, so in October the pair needs no explanation. In sport it simply means easy to spot: the San Francisco Giants have long worn orange and black uniforms, and many gyms and fitness brands use the pair for the same reason.",
       },
       {
-        title: "Black and orange in nature, Halloween and sport",
-        body: "Nature uses the pair as a signal: the monarch butterfly's black, orange and white wings are warning colors, and tigers wear orange and black stripes. Orange and black are the colors of Halloween, from pumpkins to cats. In baseball, the San Francisco Giants have long worn orange and black uniforms, and many other teams use the pair because it's easy to spot.",
+        title: "What colors go with black and orange?",
+        body: "White is the cleanest third color and the easiest for text. Light and mid grays make the pair industrial and modern. Cream and warm brown soften it and suit coffee, food and outdoor brands. Gold or mustard keeps it warm. A small amount of deep blue or teal adds a cool contrast, since blue is orange's complement. Purple with black and orange is the full Halloween palette.",
       },
       {
         title: "Black and orange on a website",
@@ -845,6 +856,66 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
     ],
     sources: [
       { title: "Flag of Ireland: symbolism, Wikipedia", href: "https://en.wikipedia.org/wiki/Flag_of_Ireland" },
+      cssNamedColors,
+      wcagContrast,
+    ],
+  },
+  "blue-and-black": {
+    title: "Is Black and Blue a Good Combination? Meaning & 4 Palettes",
+    description:
+      "Yes, black and blue work well together if the blue is light enough. What the pair means, what blue and black make, the best third colors and 4 palettes.",
+    answer:
+      "Yes. Black and blue is a strong, serious pair: blue brings calm and trust, black brings weight and elegance, so together they look professional, modern and a little cool. The thing to watch is lightness. Dark blues sit very close to black (navy #000080 on black measures only 1.3:1), so the two blur together. Pair black with a bright or light blue such as dodgerblue #1E90FF (6.4:1), or put white or silver between them.",
+    keyTakeaways: [
+      "Black and blue look professional and modern, which is why the pair is common in finance, tech and sport.",
+      "Keep them apart in lightness: navy #000080 on black measures 1.3:1, dodgerblue #1E90FF 6.4:1.",
+      "White, silver, gray and a small orange or gold accent go best with black and blue.",
+      "\"Black and blue\" is also an English phrase for bruised, and Inter Milan's nickname, Nerazzurri, means \"the black and blues\".",
+    ],
+    sections: [
+      {
+        title: "Is black and blue a good combination?",
+        body: "Yes. Black is a neutral, so it never fights with a hue; it makes the blue next to it look deeper and cleaner. That's why the pair turns up in banking apps, law-firm websites, sports kits and dark-mode interfaces. It can look corporate, sporty or moody depending on the blue. Bright royal or electric blue on black looks energetic and techy. Navy with black looks formal and quiet, and is easy to get wrong: the two are so close in lightness that they can read as one dark mass. Lift the blue, or add white, gray or silver so the eye can separate them.",
+      },
+      {
+        title: "What do black and blue mean together?",
+        body: "Blue is usually read as calm, trustworthy and stable, and black as powerful, elegant and serious, so together they suggest authority and reliability. It's a common choice for banks, insurers, police uniforms and business software. Outside design the phrase has its own meaning: in English, \"black and blue\" means covered in bruises, as in \"beaten black and blue\", so check how it sounds before you put it in a headline. In football, Inter Milan has played in black and blue stripes since it was founded in 1908, and its nickname, Nerazzurri, means \"the black and blues\". And the dress that split the internet in 2015 really was royal blue with black lace, as its maker confirmed, although many people saw white and gold.",
+      },
+      {
+        title: "What color do blue and black make?",
+        body: "Adding black to a hue makes a shade, so blue plus black gives darker blues: navy, midnight blue and, with even more black, a near-black with a blue cast. That last one is a color name of its own, blue-black, used for hair, ink and fabric. On a screen, a near-black with a little blue in it, such as #0B1220, often looks richer than pure #000000 and makes a calmer dark-mode background.",
+      },
+      {
+        title: "What colors go with black and blue?",
+        body: "White is the easiest third color and keeps everything readable. Light and mid grays, or silver, make the pair cool and technical. A pale blue adds a second blue without losing contrast. For warmth, use a small accent of orange or gold: orange is blue's complement, so a single orange button stands out sharply on a black and blue page. Cream softens the pair for homes and cafés. Avoid dark greens, purples and browns next to black and navy, since they disappear into the dark colors.",
+      },
+      {
+        title: "Black and blue on a website and in dark mode",
+        body: "On a black or near-black background, use a light or bright blue for text and links: #60A5FA measures 8.2:1 on black and 6.9:1 on #111827, and #3B82F6 5.7:1 on black. Royal blue #4169E1 is just under the 4.5:1 that WCAG asks for body text (4.3:1 on black), so keep it for large headings and icons. Mid blues are tricky as buttons, too: white on #3B82F6 is only 3.6:1, so darken the blue to #2563EB (5.1:1 with white) or use black labels (5.7:1). On a light page, flip it: navy #1E3A8A carries white text at 10.3:1 and works for headers and buttons, with near-black for body text.",
+      },
+      {
+        title: "Black and blue in rooms and outfits",
+        body: "Navy with black used to be called a clash in clothes; now it's a common, quietly smart combination, as long as the difference is clear. Pick a real navy rather than a blue so dark it looks like faded black, or mix textures, such as a navy wool coat over black trousers. Bright blue with black is bolder: a cobalt dress with black shoes, or a black jacket over a blue shirt. In rooms, use black in small, defined doses (window frames, a lamp, picture frames) against blue walls, or pair a deep navy wall with black and brass fittings and plenty of light.",
+      },
+    ],
+    faq: [
+      { question: "Is black and blue a good combination?", answer: "Yes. Black makes blue look deeper and cleaner. Choose a blue that's clearly lighter than black, such as royal, cobalt or light blue, or add white between them." },
+      { question: "What is the meaning of black and blue?", answer: "In design, trust and authority: blue suggests reliability and black power. As an English phrase, \"black and blue\" means bruised." },
+      { question: "What color do blue and black make?", answer: "Mixing black into blue makes a shade: navy, midnight blue and eventually blue-black, a near-black with a blue cast." },
+      { question: "What colors go with black and blue?", answer: "White, gray, silver, pale blue and cream, plus a small orange or gold accent. Orange is blue's complement, so it stands out sharply." },
+      { question: "Can you wear navy and black together?", answer: "Yes. Make the difference clear: a true navy rather than a near-black, or different textures, such as a navy coat over black trousers." },
+      { question: "Was the dress blue and black or white and gold?", answer: "Blue and black. The 2015 dress was royal blue with black lace, as its maker confirmed, but the lighting in the photo made many people see white and gold." },
+    ],
+    paletteColors: ["#000000", "#191970", "#000080", "#0000CD", "#4169E1", "#1E90FF"],
+    palettes: [
+      { name: "Navy and black", useCase: "Professional: finance, law, consulting, business software", colors: ["#0B1220", "#1E3A8A", "#3B82F6", "#E5E7EB", "#FFFFFF"], note: "White on navy #1E3A8A measures 10.3:1 and the near-black #0B1220 on the light gray 15.1:1. Blue #3B82F6 reaches 5.0:1 on the near-black, enough for links in a dark footer." },
+      { name: "Electric blue dark mode", useCase: "Dark-mode apps, gaming, developer tools", colors: ["#000000", "#111827", "#2563EB", "#60A5FA", "#F9FAFB"], note: "Light blue #60A5FA text measures 8.2:1 on black and 6.9:1 on #111827. Use #2563EB for buttons with white labels (5.1:1); as text on #111827 it's only 3.4:1." },
+      { name: "Midnight and silver", useCase: "Evening events, watches, premium tech", colors: ["#0A0F1E", "#191970", "#4169E1", "#C0C0C0", "#F5F5F5"], note: "Silver on the near-black measures 10.4:1 and white on midnightblue 14.8:1. Royal blue #4169E1 is an accent here: 3.9:1 on the near-black and 4.8:1 with white text." },
+      { name: "Black, blue and cream", useCase: "Softer: homes, cafés, stationery", colors: ["#111111", "#2B4C7E", "#8FB3DE", "#F4EFE6", "#FFFFFF"], note: "Near-black on the cream measures 16.4:1 and denim blue #2B4C7E on it 7.5:1. Light blue #8FB3DE carries black text at 8.6:1." },
+    ],
+    sources: [
+      { title: "Inter Milan: colours and badge, Wikipedia", href: "https://en.wikipedia.org/wiki/Inter_Milan" },
+      { title: "The dress (2015), Wikipedia", href: "https://en.wikipedia.org/wiki/The_dress" },
       cssNamedColors,
       wcagContrast,
     ],

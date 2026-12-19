@@ -145,6 +145,16 @@ export const contentUpdatedOn: Record<string, string> = {
   ...Object.fromEntries(
     ["/brand-colors/stripe", "/faqs/trust-colors", "/faqs/cta-colors", "/accessibility/color-contrast", "/accessibility/accessible-success-states"].map((path) => [path, "2026-12-14"]),
   ),
+  // "What do X and Y mean" sections on six pairs, and blue-and-black rewritten by hand
+  // (2026-12-19). Overrides the 2026-11-14 and 2026-11-27 dates above.
+  ...Object.fromEntries(
+    ["green-and-purple", "purple-and-gold", "black-and-gold", "green-and-red", "purple-and-black", "black-and-orange", "blue-and-black"].map(
+      (slug) => [`/color-combinations/${slug}`, "2026-12-19"],
+    ),
+  ),
+  // The worked example and sample rows now convert back from the rounded HSL or CMYK value, as
+  // the converter does: cmyk(87%, 64%, 0%, 15%) is #1C4ED9, not #1D4ED8 (2026-12-19).
+  ...Object.fromEntries(["/cmyk-to-hex", "/cmyk-to-rgb", "/hsl-to-hex", "/hsl-to-rgb"].map((path) => [path, "2026-12-19"])),
 };
 
 /** The page's last real content update, or undefined when we don't know one. */
