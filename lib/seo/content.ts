@@ -4339,10 +4339,10 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "healthcare-websites",
-    title: "Best Colors for Healthcare Websites: 8 Medical Color Palettes",
+    title: "Healthcare Color Palette: 8 Medical Website Palettes With Hex Codes",
     paletteColors: ["#1D4ED8", "#0D9488", "#BAE6FD", "#F8FAFC", "#F1F5F9"],
     description:
-      "8 healthcare color palettes with hex codes for hospitals, clinics, telehealth, dental, mental health, pediatric, pharmacy, and senior care websites, each with a preview and WCAG contrast.",
+      "8 healthcare color palettes with hex codes for hospital, clinic, telehealth, dental, mental health, pediatric, pharmacy and senior care websites, each with a live preview, WCAG contrast and logo tips.",
     ...industryPaletteSets["healthcare-websites"],
     answer:
       "The best colors for healthcare and medical websites are a trustworthy blue or teal for buttons and navigation, white or light gray backgrounds, and dark slate text. Blue is the strongest trust signal in clinical settings. Teal and soft green add calm for wellness, dental, and mental health brands. Warm colors like orange should stay a small accent for the main booking button, and red belongs only in genuine alerts.",
@@ -4370,7 +4370,7 @@ const bestColorsFor: ContentEntry[] = [
     ],
     sections: [
       {
-        title: "Blue - the trust anchor",
+        title: "Best colors for healthcare websites: start with blue",
         body: "Blue is used by more healthcare brands than any other color. It signals reliability, credibility, and calm - qualities patients and clients need to feel before they trust a service. Use mid-range blues (#2563EB, #1D4ED8) for primary navigation and CTAs. Softer sky blues (#BAE6FD, #E0F2FE) work well for card backgrounds and section dividers.",
       },
       {
@@ -4396,6 +4396,10 @@ const bestColorsFor: ContentEntry[] = [
       {
         title: "What to avoid",
         body: "Avoid heavy red except for genuine alert states. Red raises urgency and alarm - useful for critical warnings, harmful in booking flows or educational content. Avoid neon or oversaturated palettes, which undermine the credibility healthcare brands need. Dark mode can work in data-heavy admin interfaces but is usually wrong for patient-facing pages.",
+      },
+      {
+        title: "Healthcare logo colors",
+        body: "A logo travels further than the website: favicons, appointment texts, signs, patient wristbands and black-and-white printouts. Take one color from your healthcare color palette for it, usually the deep blue or teal primary, and check that the mark still reads in solid black and in white on that color. One or two colors print more reliably than a gradient. The app icon is the logo at its smallest, so look at it at about 48 pixels on both a light and a dark home screen. Don't build the mark around a red cross on white: it is a protected emblem under the Geneva Conventions, and in much of Europe a green cross already means pharmacy.",
       },
     ],
     faq: [
@@ -4438,6 +4442,11 @@ const bestColorsFor: ContentEntry[] = [
         question: "Should hospital websites use dark mode?",
         answer:
           "Most hospital and clinic websites are better served by a clean light theme. Dark mode can work for patient portals or apps used at night, but standard marketing and booking pages benefit from the clarity and legibility of light backgrounds.",
+      },
+      {
+        question: "What colors are best for a healthcare logo?",
+        answer:
+          "One or two colors from the site's palette, usually a deep blue or teal, in a mark that still reads in solid black and in white. Skip the red cross: it is a protected emblem under the Geneva Conventions, not a general medical symbol.",
       },
       {
         question: "How many colors should a healthcare website use?",

@@ -155,6 +155,13 @@ export const contentUpdatedOn: Record<string, string> = {
   // The worked example and sample rows now convert back from the rounded HSL or CMYK value, as
   // the converter does: cmyk(87%, 64%, 0%, 15%) is #1C4ED9, not #1D4ED8 (2026-12-19).
   ...Object.fromEntries(["/cmyk-to-hex", "/cmyk-to-rgb", "/hsl-to-hex", "/hsl-to-rgb"].map((path) => [path, "2026-12-19"])),
+  // "100% cyan / magenta / yellow in hex and RGB" tables, hex-code FAQ on gold, blue and lime, the
+  // healthcare retitle with a logo section, and a print-values table on /cmyk-to-hex (2026-12-19).
+  ...Object.fromEntries(
+    [...["cyan", "magenta", "yellow", "gold", "blue", "lime"].map((slug) => `/colors/${slug}`), "/best-colors-for/healthcare-websites"].map(
+      (path) => [path, "2026-12-19"],
+    ),
+  ),
 };
 
 /** The page's last real content update, or undefined when we don't know one. */

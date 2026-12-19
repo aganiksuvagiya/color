@@ -1,4 +1,4 @@
-import type { ContentSection, FaqItem, HexVariant, SourceLink } from "./content";
+import type { ContentSection, DataTable, FaqItem, HexVariant, SourceLink } from "./content";
 
 // Hand-written /colors pages for color names that mean more than one hex code. Each page
 // shows every code in use side by side (the first is the one most people mean), explains
@@ -13,6 +13,8 @@ export type ColorPageRewrite = {
   sections: ContentSection[];
   faq: FaqItem[];
   hexVariants: HexVariant[];
+  /** A table of real values, such as what 100% of a print ink is in HEX and RGB. */
+  dataTable?: DataTable;
   sources: SourceLink[];
 };
 
@@ -198,6 +200,19 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
         note: "An on-screen approximation of the CMYK ink, which can't reach the brightness of #00FFFF.",
       },
     ],
+    dataTable: {
+      title: "100% cyan in hex and RGB",
+      intro:
+        "C100 M0 Y0 K0 converts to #00FFFF with the standard CMYK formula, the same math as our CMYK to HEX converter. The printed ink is another matter, so the second row shows how screens show it.",
+      columns: ["CMYK value", "HEX", "RGB", "What it is"],
+      rows: [
+        { hex: "#00FFFF", cells: ["C100 M0 Y0 K0", "#00FFFF", "rgb(0, 255, 255)", "100% cyan by the formula: the screen's pure cyan"] },
+        { hex: "#00B7EB", cells: ["Process cyan ink", "#00B7EB", "rgb(0, 183, 235)", "About how printed 100% cyan looks on a screen"] },
+        { hex: "#0080FF", cells: ["C100 M50 Y0 K0", "#0080FF", "rgb(0, 128, 255)", "Cyan with half magenta: azure blue"] },
+        { hex: "#008080", cells: ["C100 M0 Y0 K50", "#008080", "rgb(0, 128, 128)", "Cyan with half black: CSS teal"] },
+      ],
+      note: "Printed colors depend on the paper and the printer's color profile, so the process cyan row is an approximation, not a conversion.",
+    },
     keyTakeaways: [
       "Screen cyan is #00FFFF (RGB 0, 255, 255), exactly halfway between green and blue.",
       "In CSS, cyan and aqua are two names for the same color.",
@@ -234,6 +249,10 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
       {
         question: "What is the hex code for cyan?",
         answer: "Cyan is #00FFFF on screens (RGB 0, 255, 255; HSL 180°, 100%, 50%). In CSS, the named colors cyan and aqua both give #00FFFF.",
+      },
+      {
+        question: "What is 100% cyan in hex and RGB?",
+        answer: "#00FFFF, or rgb(0, 255, 255). That is what C100 M0 Y0 K0 gives with the standard CMYK formula. Printed 100% cyan ink is deeper, and screens show it as about #00B7EB.",
       },
       {
         question: "Are cyan and aqua the same color?",
@@ -560,6 +579,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     ],
     faq: [
       { question: "What is the hex code for lime?", answer: "In CSS, lime is #00FF00. The fruit color lime is a yellow-green, about #BFFF00. CSS limegreen is #32CD32." },
+      { question: "What does #00FF00 mean?", answer: "00 red, FF green, 00 blue: only the green channel, at its maximum (255). That is pure bright green, the CSS named color lime, not CSS green, which is the darker #008000." },
       { question: "Is lime the same as lime green?", answer: "Not in CSS. lime is #00FF00, pure bright green; limegreen is #32CD32, softer and darker." },
       { question: "Why is CSS green darker than lime?", answer: "HTML's original 16 colors, taken from the VGA palette, called #008000 green and #00FF00 lime, and CSS kept those names." },
       { question: "Is lime accessible on white?", answer: "No. Lime measures 1.37:1 on white. Use it with dark text, or choose a deeper green like #2E7D32 for text." },
@@ -683,6 +703,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     ],
     faq: [
       { question: "What is the hex code for gold?", answer: "CSS gold is #FFD700 (RGB 255, 215, 0). For a metallic gold, use about #D4AF37; old gold is #CFB53B." },
+      { question: "What color is #FFD700?", answer: "A bright golden yellow. #FFD700 is the CSS named color gold: RGB 255, 215, 0 and HSL 51°, 100%, 50%. It is a flat yellow with a warm lean, not a metal look; for metallic gold, use a deeper tone such as #D4AF37." },
       { question: "What is the difference between gold and metallic gold?", answer: "CSS gold (#FFD700) is a bright golden yellow. Metallic gold (#D4AF37) is deeper and browner, closer to polished gold metal." },
       { question: "How do you make gold look metallic in design?", answer: "Use a gradient or highlight: a lighter gold next to a deeper one, such as a pale highlight into #D4AF37 and #B8860B. One flat gold never looks like metal." },
       { question: "Is gold text readable on white?", answer: "No. CSS gold measures 1.40:1 and metallic gold 2.10:1 on white. Use dark text on gold, or a deep golden brown like #7A5C1E for text." },
@@ -1083,6 +1104,19 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
       { label: "Screen magenta (CSS magenta and fuchsia)", hex: "#FF00FF", note: "Red and blue at full strength, no green. Identical to CSS fuchsia." },
       { label: "Process magenta (print ink)", hex: "#FF0090", note: "An approximation: process magenta is an ink, not an RGB color." },
     ],
+    dataTable: {
+      title: "100% magenta in hex and RGB",
+      intro:
+        "Run C0 M100 Y0 K0 through the standard CMYK formula and you get #FF00FF, which is also CSS fuchsia. Magenta ink on paper looks deeper and slightly more crimson, so the second row gives its usual screen stand-in.",
+      columns: ["CMYK value", "HEX", "RGB", "What it is"],
+      rows: [
+        { hex: "#FF00FF", cells: ["C0 M100 Y0 K0", "#FF00FF", "rgb(255, 0, 255)", "100% magenta by the formula: screen magenta, the same as CSS fuchsia"] },
+        { hex: "#FF0090", cells: ["Process magenta ink", "#FF0090", "rgb(255, 0, 144)", "About how printed 100% magenta looks on a screen"] },
+        { hex: "#FF0000", cells: ["C0 M100 Y100 K0", "#FF0000", "rgb(255, 0, 0)", "Magenta with full yellow: pure red"] },
+        { hex: "#800080", cells: ["C0 M100 Y0 K50", "#800080", "rgb(128, 0, 128)", "Magenta with half black: CSS purple"] },
+      ],
+      note: "There is no fixed conversion from ink to screen: printed magenta depends on the paper and the printer's color profile, so treat #FF0090 as a stand-in.",
+    },
     keyTakeaways: [
       "Screen magenta is #FF00FF, and CSS fuchsia is exactly the same color.",
       "Process magenta, the M in CMYK, is an ink; on screens it's approximated as about #FF0090.",
@@ -1117,6 +1151,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     ],
     faq: [
       { question: "What is the hex code for magenta?", answer: "Magenta is #FF00FF (RGB 255, 0, 255). CSS fuchsia is the same color. Process magenta is approximated as about #FF0090." },
+      { question: "What is 100% magenta in RGB?", answer: "rgb(255, 0, 255), which is #FF00FF. That is what C0 M100 Y0 K0 gives with the standard CMYK formula: red and blue at full strength, no green. Printed 100% magenta ink is deeper, about #FF0090 on screens." },
       { question: "Is magenta the same as fuchsia?", answer: "In CSS, yes: both mean #FF00FF. In paint and fashion, fuchsia is often a slightly pinker shade." },
       { question: "What is process magenta?", answer: "The magenta ink used in CMYK printing. It's an ink rather than an RGB color, and screens show it as roughly #FF0090." },
       { question: "Should I use white or black text on magenta?", answer: "Near-black: 5.67:1 against 3.14:1 for white." },
@@ -1311,6 +1346,19 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
       { label: "NCS yellow", hex: "#FFD300", note: "The sRGB approximation of NCS 0580-Y, the pure yellow of the Natural Color System." },
       { label: "Pantone yellow", hex: "#FEDF00", note: "The screen value given for Pantone's yellow (TPX). For print, Pantone's own swatch is the reference." },
     ],
+    dataTable: {
+      title: "100% yellow in hex and RGB",
+      intro:
+        "By the standard CMYK formula, C0 M0 Y100 K0 is #FFFF00. Process yellow ink leans slightly warm, toward gold, so screens usually show it as #FFEF00 instead.",
+      columns: ["CMYK value", "HEX", "RGB", "What it is"],
+      rows: [
+        { hex: "#FFFF00", cells: ["C0 M0 Y100 K0", "#FFFF00", "rgb(255, 255, 0)", "100% yellow by the formula: the screen's pure yellow"] },
+        { hex: "#FFEF00", cells: ["Process yellow ink", "#FFEF00", "rgb(255, 239, 0)", "About how printed 100% yellow looks on a screen"] },
+        { hex: "#FF8000", cells: ["C0 M50 Y100 K0", "#FF8000", "rgb(255, 128, 0)", "Yellow with half magenta: orange"] },
+        { hex: "#808000", cells: ["C0 M0 Y100 K50", "#808000", "rgb(128, 128, 0)", "Yellow with half black: CSS olive"] },
+      ],
+      note: "Treat #FFEF00 as a stand-in: how printed yellow looks depends on the paper and the printer's color profile.",
+    },
     keyTakeaways: [
       "Yellow is #FFFF00, RGB 255, 255, 0, HSL 60°, 100%, 50%, HSV 60°, 100%, 100% and CMYK 0, 0, 100, 0.",
       "Its hue number is 60°, halfway between red (0°) and green (120°).",
@@ -1350,6 +1398,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     faq: [
       { question: "What is the hex code for yellow?", answer: "#FFFF00, or #FF0 for short. It's also the CSS named color yellow." },
       { question: "What is yellow in RGB?", answer: "rgb(255, 255, 0): red and green at full strength, no blue. As percentages, rgb(100%, 100%, 0%)." },
+      { question: "What is 100% yellow in RGB?", answer: "rgb(255, 255, 0), or #FFFF00. That is what C0 M0 Y100 K0 gives with the standard CMYK formula. Printed process yellow is a little warmer, and screens show it as about #FFEF00." },
       { question: "What is the hue number of yellow?", answer: "60° on the HSL and HSV color wheel, halfway between red (0°) and green (120°)." },
       { question: "What is yellow in HSL, HSV and CMYK?", answer: "HSL 60°, 100%, 50%; HSV (HSB) 60°, 100%, 100%; CMYK 0, 0, 100, 0." },
       { question: "What is yellow in binary and decimal?", answer: "#FFFF00 is 11111111 11111111 00000000 in binary (one byte each for red, green and blue) and 16776960 in decimal." },
@@ -1526,7 +1575,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     faq: [
       { question: "What is the hex code for blue?", answer: "#0000FF, or #00F for short. It's the CSS named color blue." },
       { question: "What is blue in RGB?", answer: "rgb(0, 0, 255): blue at full strength, no red or green." },
-      { question: "What does #0000FF mean?", answer: "00 red, 00 green, FF blue: only the blue channel, at its maximum (255)." },
+      { question: "What color is #0000FF?", answer: "Pure blue, the CSS named color blue. The code reads 00 red, 00 green, FF blue: only the blue channel, at its maximum (255)." },
       { question: "What is the Pantone for blue?", answer: "Pantone's Blue converts to about #0018A8 on screens. No ink matches #0000FF exactly." },
       { question: "What is a professional blue color code?", answer: "Darker, calmer blues read as the most professional: navy #000080, or Tailwind's #1D4ED8 and #1E3A8A. Pure #0000FF looks loud." },
       { question: "Is #0000FF accessible?", answer: "On white, yes: 8.59:1. On dark backgrounds, no: 2.18:1 on #121212. Use a lighter blue such as #60A5FA in dark mode." },

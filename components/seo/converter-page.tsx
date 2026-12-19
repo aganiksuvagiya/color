@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { ConverterTool } from "@/components/seo/converter-tool";
 import { Breadcrumbs, Dots, Faq, RelatedLinks, eyebrow } from "@/components/seo/page-ui";
-import { converterPairs, getReverseConverter, hexOpacitySteps, type ConverterPair } from "@/lib/seo/converter-pages";
+import { cmykPrintValues, converterPairs, getReverseConverter, hexOpacitySteps, type ConverterPair } from "@/lib/seo/converter-pages";
 
 const CHECKERBOARD = {
   backgroundColor: "#ffffff",
@@ -70,6 +70,68 @@ function HexOpacityTable() {
             <p className="mt-2 text-[14px] leading-6 text-[#1c1712]/65">
               CSS puts the opacity pair last (#RRGGBBAA, so #3B82F680). Android color resources and Flutter put it first (#AARRGGBB and 0xAARRGGBB, so
               #803B82F6 and 0x803B82F6). Using the wrong order gives a different color, not just a different opacity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Common CMYK print values with their screen HEX and RGB, for the CMYK to HEX page. */
+function CmykPrintValuesTable() {
+  const values = cmykPrintValues();
+
+  return (
+    <section className="border-t border-black/[0.06]">
+      <div className="w-full px-6 py-14 sm:px-8 lg:px-12">
+        <p className={eyebrow}>Print values</p>
+        <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em]">Common CMYK print values in HEX</h2>
+        <p className="mt-3 max-w-3xl text-[15px] leading-7 text-[#1c1712]/60">
+          Print specs often give CMYK as four bare numbers, such as 100 80 0 0. These are the HEX and RGB codes the standard formula gives for the
+          ones that come up most, the same math as the converter above.
+        </p>
+        <div className="mt-6 max-w-5xl overflow-x-auto rounded-2xl ring-1 ring-black/[0.07]">
+          <table className="w-full min-w-[34rem] text-left text-[14px]">
+            <thead>
+              <tr className="border-b border-black/[0.07] bg-[#fafafa] text-[12px] uppercase tracking-[0.1em] text-[#1c1712]/60">
+                <th scope="col" className="px-4 py-3 font-semibold">CMYK</th>
+                <th scope="col" className="px-4 py-3 font-semibold">HEX</th>
+                <th scope="col" className="px-4 py-3 font-semibold">RGB</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Color</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/[0.06]">
+              {values.map((v) => (
+                <tr key={v.numbers}>
+                  <th scope="row" className="px-4 py-3 font-mono text-[13px] font-medium">
+                    <span className="flex items-center gap-3">
+                      <span className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/15" style={{ backgroundColor: v.hex }} aria-hidden="true" />
+                      {v.numbers}
+                    </span>
+                  </th>
+                  <td className="px-4 py-3 font-mono text-[13px] text-[#1c1712]/75">{v.hex}</td>
+                  <td className="px-4 py-3 font-mono text-[13px] text-[#1c1712]/75">{v.rgb}</td>
+                  <td className="px-4 py-3 text-[#1c1712]/75">{v.label}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-8 grid max-w-5xl gap-4 lg:grid-cols-2">
+          <div className="rounded-xl p-5 ring-1 ring-black/[0.07]">
+            <h3 className="text-[15px] font-semibold">Why print looks different</h3>
+            <p className="mt-2 text-[14px] leading-6 text-[#1c1712]/65">
+              The formula gives the screen color a CMYK value stands for, not what ink on paper will look like. Real process cyan, for example, prints
+              deeper than #00FFFF; screens usually show it as about #00B7EB. To match a printed color on screen, ask the printer for its color profile
+              or use the brand&apos;s own HEX spec.
+            </p>
+          </div>
+          <div className="rounded-xl p-5 ring-1 ring-black/[0.07]">
+            <h3 className="text-[15px] font-semibold">Every K100 mix is #000000 on screen</h3>
+            <p className="mt-2 text-[14px] leading-6 text-[#1c1712]/65">
+              With black at 100%, the formula gives #000000 whatever the other three inks are. In print they matter: 60 40 40 100 is a common rich
+              black mix, darker than black ink alone, which is why designers use it for large black areas.
             </p>
           </div>
         </div>
@@ -177,6 +239,7 @@ export function ConverterPairView({ pair }: { pair: ConverterPair }) {
       </section>
 
       {pair.slug === "hex-to-rgba" && <HexOpacityTable />}
+      {pair.slug === "cmyk-to-hex" && <CmykPrintValuesTable />}
 
       {/* ── FAQ ── */}
       <section className="border-t border-black/[0.06]">

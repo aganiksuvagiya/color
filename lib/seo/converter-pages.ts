@@ -341,7 +341,58 @@ function withOpacityTable(pair: ConverterPair): ConverterPair {
   };
 }
 
-export const converterPairs: ConverterPair[] = converterPairSpecs.map(buildPair).map(withOpacityTable);
+// CMYK values people type into search as plain numbers ("cmyk 100 80 0 0"), with a short plain
+// name for each. The HEX and RGB come from the same parser the converter uses, so the table and
+// the tool can't disagree.
+const CMYK_PRINT_VALUES: Array<[[number, number, number, number], string]> = [
+  [[100, 0, 0, 0], "Cyan"],
+  [[0, 100, 0, 0], "Magenta (CSS fuchsia)"],
+  [[0, 0, 100, 0], "Yellow"],
+  [[0, 0, 0, 100], "Black"],
+  [[100, 100, 0, 0], "Blue"],
+  [[100, 80, 0, 0], "Strong blue"],
+  [[100, 70, 0, 0], "Bright blue"],
+  [[100, 50, 0, 0], "Azure blue"],
+  [[100, 0, 100, 0], "Green (CSS lime)"],
+  [[0, 100, 100, 0], "Red"],
+  [[0, 50, 100, 0], "Orange"],
+  [[60, 40, 40, 100], "Black (a common rich black mix)"],
+];
+
+export type CmykPrintValue = { numbers: string; label: string; hex: string; rgb: string };
+
+/** Common CMYK print values with the HEX and RGB the converter gives for each. */
+export function cmykPrintValues(): CmykPrintValue[] {
+  return CMYK_PRINT_VALUES.map(([[c, m, y, k], label]) => {
+    const rgb = parsers.cmyk(`cmyk(${c}%, ${m}%, ${y}%, ${k}%)`)!;
+    return { numbers: `${c} ${m} ${y} ${k}`, label, hex: formatters.hex(rgb), rgb: formatters.rgb(rgb) };
+  });
+}
+
+// The CMYK to HEX page also lists common print values, so its FAQ answers the two most typed ones.
+function withPrintValues(pair: ConverterPair): ConverterPair {
+  if (pair.slug !== "cmyk-to-hex") return pair;
+  const value = (numbers: string) => cmykPrintValues().find((v) => v.numbers === numbers)!;
+  const blue = value("100 80 0 0");
+  const cyan = value("100 0 0 0");
+  return {
+    ...pair,
+    keywords: [...pair.keywords, "cmyk 100 80 0 0", "cmyk 100 0 0 0", "cmyk 100 50 0 0", "cmyk print values"],
+    faq: [
+      ...pair.faq,
+      {
+        question: "What is CMYK 100 80 0 0 in hex?",
+        answer: `${blue.hex}, which is ${blue.rgb}, by the standard formula: green is 255 × (1 − 0.80) = 51 and blue stays at 255. Printed, C100 M80 looks deeper and duller than ${blue.hex}, because ink can't match a screen's brightness.`,
+      },
+      {
+        question: "What is CMYK 100 0 0 0 in hex?",
+        answer: `${cyan.hex}, ${cyan.rgb}: the formula turns 100% cyan into the screen's pure cyan. Real process cyan ink looks deeper on paper; screens usually show it as about #00B7EB.`,
+      },
+    ],
+  };
+}
+
+export const converterPairs: ConverterPair[] = converterPairSpecs.map(buildPair).map(withOpacityTable).map(withPrintValues);
 
 export const converterSlugs = converterPairs.map((p) => p.slug);
 
