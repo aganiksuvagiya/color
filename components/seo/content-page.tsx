@@ -3,10 +3,12 @@ import Link from "next/link";
 import { getContrastRatio } from "@/lib/accessibility";
 import { getClosestNamedColors } from "@/lib/color-names";
 import { formatCmyk, formatHsl, formatRgb, parseHex } from "@/lib/color-convert";
+import { getVariationRows } from "@/lib/color-variation-rows";
 import type { HexVariant, ResolvedContentEntry } from "@/lib/seo/content";
 import type { PairColorBlindCheck } from "@/lib/seo/pair-colorblind";
 import { ColorVariations } from "@/components/seo/color-variations";
 import { CopyHexButton } from "@/components/seo/copy-hex-button";
+import { DataTableView } from "@/components/seo/data-table";
 import { EmbedPaletteButton } from "@/components/embed-palette-button";
 import { IndustryPaletteCard } from "@/components/seo/industry-palette-card";
 import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
@@ -14,7 +16,8 @@ import { PairColorBlindSection } from "@/components/seo/pair-colorblind-section"
 import { PaletteSheetFigure, type PaletteSheetFigureData } from "@/components/seo/palette-sheet-figure";
 import { Breadcrumbs, Faq, SmallTitle, eyebrow } from "@/components/seo/page-ui";
 import { Header } from "@/components/header";
-import { colorPageHref, isIndexableColorHref } from "@/lib/seo/indexable-colors";
+import { colorPageHref } from "@/lib/seo/indexable-colors";
+import { groupRelatedLinks, hexToolLinks } from "@/lib/seo/related-groups";
 
 // Label ink on a swatch: solid white or solid near-black, whichever reads better. A
 // brightness cut-off put white text on hot pink (#FF69B4, 2.65:1), and translucent inks
@@ -26,23 +29,6 @@ function swatchInk(hex: string) {
 
 function getSimilarColors(hex: string) {
   return getClosestNamedColors(hex, 5).map((color) => ({ hex: color.hex, slug: color.slug, name: color.name }));
-}
-
-function mixHex(from: string, to: string, t: number) {
-  return "#" + [1, 3, 5].map((i) => {
-    const a = parseInt(from.slice(i, i + 2), 16), b = parseInt(to.slice(i, i + 2), 16);
-    return Math.round(a + (b - a) * t).toString(16).padStart(2, "0");
-  }).join("").toUpperCase();
-}
-
-// The color itself, then 10% steps toward black, white or gray.
-function getVariationRows(hex: string) {
-  const steps = (to: string) => Array.from({ length: 9 }, (_, i) => mixHex(hex, to, i / 10));
-  return [
-    { label: "Shades", note: "mixed with black", colors: steps("#000000") },
-    { label: "Tints", note: "mixed with white", colors: steps("#FFFFFF") },
-    { label: "Tones", note: "mixed with gray", colors: steps("#808080") },
-  ];
 }
 
 function HexVariantCard({ variant }: { variant: HexVariant }) {
@@ -82,26 +68,6 @@ function HexVariantCard({ variant }: { variant: HexVariant }) {
 }
 
 type Breadcrumb = { name: string; href: string };
-
-const relatedGroups = [
-  { label: "Shades",                     match: "/shades-of-" },
-  { label: "Palette library",            match: "/color-palettes/" },
-  { label: "Related colors",             match: "/colors/" },
-  { label: "Related color meanings",     match: "/color-meanings/" },
-  // Without this group, related links to pairing pages were silently dropped from the sidebar.
-  { label: "Color combinations",         match: "/color-combinations/" },
-  { label: "Related color psychology",   match: "/color-psychology/" },
-  // Named gradients are anchors on the /gradients page.
-  { label: "Related gradients",          match: "/gradients#" },
-  { label: "Accessibility guides",       match: "/accessibility/" },
-  { label: "Branding guides",            match: "/brand-colors/" },
-  { label: "Tailwind guides",            match: "/tailwind/" },
-  { label: "CSS guides",                 match: "/css-colors/" },
-  { label: "Developer guides",           match: "/developer/" },
-  { label: "Color tools",                match: "/tools/" },
-  { label: "Colors by industry",         match: "/best-colors-for/" },
-  { label: "Related articles",           match: "/" },
-] as const;
 
 const h2 = "text-[1.5rem] font-semibold leading-tight tracking-[-0.025em]";
 const body = "text-[16px] leading-8 text-[#1c1712]/70";
@@ -163,18 +129,7 @@ export function ContentPageView({
   // Pages with hexVariants list each code's values in the cards at the top instead.
   const showQuickFacts = entry.quickFacts.length > 0 && !variants;
 
-  // Links to noindexed template color pages are left out (2026-12-09).
-  const relatedLinks = entry.relatedLinks.filter((link) => isIndexableColorHref(link.href));
-  const groupedLinks = relatedGroups
-    .map((group) => ({
-      label: group.label,
-      links: group.match === "/"
-        ? relatedLinks.filter((link) =>
-            ["/guides/", "/explainers/", "/comparisons/", "/faqs/", "/blog"].some((p) => link.href.startsWith(p))
-          )
-        : relatedLinks.filter((link) => link.href.startsWith(group.match)),
-    }))
-    .filter((g) => g.links.length > 0);
+  const groupedLinks = groupRelatedLinks(entry.relatedLinks);
 
   return (
     <main className="min-h-screen bg-white text-[#1c1712]">
@@ -333,32 +288,7 @@ export function ContentPageView({
               <div className={block}>
                 <h2 className={h2}>{entry.dataTable.title}</h2>
                 {entry.dataTable.intro && <p className="mt-2 text-[15px] leading-7 text-[#1c1712]/60">{entry.dataTable.intro}</p>}
-                <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-black/[0.07]">
-                  <table className="w-full min-w-[560px] text-left">
-                    <thead>
-                      <tr className="border-b border-black/[0.07] bg-[#fafafa]">
-                        {entry.dataTable.columns.map((column) => (
-                          <th key={column} scope="col" className="px-4 py-3 text-[12px] font-semibold text-[#1c1712]/60">{column}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-black/[0.06]">
-                      {entry.dataTable.rows.map(({ hex, cells: [first, ...rest] }) => (
-                        <tr key={first}>
-                          <th scope="row" className="px-4 py-3 text-[14px] font-semibold">
-                            <span className="flex items-center gap-2.5">
-                              {hex && <span className="h-5 w-5 shrink-0 rounded-full ring-1 ring-inset ring-black/15" style={{ backgroundColor: hex }} aria-hidden="true" />}
-                              {first}
-                            </span>
-                          </th>
-                          {rest.map((cell, i) => (
-                            <td key={i} className="px-4 py-3 text-[14px] tabular-nums text-[#1c1712]/65">{cell}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <div className="mt-6"><DataTableView table={entry.dataTable} /></div>
                 {entry.dataTable.note && <p className="mt-3 text-[14px] leading-6 text-[#1c1712]/60">{entry.dataTable.note}</p>}
               </div>
             )}
@@ -547,14 +477,7 @@ export function ContentPageView({
               <div>
                 <SmallTitle>Use {primaryHex.toUpperCase()}</SmallTitle>
                 <ul className="space-y-1">
-                  {[
-                    { title: "Convert HEX to RGB", href: "/hex-to-rgb" },
-                    { title: "Convert HEX to HSL", href: "/hex-to-hsl" },
-                    { title: "Convert HEX to CMYK", href: "/hex-to-cmyk" },
-                    { title: "Convert HEX to OKLCH", href: "/hex-to-oklch" },
-                    { title: "Check text contrast", href: "/tools/contrast" },
-                    { title: "Find a color name", href: "/color-name-finder" },
-                  ].map((link) => (
+                  {hexToolLinks.map((link) => (
                     <li key={link.href}>
                       <Link prefetch={false} href={link.href} className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 text-[14px] leading-5 text-[#1c1712]/70 transition hover:bg-[#1c1712]/[0.04] hover:text-[#1c1712]">
                         {link.title}

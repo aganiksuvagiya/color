@@ -151,8 +151,8 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
         body: "On screens, light yellow is for highlighted notes, callouts, table rows and 'sticky note' panels. Its contrast with white is only about 1.02:1, so the panel needs a border or a slightly darker edge to show where it ends. Dark text on it is very readable (near-black reaches more than 17:1). Never use light yellow for text, icons or warning colors on a white page: nobody would see them.",
       },
       {
-        title: "Light yellow, ivory, lemon chiffon or cream?",
-        body: "These pale yellows are easy to mix up. Ivory (#FFFFF0 in CSS) is paler and closer to white. Lemon chiffon (#FFFACD) is a touch warmer and deeper. Cream has no CSS name; most sites use #FFFDD0. Light yellow sits in the middle: clearly yellow next to ivory, cooler and lighter than lemon chiffon.",
+        title: "Light yellow vs pastel yellow vs cream vs ivory",
+        body: "These pale yellows are easy to mix up. Pastel yellow is the most colorful of them: Figma lists it as #FFEE8C, a soft butter yellow leaning slightly toward gold. Cream has no CSS name; most sites use #FFFDD0, and Figma lists #FDFBD4. Ivory (#FFFFF0 in CSS) is paler and closer to white, and lemon chiffon (#FFFACD) a touch warmer and deeper. Light yellow sits in the middle: clearly yellow next to ivory and cream, cooler and lighter than lemon chiffon, and much paler than pastel yellow.",
       },
     ],
     faq: [
@@ -163,6 +163,10 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
       {
         question: "What is the light yellow color called?",
         answer: "Besides light yellow, pale yellows go by names like pale yellow, butter yellow, lemon chiffon, cream and ivory. In CSS the name is written as one word: lightyellow.",
+      },
+      {
+        question: "What is the difference between light yellow and pastel yellow?",
+        answer: "Pastel yellow is stronger: Figma lists it as #FFEE8C, while CSS light yellow is #FFFFE0, which is close to cream. Use pastel yellow when the yellow should be noticed, and light yellow for a soft background.",
       },
       {
         question: "What colors go with light yellow?",
@@ -180,6 +184,8 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
     sources: [
       { title: "CSS Color Module Level 4: named colors, W3C", href: "https://www.w3.org/TR/css-color-4/#named-colors" },
       { title: "Light yellow color, Figma", href: "https://www.figma.com/colors/light-yellow/" },
+      { title: "Pastel yellow color, Figma", href: "https://www.figma.com/colors/pastel-yellow/" },
+      { title: "Cream color, Figma", href: "https://www.figma.com/colors/cream/" },
     ],
   },
   cyan: {
@@ -241,7 +247,7 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
         body: "On white, #00FFFF has only 1.25:1 contrast, so it is useless for text, icons or thin lines there. On black it reaches 16.75:1, which is why cyan works so well as an accent in dark mode, charts and code editors. For a light theme, use a deeper cyan: Tailwind v3's cyan-700, #0E7490, reaches 5.36:1 on white. Cyan's opposite on the screen color wheel is red, and it sits naturally next to magenta and yellow, its partners in print.",
       },
       {
-        title: "Cyan, teal or turquoise?",
+        title: "Cyan vs teal vs turquoise",
         body: "Teal (#008080) is cyan at half brightness: darker, calmer and more grown-up. Turquoise (#40E0D0) is softer and leans slightly green, like the stone. Cyan is the brightest and purest of the three, an exact balance of green and blue.",
       },
     ],
@@ -1039,58 +1045,38 @@ export const richColorPages: Record<string, ColorPageRewrite> = {
       { title: "CSS Color Module Level 4: named colors, W3C", href: "https://www.w3.org/TR/css-color-4/#named-colors" },
     ],
   },
+  // Has its own layout (components/seo/violet-page.tsx), which holds the section text, so the
+  // takeaways and sections stay empty here.
   violet: {
-    title: "Violet Color Hex: CSS #EE82EE vs Spectral #8000FF",
+    title: "Violet vs Purple Side by Side, With Hex Codes",
     description:
-      "CSS violet is #EE82EE, a light pinkish purple. The violet of the spectrum is a deep #8000FF. Compare both plus dark violet, with codes, contrast and pairings.",
+      "Violet is bluer than purple. See both side by side with hex, RGB and CMYK codes, plus violet vs indigo, lavender and lilac, and why the codes differ.",
     answer:
-      "Violet has two very different hex codes. The CSS color violet is #EE82EE (RGB 238, 130, 238), a light pinkish purple. The violet of the rainbow and the color wheel is a deep, vivid #8000FF. CSS darkviolet (#9400D3) sits close to that. Use dark text on CSS violet, and white text on the deep violets.",
+      "Violet is bluer than purple, and it has its own place in the rainbow. Purple is a mix of red and blue. Violet's hex code is #8000FF (RGB 128, 0, 255) on the color wheel, but CSS uses #EE82EE (RGB 238, 130, 238), a much paler pinkish purple. Purple is #800080.",
     hexVariants: [
       { label: "CSS violet", hex: "#EE82EE", note: "The web's named color: light, pinkish, closer to orchid than to rainbow violet." },
-      { label: "Violet (spectral)", hex: "#8000FF", note: "The vivid violet of the color wheel and spectrum." },
-      { label: "CSS dark violet", hex: "#9400D3", note: "Written darkviolet in CSS; close to spectral violet." },
+      { label: "Color wheel violet", hex: "#8000FF", note: "The vivid violet of the color wheel; screens use it to stand in for the rainbow's violet." },
+      { label: "CSS dark violet", hex: "#9400D3", note: "Written darkviolet in CSS; between the other two." },
     ],
-    keyTakeaways: [
-      "CSS violet is #EE82EE; spectral violet is #8000FF; CSS darkviolet is #9400D3.",
-      "Violet is a spectral color; purple is a mix of red and blue light.",
-      "Violet was first recorded as a color name in English around 1370.",
-      "CSS violet needs dark text (7.68:1); the deep violets take white text (6.25 to 6.56:1).",
-    ],
-    sections: [
-      {
-        title: "Violet color codes",
-        body: "CSS violet is #EE82EE, rgb(238, 130, 238), hsl(300, 76%, 72%), CMYK 0, 45, 0, 7. Spectral violet is #8000FF, rgb(128, 0, 255), hsl(270, 100%, 50%). CSS darkviolet is #9400D3, hsl(282, 100%, 41%).",
-      },
-      {
-        title: "Why CSS violet doesn't match the rainbow",
-        body: "Like several CSS names that came from the X11 color list, violet was given a value that doesn't match its traditional meaning. #EE82EE is a light, pinkish purple, much closer to orchid. The violet at the end of the rainbow is the deep #8000FF. In CSS, darkviolet (#9400D3) is the closest named match to that.",
-      },
-      {
-        title: "Violet vs purple",
-        body: "Violet is a spectral color: it's a real wavelength of light, at the short end of what we can see. Purple isn't in the spectrum; it's what we see from a mix of red and blue (and violet) light. In everyday speech the words overlap, but violet usually means the bluer, cooler purples.",
-      },
-      {
-        title: "Violet and contrast",
-        body: "CSS violet is light: white text on it measures 2.32:1, so use dark text (7.68:1 with near-black). The deep violets are the opposite: white text on #8000FF reaches 6.25:1 and on #9400D3 6.56:1, both fine for buttons. As text on white, the deep violets work; CSS violet doesn't.",
-      },
-      {
-        title: "Colors that go with violet",
-        body: "Soft yellow sits opposite violet on the color wheel and makes it pop. Sage, cream, silver and deep green are calmer partners. For a light CSS-violet palette, add charcoal text and a single deep violet accent.",
-      },
-      {
-        title: "What violet means",
-        body: "Violet is linked with imagination, spirituality and dignity, and through the flower with modesty. The violet color meaning page covers its history and symbolism.",
-      },
-    ],
+    keyTakeaways: [],
+    sections: [],
     faq: [
-      { question: "What is the hex code for violet?", answer: "CSS violet is #EE82EE. Spectral violet is #8000FF, and CSS darkviolet is #9400D3." },
-      { question: "Why is CSS violet so light?", answer: "CSS took the name and value from the X11 color list, which defined violet as a light pinkish purple. The rainbow's violet is the deep #8000FF." },
-      { question: "What is the difference between violet and purple?", answer: "Violet is a spectral color, a real wavelength of light; purple is a mix of red and blue light." },
-      { question: "What text color works on violet?", answer: "Dark text on CSS violet (7.68:1); white text on spectral violet (6.25:1) or darkviolet (6.56:1)." },
-      { question: "What colors go with violet?", answer: "Soft yellow, sage, cream, silver and deep green." },
+      { question: "What is the hex code for violet?", answer: "It depends on which violet you mean. CSS violet is #EE82EE, a pale pinkish purple. The deep violet of the color wheel is #8000FF or #7F00FF, which look the same. Some sites give #8F00FF, slightly redder. CSS darkviolet is #9400D3." },
+      { question: "What is the RGB and CMYK code for violet?", answer: "CSS violet is rgb(238, 130, 238), about 0, 45, 0, 7 in CMYK. Color wheel violet is rgb(128, 0, 255), about 50, 100, 0, 0. The CMYK values are straight conversions, and the deep violet prints duller than it looks on a screen." },
+      { question: "Are violet and purple the same color?", answer: "No, though people often use the words for the same colors. Violet is a spectral color, light of about 380 to 450 nanometers. Purple is a mix of red, blue and violet light and isn't in the rainbow. On screens violet (#8000FF) looks bluer and purple (#800080) redder." },
+      { question: "Is violet purple or blue?", answer: "It sits between them and is closer to blue than purple is. On screens, violet #8000FF is blue at full strength with half as much red, while purple #800080 has red and blue in equal parts. In everyday speech violet is often called a kind of purple." },
+      { question: "Why is violet in the rainbow and not purple?", answer: "A rainbow spreads sunlight out by wavelength, and violet is the shortest wavelength we can see, about 380 to 450 nanometers. Purple has no wavelength of its own. We see it when red light mixes with blue or violet light, and in a rainbow those sit at opposite ends." },
+      { question: "What is the difference between violet and indigo?", answer: "On screens, mostly lightness. CSS indigo (#4B0082) has nearly the same hue as color wheel violet (#8000FF), 275° against 270°, but it's half as light." },
+      { question: "Why is CSS violet so light?", answer: "CSS took the name and value from the X11 color list, which defined violet as a light pinkish purple. For the rainbow's violet, use #8000FF." },
+      { question: "What text color works on violet?", answer: "Dark text on CSS violet (7.68:1); white text on color wheel violet (6.25:1) or darkviolet (6.56:1)." },
+      { question: "What colors go with violet?", answer: "Soft yellow, sage, cream, silver and deep green. Pale yellow gives the strongest contrast; sage and cream keep it calm." },
+      { question: "What is the opposite of violet on the color wheel?", answer: "On the painter's wheel, yellow. On the screen color wheel, the opposite of #8000FF is #80FF00, a lime green, and the opposite of CSS violet #EE82EE is #82EE82, a light green." },
     ],
     sources: [
       { title: "Violet (color), Wikipedia", href: "https://en.wikipedia.org/wiki/Violet_(color)" },
+      { title: "Shades of violet, Wikipedia", href: "https://en.wikipedia.org/wiki/Shades_of_violet" },
+      { title: "Visible spectrum, Wikipedia", href: "https://en.wikipedia.org/wiki/Visible_spectrum" },
+      { title: "Lilac (color), Wikipedia", href: "https://en.wikipedia.org/wiki/Lilac_(color)" },
       { title: "CSS Color Module Level 4: named colors, W3C", href: "https://www.w3.org/TR/css-color-4/#named-colors" },
     ],
   },

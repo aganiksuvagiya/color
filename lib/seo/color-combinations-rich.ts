@@ -86,9 +86,9 @@ export const richColorCombinations: Record<string, CombinationRewrite> = {
   },
 
   "blue-and-orange": {
-    title: "Do Blue and Orange Go Together? 4 Palettes",
+    title: "Blue and Orange Color Palette: Do They Go Together?",
     description:
-      "Blue and orange are complementary on the painter's color wheel, which is why they pop. The best third colors, readable text and 4 palettes with hex codes.",
+      "4 blue and orange color palettes with hex codes. The pair is complementary on the painter's color wheel, which is why it pops; plus the best third colors and readable text.",
     answer:
       "Yes. Blue and orange are one of the strongest pairs there is, because on the painter's color wheel they are complementary: exact opposites that make each other look brighter. On a screen, orange #FFA500 sits opposite a sky blue of about #005AFF. Use one as the main color and the other as the accent, such as navy with tangerine or sky blue with apricot, and add white, cream or gray.",
     keyTakeaways: [

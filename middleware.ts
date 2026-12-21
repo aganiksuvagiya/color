@@ -6,6 +6,23 @@ import { isRedirectedColorMeaning } from "@/lib/seo/color-redirects";
 
 const HEX_COLOR_ROUTE = /^\/(colors|color-meanings)\/([^/]+)\/?$/;
 
+// CSS names for colors this site files under another name: aqua is the same #00FFFF as cyan, and
+// fuchsia the same #FF00FF as magenta. Search Console listed /colors/aqua and /colors/fuchsia as
+// 404s (2026-12-19).
+const COLOR_NAME_ALIASES: Record<string, string> = { aqua: "cyan", fuchsia: "magenta" };
+
+/** The named color a slug stands for under another name: aqua, fuchsia, or a "grey" spelling. */
+function findNamedColorByAlias(slug: string) {
+  const alias = COLOR_NAME_ALIASES[slug] ?? (slug.includes("grey") ? slug.replace(/grey/g, "gray") : undefined);
+  return alias ? findNamedColorBySlug(alias) : undefined;
+}
+
+/** A slug's hex code, also from the three-digit shorthand (fff is #FFFFFF, f00 is #FF0000). */
+function hexFromSlug(slug: string): string | null {
+  const short = /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(slug);
+  return normalizeHexColor(short ? short.slice(1).map((c) => c + c).join("") : slug);
+}
+
 // Arbitrary hex slugs (e.g. /color-meanings/1372f6) 404 in page-utils, but Next
 // still does a full render to produce that 404, and crawlers enumerate these by
 // the thousand. Answer them here instead, before any render work. Named colors
@@ -22,7 +39,7 @@ function isArbitraryHexSlug(pathname: string) {
   }
   if (findNamedColorBySlug(slug)) return false;
 
-  const hex = normalizeHexColor(slug);
+  const hex = hexFromSlug(slug);
   return hex !== null && !findNamedColorByHex(hex);
 }
 
@@ -31,6 +48,8 @@ function isArbitraryHexSlug(pathname: string) {
 // "Crawled - currently not indexed" (SEO audit 2026-12-14), so send them to the named page
 // instead. The target is the page the canonical pointed at: a meaning page that itself
 // redirects (redirectedColorMeanings) goes straight to /colors/<name>, so there is no chain.
+// The same goes for another name of a color (/colors/aqua is cyan, /colors/grey is gray) and
+// for three-digit hex (/colors/fff is white).
 function hexDuplicateTarget(pathname: string): string | null {
   const match = HEX_COLOR_ROUTE.exec(pathname);
   if (!match) return null;
@@ -43,8 +62,8 @@ function hexDuplicateTarget(pathname: string): string | null {
   }
   if (findNamedColorBySlug(slug)) return null;
 
-  const hex = normalizeHexColor(slug);
-  const named = hex ? findNamedColorByHex(hex) : undefined;
+  const hex = hexFromSlug(slug);
+  const named = findNamedColorByAlias(slug) ?? (hex ? findNamedColorByHex(hex) : undefined);
   if (!named) return null;
 
   if (match[1] === "color-meanings" && !isRedirectedColorMeaning(named.slug)) {

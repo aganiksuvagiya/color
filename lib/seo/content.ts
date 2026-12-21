@@ -4743,18 +4743,21 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "fitness-websites",
-    title: "Best Colors for Fitness and Gym Websites: 6 Gym Color Palettes",
+    title: "Gym Color Palette: 6 Fitness Website Palettes With Hex Codes",
     paletteColors: ["#1A1A1A", "#F97316", "#DC2626", "#84A98C", "#F5F0E8"],
     description:
-      "6 gym and fitness color palettes with hex codes for big-box gyms, dark-mode training brands, boutique studios, CrossFit boxes, and personal trainers, each with a preview.",
+      "6 gym and fitness color palettes with hex codes for big-box gyms, dark-mode training brands, boutique studios, CrossFit boxes and personal trainers, each with a website preview, contrast and logo tips.",
     ...industryPaletteSets["fitness-websites"],
     answer:
       "The best colors for fitness and gym websites use high contrast and energy as their foundation. Black or very dark charcoal creates a sense of power and seriousness. Orange and red add intensity and motivate action. Bright white or near-white provides the contrast that makes everything feel sharp. Wellness and yoga brands often go a different direction - softer greens, warm neutrals, and calm blues - because their goal is recovery and balance rather than intensity.",
     intent: "commercial",
     keywords: [
       "best colors for gym website",
+      "gym color palette",
+      "fitness website color palette",
       "fitness website colors",
       "gym website color palette",
+      "gym logo colors",
       "best colors for fitness brand",
       "personal trainer website colors",
       "fitness app color palette",
@@ -4763,7 +4766,7 @@ const bestColorsFor: ContentEntry[] = [
     ],
     sections: [
       {
-        title: "Black and dark charcoal - power and seriousness",
+        title: "Best colors for gym websites: start with black or charcoal",
         body: "Dark palettes dominate performance fitness brands - Nike, Under Armour, and most premium gym chains all use black or deep charcoal (#1A1A1A, #212121) as a foundation. Dark backgrounds make bright accents pop and create the intensity associated with serious training. Use a very dark base with one or two high-energy accent colors rather than mixing multiple dark shades.",
       },
       {
@@ -4777,6 +4780,18 @@ const bestColorsFor: ContentEntry[] = [
       {
         title: "What to avoid",
         body: "Gym and performance fitness brands should avoid soft pastels, which undermine the strength associations the brand is trying to build. Wellness brands should avoid aggressive, high-contrast palettes that conflict with their calm positioning. Both should avoid neon colors that look dated rather than energetic.",
+      },
+      {
+        title: "Black and orange or black and yellow?",
+        body: "Both pairs look strong, but they behave differently. Orange is the more common gym accent and keeps some warmth; yellow is brighter and closer to a warning sign, which suits bootcamps and strength gyms that want that edge. On black, both are easy to read: #F97316 is 7.06:1 on #0A0A0A and #FACC15 is 12.92:1. The trouble starts on the button. White text on #F97316 is only 2.8:1, well under the 4.5:1 that small text needs, while near-black #111111 on the same orange reaches 6.73:1. Yellow is stricter still: white on #FACC15 is 1.53:1, so yellow buttons always take dark text (12.33:1 with #111111). If you want white button text, go darker: burnt orange #C2410C, from the Strength & CrossFit palette, gives white 5.17:1.",
+      },
+      {
+        title: "Gym logo colors",
+        body: "A gym logo ends up on far more than the website: shirts, towels, water bottles, wall decals and the app icon. Keep it to one or two colors, because every extra color is another screen in screen printing, and check that it still works in a single color, both black on white and white on black, since a lot of merch is printed that way. A black-and-orange mark that only works with the orange will turn muddy on a dark shirt. The app icon is the logo at its smallest, so look at it at about 48 pixels on a light and a dark home screen.",
+      },
+      {
+        title: "Colors for a fitness app",
+        body: "Workout screens get glanced at mid-set, at arm's length, often in a bright gym or outside, so they need more contrast than a marketing page. A dark workout screen with one bright accent works well: lime #A3E635 on #09090B, from the Dark Mode Gym palette, is 13.19:1, and orange #F97316 on the same black is 7.09:1. Keep a light theme for plans, stats and settings, where people read more. Use green for a finished set, the brand accent for what's active now, and red only for errors or a heart-rate warning. Don't show progress with red and green alone: red-green color blindness affects about 1 in 12 men, so add a check mark, a number or a label.",
       },
     ],
     faq: [
@@ -4800,27 +4815,37 @@ const bestColorsFor: ContentEntry[] = [
         answer:
           "Fitness apps often use dark mode interfaces with orange or red accents for activity states, and green for goal achievement and positive feedback. Keep background dark for workout mode and offer a light alternative for onboarding and stats views.",
       },
+      {
+        question: "Is black and orange or black and yellow better for a gym?",
+        answer:
+          "Both work on black: orange #F97316 is 7.06:1 and yellow #FACC15 is 12.92:1. Orange is warmer and more common; yellow is louder. Either way, put dark text on the button: white on #F97316 is only 2.8:1, and on #FACC15 1.53:1.",
+      },
     ],
     relatedLinks: [
       { title: "Orange color page", href: "/colors/orange" },
       { title: "Red color page", href: "/colors/red" },
       { title: "Black color page", href: "/colors/black" },
+      { title: "Why gym brands go black and orange", href: "/explainers/why-gym-brands-go-black-and-orange" },
+      { title: "Yoga and wellness studio color palettes", href: "/best-colors-for/yoga-and-wellness-studio-websites" },
       { title: "Best colors for healthcare websites", href: "/best-colors-for/healthcare-websites" },
     ],
   },
   {
     slug: "education-websites",
-    title: "Best Colors for Education Websites: 6 School Color Palettes",
+    title: "Education Website Color Palette: 6 School Palettes With Hex Codes",
     paletteColors: ["#2563EB", "#16A34A", "#FBBF24", "#0D9488", "#D97706"],
     description:
-      "6 education color palettes with hex codes for universities, K-12 schools, e-learning platforms, preschools, and libraries, each with a website preview and WCAG contrast.",
+      "6 education website color palettes with hex codes for universities, K-12 schools, e-learning platforms, preschools and libraries, each with a website preview, WCAG contrast and logo tips.",
     ...industryPaletteSets["education-websites"],
     answer:
       "The best colors for education websites combine trust and optimism. Blue signals reliability and seriousness - important for institutions that need to feel credible. Green signals growth and learning progress. Warm yellow and amber add encouragement and approachability without losing credibility. University websites often lean formal with navy and white. E-learning platforms tend toward brighter palettes with more color variety to signal an engaging, accessible experience.",
     intent: "commercial",
     keywords: [
       "best colors for education website",
+      "education website color palette",
+      "color palette for education website",
       "school website colors",
+      "edtech color palette",
       "e-learning website color palette",
       "best colors for university website",
       "online course website colors",
@@ -4836,7 +4861,7 @@ const bestColorsFor: ContentEntry[] = [
     ],
     sections: [
       {
-        title: "Blue - credibility and institutional trust",
+        title: "Best colors for education websites: blue for trust",
         body: "Blue is the foundational color for most educational institutions. Medium blues (#2563EB, #1D4ED8) feel professional and trustworthy - qualities students, parents, and employers need to see in an educational brand. Universities and formal institutions typically use darker navies to emphasize heritage and seriousness. E-learning platforms often use brighter, more approachable blues to signal accessibility.",
       },
       {
@@ -4850,6 +4875,18 @@ const bestColorsFor: ContentEntry[] = [
       {
         title: "What to avoid",
         body: "Avoid heavy red in educational interfaces - it signals failure or alarm rather than encouragement. Avoid very dark or moody palettes on student-facing pages, which can feel uninviting rather than engaging. Corporate gray palettes work for compliance-heavy professional training but feel wrong for anything aimed at younger learners.",
+      },
+      {
+        title: "University, K-12 and edtech sites need different palettes",
+        body: "A university site sells a place and a reputation, so it can be formal: navy with a heritage color, like the University Navy & Gold palette, where #1E3A8A gives white text 10.35:1. A K-12 school or district site is mostly read by parents on phones, looking for the calendar, closures, the lunch menu and forms, so plain, high-contrast colors matter more than mood; a medium blue such as #2563EB (5.16:1 with white) and one green or amber accent is plenty. Edtech apps and course platforms can be brighter, because color does real work there: it marks progress, streaks and the current lesson. The Online Learning Platform palette uses violet #6D28D9 (7.1:1 with white) with a cyan accent, #06B6D4. That cyan is only 2.42:1 on white, so it fills badges and progress bars behind dark text (6.58:1 with #1E1B4B) instead of carrying text itself.",
+      },
+      {
+        title: "Logo and official colors",
+        body: "Most schools and universities already have official colors, often older than the website and tied to sports teams and diplomas. Use them, but not everywhere at full strength. Put the official color in the logo, the header and large banners, and check it before using it for text: a gold like #CA8A04 is only 2.93:1 on white, so it works as a background behind dark text (#111827 on it is 6.03:1) or as a thin accent, while links need a darker shade such as #854D0E (6.85:1). The logo also needs a one-color version for letterheads, stamps and embroidery, and it should still read at favicon size.",
+      },
+      {
+        title: "Accessibility is a legal requirement for public schools in the US",
+        body: "In April 2024 the US Department of Justice adopted WCAG 2.1 Level AA as the standard for the websites and mobile apps of state and local governments under ADA Title II, and its fact sheet names public schools, community colleges and public universities among them. Governments serving 50,000 people or more must comply by April 26, 2027, and smaller ones by April 26, 2028; both dates were pushed back in April 2026. For color, that means at least 4.5:1 for normal text, 3:1 for large text, icons and form field borders, and no information shown by color alone.",
       },
     ],
     faq: [
@@ -4878,6 +4915,11 @@ const bestColorsFor: ContentEntry[] = [
         answer:
           "University websites typically pair a deep institutional navy or blue with one heritage secondary color (often gold, crimson, or forest green) drawn from the school's official brand guidelines, kept mostly to logos, banners, and section dividers rather than body text.",
       },
+      {
+        question: "Do school websites have to meet WCAG?",
+        answer:
+          "Public ones in the US do. Under the Justice Department's 2024 ADA Title II rule, the websites of public schools, community colleges and public universities must meet WCAG 2.1 Level AA: by April 26, 2027 for governments serving 50,000 people or more, and by April 26, 2028 for smaller ones.",
+      },
     ],
     relatedLinks: [
       { title: "Blue color page", href: "/colors/blue" },
@@ -4887,6 +4929,12 @@ const bestColorsFor: ContentEntry[] = [
       { title: "Contrast checker", href: "/tools/contrast" },
       { title: "Color picker", href: "/color-picker" },
       { title: "Palette generator", href: "/generator" },
+    ],
+    sources: [
+      {
+        title: "Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments, ADA.gov",
+        href: "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      },
     ],
   },
   {
@@ -6131,16 +6179,20 @@ const bestColorsFor: ContentEntry[] = [
   },
   {
     slug: "coffee-shop-websites",
-    title: "Best Colors for Coffee Shop Websites: 6 Cafe Color Palettes",
+    title: "Coffee Shop Color Palette: 6 Cafe Palettes With Hex Codes",
     paletteColors: ["#3E2723", "#C9A66B", "#6F4E37", "#FFF8F0", "#8B5A2B"],
     description:
-      "6 coffee shop and cafe color palettes with hex codes, from classic roastery browns to matcha greens and moody espresso bars, each shown on a sample website.",
+      "6 coffee shop color palettes with hex codes, from classic roastery browns to matcha greens and moody espresso bars, each on a sample website, with logo, cup and menu board tips.",
     ...industryPaletteSets["coffee-shop-websites"],
     answer:
       "The best colors for coffee shop and cafe websites lean directly on the product itself - dark roasted brown, warm caramel tan, and cream - because coffee's own color palette already does most of the emotional work: warmth, craft, and ritual. This is narrower and cozier than a general restaurant palette, which has to cover a wider range of cuisines and moods.",
     intent: "commercial",
     keywords: [
       "best colors for coffee shop website",
+      "coffee shop color palette",
+      "coffee shop color palette hex",
+      "coffee shop website color palette",
+      "coffee shop logo colors",
       "cafe website color palette",
       "coffee shop branding colors",
       "coffee brand color palette",
@@ -6151,7 +6203,7 @@ const bestColorsFor: ContentEntry[] = [
     ],
     sections: [
       {
-        title: "Dark roast brown - the product as the palette",
+        title: "Best colors for coffee shop websites: start with dark roast brown",
         body: "Deep coffee brown (#3E2723, #4E342E) works as a base color specifically because it's literally the color of the product - it signals craft and quality more directly than an abstract brand color choice would in almost any other category.",
       },
       {
@@ -6165,6 +6217,14 @@ const bestColorsFor: ContentEntry[] = [
       {
         title: "What to avoid",
         body: "Avoid cool blues and grays as primary tones - they fight against coffee's inherently warm associations. Avoid going so dark across the entire page that text contrast and legibility suffer; reserve the deepest browns for accents and headers rather than full-page backgrounds.",
+      },
+      {
+        title: "Coffee shop logo colors",
+        body: "A cafe logo is printed far more often than it's seen on a screen: cups, sleeves, stickers, bags, loyalty cards and the window. Keep a one-color version, because small roasters often stamp bags by hand and printed cups and bags are often priced by the number of colors. A dark roast brown like #3D1F0F works almost everywhere: 14.98:1 on a white cup and still 6.62:1 on a caramel tan like #D4A373, close to the color of kraft paper. Pale caramel or cream logos look soft on the site but vanish on white cups, so keep those for the reversed version on dark brown or black.",
+      },
+      {
+        title: "Cups, bags and the menu board",
+        body: "The menu board is read from across the room, so it needs more contrast than the website, not less. Light text on a dark board is the classic look: cream #FDF6E3 on espresso #14100D is 17.54:1, and #F5EDE3 on #2A1E17 is 13.96:1. Caramel looks good as a heading color on dark (#D4A373 on #14100D is 8.36:1) but fails as text on cream (2.09:1); on a light background, use a mid brown like #8B5E3C (5.17:1). Put the menu on the website as real text, not a photo of the board: phones can zoom it, screen readers can read it, and search engines can index the drinks and prices.",
       },
     ],
     faq: [
@@ -6187,6 +6247,11 @@ const bestColorsFor: ContentEntry[] = [
         question: "Is black and white minimalism a good fit for a coffee brand?",
         answer:
           "It can work for a modern, minimalist roastery aesthetic, but it trades away coffee's natural warmth - best reserved for brands specifically going for an austere, design-forward identity rather than a cozy neighborhood cafe feel.",
+      },
+      {
+        question: "What colors are best for a coffee shop logo?",
+        answer:
+          "A dark roast brown or black that prints in one color on white cups and kraft bags, like #3D1F0F (14.98:1 on white). Keep pale caramel and cream for a reversed version on dark brown.",
       },
     ],
     relatedLinks: [
@@ -6235,7 +6300,7 @@ const bestColorsFor: ContentEntry[] = [
     ],
     sections: [
       {
-        title: "Quiet isn't the same as faint",
+        title: "Yoga website color palette: quiet isn't the same as faint",
         body: "Wellness sites aim for calm, and the easy shortcut is to make everything soft, text included. Taupe body text #A8998A on linen #F5F0E8 is 2.44:1. #8B7D6B is better but still 3.53:1, and #5C5246 gets 6.73:1, close to WCAG's AAA level of 7:1 but not there. #4A4238 reaches 8.70:1 and still reads as a warm brown, not black. Calm comes from space, a slow rhythm of sections and only a few colors on screen at once. Someone checking tonight's class on their phone at the studio door shouldn't have to squint.",
       },
       {
@@ -6258,6 +6323,10 @@ const bestColorsFor: ContentEntry[] = [
         title: "Spa blue, spa green and holistic centers",
         body: "Day spas and massage studios often pick between a spa blue and a spa green. Blue tends to read cooler and cleaner, green warmer and closer to nature. Either works if the button shade is deep enough, like spa blue #2E5873 (7.61:1 with white). Holistic centers with acupuncture, naturopathy or several practitioners can use a deep eucalyptus teal like #2D5D57 (7.46:1 with white), which feels grounded without looking clinical, plus one warm accent such as turmeric for badges with dark text.",
       },
+      {
+        title: "Yoga logo color palette",
+        body: "A studio logo ends up on mats, tote bags, water bottles, the studio door and the booking app's icon. Pick one deep color from the palette for it, such as deep sage #4E6B53 (5.91:1 on white) or terracotta #B2452B (5.56:1), so it prints in a single color and also works reversed, in white on that color. Pale sage and lavender look soft on screen but fade on a white tote or a light mat: #84A98C is 2.61:1 on white and #B9A8F0 2.12:1. A simple line mark holds up better than a gradient, both in one-color printing and at about 48 pixels, the size of an app icon or a booking profile picture.",
+      },
     ],
     faq: [
       {
@@ -6279,6 +6348,10 @@ const bestColorsFor: ContentEntry[] = [
       {
         question: "What colors work for a meditation app?",
         answer: "Soft lavender, deep blue-violet and a warm peach accent. In a dark theme, #B9A8F0 buttons with dark text on #15132A pass easily (8.56:1). On a light theme, use a deeper violet for buttons, because light lavender is only 2.12:1 on white.",
+      },
+      {
+        question: "What colors are good for a yoga logo?",
+        answer: "One deep color from the studio palette, like deep sage #4E6B53 or terracotta #B2452B, so the logo prints in a single color and works in white on that color too. Keep pale sage and lavender for backgrounds; they fade on white merch.",
       },
       {
         question: "Should a wellness website use low contrast to feel calm?",

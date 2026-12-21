@@ -2,9 +2,11 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 
+import { ColorPageView } from "@/components/seo/color-page";
 import { ContentPageView } from "@/components/seo/content-page";
 import { HubPageView, type HubDirectory } from "@/components/seo/hub-page";
 import { StructuredData } from "@/components/seo/structured-data";
+import { VioletPage } from "@/components/seo/violet-page";
 import { getContentUpdatedOn } from "@/lib/seo/content-dates";
 import { getPairColorBlindCheck } from "@/lib/seo/pair-colorblind";
 import { getPaletteSheetSource, paletteSheetMax, paletteSheetPath, type PaletteSheetKind } from "@/lib/seo/palette-sheets";
@@ -518,7 +520,13 @@ export function renderEntryPage({
           { name: entry.title, item: url },
         ])}
       />
-      <ContentPageView entry={entry} breadcrumbs={breadcrumbs} answerLabel={answerLabel} updated={updated} paletteSheet={paletteSheet} colorBlindCheck={colorBlindCheck} />
+      {path === "/colors/violet" ? (
+        <VioletPage entry={entry} updated={updated} />
+      ) : pathPrefix === "/colors" ? (
+        <ColorPageView entry={entry} name={colorName(entry.slug)} updated={updated} />
+      ) : (
+        <ContentPageView entry={entry} breadcrumbs={breadcrumbs} answerLabel={answerLabel} updated={updated} paletteSheet={paletteSheet} colorBlindCheck={colorBlindCheck} />
+      )}
     </>
   );
 }

@@ -81,7 +81,7 @@ export const contentUpdatedOn: Record<string, string> = {
   "/colors/navy": "2026-11-14",
   "/colors/maroon": "2026-11-14",
   "/colors/indigo": "2026-11-14",
-  "/colors/violet": "2026-11-14",
+  "/colors/violet": "2026-12-21",
   "/colors/magenta": "2026-11-14",
   "/colors/coral": "2026-11-14",
   "/colors/beige": "2026-11-14",
@@ -159,6 +159,14 @@ export const contentUpdatedOn: Record<string, string> = {
   // healthcare retitle with a logo section, and a print-values table on /cmyk-to-hex (2026-12-19).
   ...Object.fromEntries(
     [...["cyan", "magenta", "yellow", "gold", "blue", "lime"].map((slug) => `/colors/${slug}`), "/best-colors-for/healthcare-websites"].map(
+      (path) => [path, "2026-12-19"],
+    ),
+  ),
+  // Education, fitness and coffee shop retitled with logo, app and menu-board sections; a logo
+  // section on yoga; pastel yellow and cream on light yellow (2026-12-19). Title-only changes
+  // (blue-and-orange, the three paint posts) keep their dates.
+  ...Object.fromEntries(
+    [...["education", "fitness", "coffee-shop", "yoga-and-wellness-studio"].map((name) => `/best-colors-for/${name}-websites`), "/colors/light-yellow"].map(
       (path) => [path, "2026-12-19"],
     ),
   ),

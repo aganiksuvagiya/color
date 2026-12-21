@@ -686,7 +686,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "benjamin-moore-webster-green",
-    title: "Benjamin Moore Webster Green HC-130: Hex & Palettes",
+    title: "Benjamin Moore Webster Green Hex Code (#64806C) & Palettes",
     h1: "Benjamin Moore Webster Green (HC-130): hex code, palettes and colors that go with it",
     crumb: "Benjamin Moore Webster Green",
     description:
@@ -730,7 +730,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "behr-grounded",
-    title: "Behr Grounded T27-01: Hex Code, Palettes & Pairings",
+    title: "Behr Grounded Hex Code (#615E50): T27-01 Palettes & Pairings",
     h1: "Behr Grounded (T27-01): hex code, palettes and colors that go with it",
     crumb: "Behr Grounded",
     description:
@@ -774,7 +774,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "valspar-cottage-door",
-    title: "Valspar Cottage Door 8004-38E: Hex Code & Palettes",
+    title: "Valspar Cottage Door Hex Code (#7A8F97): 8004-38E Palettes",
     h1: "Valspar Cottage Door (8004-38E): hex code, palettes and colors that go with it",
     crumb: "Valspar Cottage Door",
     description:
