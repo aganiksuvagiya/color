@@ -1,124 +1,176 @@
-# HueFlow launch kit (drafted 2026-10-24)
+# HueFlow launch kit (rewritten 2026-12-21)
 
-Ready-to-paste text for the launch and directory listings in the research plan (week 2 submissions, launch first planned for **Tue–Wed Nov 17–18, 2026**, moved on Nov 19 to Show HN **Tue Nov 24** and Product Hunt **Tue Dec 1**). The owner posts everything from their own accounts. Nothing here has been submitted.
+The owner posts everything from their own accounts. Nothing here is on record as sent. The first version (2026-10-24, updated 2026-11-19) is in git history.
 
-## Status and schedule (updated 2026-11-14; pause note 2026-11-19)
+## Read this first
 
-**2026-11-19:** the owner paused new pages until about Dec 3 so the launch and listings come first. GA4 for Nov 12–19 lists 34 sessions, only from Direct, Organic Search, AI Assistant and Unassigned. There are no Referral or Social sessions, so nothing came from Product Hunt, Hacker News or Reddit. The Nov 17–18 posts may not have gone out yet. See "More listings" at the end for more places, checked on Nov 19.
+- **Add your own reason.** Every draft has a `[YOUR WORDS: ...]` line. Write one or two true sentences about why you started HueFlow and delete the brackets. The old drafts had an invented story there ("I kept picking palettes that..."). Don't use it unless it really happened to you.
+- **Change the rest into your own way of talking.** Reddit readers notice text that sounds machine-written, and simple English is fine.
+- **Hacker News is different.** Its guidelines (read again 2026-12-21) say not to put generated text in posts and not to post generated or AI-edited comments. So there is no HN draft here, only facts.
+- **Never ask for upvotes**, on any of these sites.
+- **Check the rules on the day** for Reddit, Product Hunt and AlternativeTo. Those sites blocked the check on 2026-12-21, so their current rules are not confirmed here.
 
-**Ready on the site (live from 2026-11-14):**
-- Generator Preview with contrast checks.
-- Color-blind view using the Machado et al. (2009) model.
-- The launch article, `/blog/palettes-on-a-real-website`.
-- 21 rewritten color pages and 3 new industry pages.
+## What to expect
 
-**Screenshots:** the 5 below were captured on 2026-11-14 at 1600×1000 and sent in chat. They are kept outside the repo.
+These posts bring visitors and feedback. The lasting gain for Google comes later, if someone who saw the tool links to it from their own site. One post won't bring the October numbers back.
 
-**New schedule (owner confirmed 2026-11-19: "Ha, chalse").** The owner hadn't posted the Nov 17–18 launch yet. The order starts small: Reddit feedback arrives before Hacker News, and Thanksgiving week is skipped. IST times are for the owner.
+| Place | Link to hueflow.site | Checked 2026-12-21 |
+|---|---|---|
+| TOOOLS.design | Normal link (no `nofollow`) | On its color page, 102 tools. The site says less than 4% of submissions get in. |
+| Uneed | Normal link, but only from an upvote score of 20 on the free plan | The next free date is **2027-10-20**. Paid dates cost $19.99 or $39.99, so skip it for now. |
+| SaaSHub | `nofollow` on the Coolors page | Still useful: people compare tools there. |
+| Microlaunch | Normal link on the page checked | Its submit link opened a price page ($39). No free option seen, so skip it. |
+| Reddit, Hacker News, Product Hunt, AlternativeTo | Not checked | Treat them as visitors and feedback, not links. |
+| DEV.to | Don't | Its rules forbid AI-assisted articles that promote your own product, and articles written mainly for backlinks. |
 
-| When | Owner (from your own accounts) |
+## Schedule
+
+US morning (8 to 10 am ET) is 6:30 to 8:30 pm in India.
+
+| When | What |
 |---|---|
-| Fri Nov 20 | r/SideProject post, a short "what I built and why". |
-| Sat Nov 21 | Showoff Saturday threads in r/webdev and r/web_design. Fix anything readers report before Tuesday. |
-| Mon–Wed Nov 23–25 | Submit to SaaSHub, Uneed, AlternativeTo, TOOOLS.design and Microlaunch. These have no fixed date. |
-| **Tue Nov 24, 8–10 am ET (6:30–8:30 pm IST)** | Show HN. Stay in the thread for the first 2–3 hours. |
-| Thu–Fri Nov 26–27 | Nothing. It's Thanksgiving and Black Friday in the US, so these sites are quiet. |
-| Sat–Sun Nov 28–29 | Schedule Product Hunt. |
-| **Tue Dec 1, 12:01 am PT (1:31 pm IST)** | Product Hunt launch day. Post the maker comment and answer every comment that day. |
-| First week of Dec | Pantone 2027 page goes out as soon as the color is announced (see "After launch"). |
-| Any time | PRs to awesome-a11y and awesome-tailwindcss, written by hand. |
-| After launch | Send the founder name, short bio and social profile links, so the About page and the `sameAs` schema can be filled in. |
+| Mon-Tue, Dec 21-22 | Fill in TOOOLS.design, SaaSHub and AlternativeTo. About 10 minutes each. |
+| **Tue, Dec 22, 6:30-8:30 pm IST** | **First post: r/SideProject.** If you can't answer comments that evening, use Tue, Dec 29. |
+| Sat, Jan 2 | r/webdev, Showoff Saturday |
+| Tue, Jan 5, 6:30-8:30 pm IST | Show HN. Stay for the first 2 to 3 hours. |
+| Sat, Jan 9 | r/web_design, if its rules allow it |
+| Tue, Jan 12, 1:31 pm IST (12:01 am PT) | Product Hunt |
+| Jan 15 | Check Search Console and GA4 for new sites that link or send visitors. |
 
-Original plan (not carried out): Product Hunt Nov 17, Show HN Nov 18, r/SideProject Nov 18–19, Showoff Saturday Nov 21.
+If a post brings a problem to light, fix it before the next one.
 
-## The hook (lead with this everywhere)
+## 1. First post: r/SideProject
 
-Generic "free color tools" launches get 1–5 points on Hacker News. Launches that do something specific get hundreds. HueFlow's specific thing:
+**Image:** `reddit-2-generator-preview.png`, because the text describes exactly this screen.
 
-> **See a palette on a real website before you use it.** Every palette can be previewed on a sample UI, with WCAG contrast computed for text, buttons and links, plus a color-blindness check, then exported to Tailwind, CSS or code.
+**Title**
 
-Where it shows:
-- `/generator`: the **Preview** button (**UI** on phones) opens the UI preview. Every label there picks the most readable text color, and three WCAG checks sit underneath: body text, button label, links. The **A11y** panel has the contrast table and the color-blind view. Before 2026-10-29 the generator had no button for the preview, and its labels were always white.
-- `/best-colors-for/healthcare-websites` (and 7 more industries): each palette on a sample website with contrast scores.
-- **Launch article:** `/blog/palettes-on-a-real-website` ("Why We Show Every Palette on a Website First"). It explains the hook with real numbers (white on a #FACC15 button is 1.53:1) and embeds the live preview, then covers how contrast is computed and how the site is built. Link to it from the Show HN first comment and the r/SideProject post. Update its `published`/`updated` dates in `lib/blog/posts.ts` to the day it goes live.
+> I made a free palette generator that shows your colors on a small sample UI, with the contrast worked out
 
-## Listing basics
+**Text**
+
+> [YOUR WORDS: one or two sentences on why you started this.]
+>
+> Five colors can look great side by side and still not work on a page. White text on a #FACC15 yellow button is 1.53:1, and WCAG asks for 4.5:1. You can't see that from the swatches.
+>
+> So in HueFlow you press Preview (it says UI on phones) and your palette goes onto a small dashboard: a nav bar, stat cards, badges, a link and three buttons. Under it you get the contrast for body text, the main button label and links, with a pass or a fail.
+>
+> There is also a color blindness view, and you can export to Tailwind, CSS, SCSS, JSON or Swift. It's free, and you don't need an account for any of that.
+>
+> https://hueflow.site/generator
+>
+> One thing I'm not sure about: it's always the same dashboard, which doesn't tell you much if you're making a shop or a blog. What would you want to see your colors on?
+
+**After posting:** answer every comment that evening in your own words. If someone finds a bug, say thanks and say when you'll look at it.
+
+## 2. r/webdev, Showoff Saturday
+
+Different angle: how it works. Don't reuse the r/SideProject text.
+
+**Title:** `[Showoff Saturday] Palette generator that picks the readable label color for you`
+
+> [YOUR WORDS: one sentence on who you are or why you built it.]
+>
+> The part I'd like feedback on is how it picks text colors. For every button and badge it measures white, near-black and the palette's own dark color with the WCAG 2 formula, then uses the one with the highest contrast. So #3B82F6 gets near-black text (5.13:1), not white (3.68:1).
+>
+> That's correct by the numbers, but plenty of real sites put white on that blue. Would you want a tool to follow the formula, or let you override it?
+>
+> Next.js on Cloudflare Workers. Free, no account needed: https://hueflow.site/generator
+
+## 3. r/web_design
+
+**Image:** `reddit-1-sample-website.png`
+
+**Title:** `Color palettes for 25+ kinds of websites, each shown on a sample page`
+
+> [YOUR WORDS: one sentence.]
+>
+> Each palette is shown on a small sample site, with the job of every color (buttons, cards, background, text) and the contrast of the text, button and links. The healthcare one has 8 palettes: https://hueflow.site/best-colors-for/healthcare-websites
+>
+> Do the sample pages help you judge a palette, or would you rather see it on a full page?
+
+## 4. Show HN: facts only, you write it
+
+Submit `https://hueflow.site/generator`. HN asks for "how and why" and something people can try without signing up.
+
+- The generator shows a palette on a small dashboard and gives WCAG contrast for body text, button label and links.
+- Label color: the highest contrast of white, near-black and the palette's own dark color.
+- Color blindness view: Machado, Oliveira and Fernandes (2009), in linear RGB, for three types.
+- Next.js on Cloudflare Workers, through OpenNext.
+- The site loads Google Analytics and an AdSense script. If someone asks, say so.
+- If someone asks whether AI helped build it, answer truthfully.
+- Longer write-up: https://hueflow.site/blog/palettes-on-a-real-website
+
+## 5. Product Hunt
 
 - **Name:** HueFlow
-- **URL:** https://hueflow.site
-- **Tagline (≤60 chars):** Color palettes you can see on a real website first
-- **Short description (~160 chars):** Free color palette generator that previews every palette on a sample website with WCAG contrast, then exports to Tailwind, CSS, SCSS, JSON or Swift.
-- **Long description:**
-  > HueFlow is a free color workspace for designers and developers. Generate a palette with the space bar, lock the colors you like, and see it on a sample website with contrast scores for text, buttons and links before you commit to it. Every palette gets a color-blindness check and exports to Tailwind, CSS, SCSS, JSON, Figma tokens, Swift, Android, SVG, PNG, ASE or PDF.
-  >
-  > Around the generator there are 140 named color pages, shades of every color, converters (HEX, RGB, HSL, CMYK, OKLCH), a contrast checker, and industry palettes (healthcare, dental, restaurant, law firm...) shown on sample websites. No account needed.
-- **Pricing:** Free
-- **Categories / tags:** Design tools, Color, Developer tools, Accessibility, Tailwind CSS
-- **Screenshots to prepare (1270×760 or 1600×1000):**
-  1. The generator with the UI preview open.
-  2. The accessibility panel showing contrast results.
-  3. `/best-colors-for/healthcare-websites`: a palette card with its sample website and contrast badges.
-  4. The export panel with Tailwind selected.
-  5. `/color-codes`: the HEX/RGB/HSL/CMYK table.
+- **Tagline (53 characters):** See your color palette on a sample UI before using it
+- **Description:** Free color palette generator that shows your colors on a sample UI with WCAG contrast for text, buttons and links. Includes a color blindness view. Export to Tailwind, CSS, SCSS, JSON or Swift. No account needed.
+- **Topics:** Design Tools, Developer Tools, Accessibility
+- **Images:** `1-preview.png`, `3-healthcare.png`, `2-a11y.png`, `4-export-tailwind.png`
 
-## Per platform
+**First comment**
 
-### Uneed (uneed.best)
-- Free launch queue, or pay to skip. Its help center says every launch gets a lifetime dofollow link. Submit early in week 2 (the queue can take weeks).
-- Use the tagline, the short description, the long description and screenshots 1–4.
+> Hi! [YOUR WORDS: why you started this.]
+>
+> HueFlow puts a palette on a small sample UI and works out the contrast for text, buttons and links, so you can spot an unreadable button before it's in your code. There's a color blindness view too, and exports for Tailwind, CSS, SCSS, JSON and Swift.
+>
+> The preview is one dashboard for now. Tell me what you'd want to see next to it: a shop, a blog, a mobile screen?
 
-### TOOOLS.design and AlternativeTo
-- **TOOOLS.design:** use the short description and the Color category.
-- **AlternativeTo:** list HueFlow as an alternative to **Coolors, Adobe Color, Color Hunt and Paletton**. Say plainly what differs, with no claims about competitors: "Free, no account needed, previews palettes on a sample website with WCAG contrast, exports to Tailwind/CSS/Swift."
+## 6. Listings
 
-### Product Hunt (launch Tue Nov 17, 12:01 am PT)
-- **Name:** HueFlow
-- **Tagline:** Color palettes you can see on a real website first
-- **Description:** use the short description.
-- **First comment (from the maker):**
-  > Hi Product Hunt! I built HueFlow because I kept picking palettes that looked great as five swatches and fell apart on an actual page: unreadable buttons, links that disappeared, text that failed contrast. So every palette in HueFlow can be previewed on a sample website, with the WCAG contrast of text, buttons and links computed for you, plus a color-blindness check. When it works, export it to Tailwind, CSS, SCSS, JSON or Swift. It's free and there's no account needed. I'd love to hear what you'd want in the preview next.
-- **Rules:** don't ask for upvotes or trade votes (that breaks Product Hunt's rules and Google's link-spam policy). Answer every comment on launch day.
+**TOOOLS.design** (toools.design/submission, 120 characters at most)
 
-### Show HN (moved to Tue Nov 24, around 8–10 am ET)
-- **The owner writes the title, text and every comment by hand.** The HN guidelines (checked 2026-11-20) say "Please don't put generated text in HN posts. Write your text yourself" and, for comments, "Don't post generated text or AI-edited text." So the text below is a list of facts to write from, not something to paste, and no session should draft or polish HN text.
-- Show HN needs something people can try without signing up. HueFlow qualifies. Its guidelines also ask makers to "Explain how and why", so post a first comment right after submitting.
-- Link `/generator` rather than the homepage, so readers land on the thing they can try.
-- Readers will notice that the site loads AdSense and GA4. Say so plainly if asked.
-- **Title idea:** Show HN: HueFlow – preview color palettes on a sample website with WCAG contrast. The preview is a small dashboard (nav, stat cards, badges, a link, three buttons), so "sample UI" is more accurate than "website".
-- **Facts the old draft used (notes only):**
-  > I kept choosing palettes that looked good as swatches and failed on a real page. HueFlow shows each palette on a sample UI and computes WCAG contrast for text, buttons and links (plus a color-blindness simulation using the Machado 2009 model) before you export to Tailwind/CSS/Swift. Industry pages (healthcare, law firm, restaurant...) show ready palettes the same way. Built with Next.js on Cloudflare Workers. Free, no account. Feedback welcome, especially on how the contrast and preview should work.
-- Stay in the thread for the first 2–3 hours and answer technical questions plainly.
+- Tool name: `HueFlow`
+- Link: `https://hueflow.site/generator`
+- Pricing: Free
+- Description:
+  > Free palette generator that shows your colors on a sample UI with WCAG contrast. Exports to Tailwind and CSS.
 
-### Reddit
-- **r/web_design and r/webdev:** projects only in the **Showoff Saturday** thread (Sat Nov 21). Post a screenshot of the sample-website preview, one paragraph, and the link.
-- **r/SideProject:** a short "what I built and why" post on Nov 18 or 19.
-- Check each subreddit's rules on the day. Say you're the maker, and don't post the same text everywhere.
+**SaaSHub** (saashub.com/services/submit). It asks people, not AI agents, to submit.
 
-### GitHub list: bradtraversy/design-resources-for-developers
-- **Paused:** commit "chore: pause new resource submissions" on 2026-10-18 (checked 2026-11-19). Skip it until the README says submissions are open again.
-- If it reopens: its links are nofollow, so it's for discovery, not ranking. One line under Colors in the list's format, after reading the contributing rules.
+- Website: `https://hueflow.site`
+- Categories: Design Tools, Color Tools
+- Competitors: Coolors, Adobe Color, Color Hunt, Paletton. Without competitors the listing goes to the bottom of the queue.
+- Description:
+  > HueFlow is a free color palette generator for designers and developers. Lock the colors you like, shuffle the rest, and see the palette on a sample UI with WCAG contrast for text, buttons and links. It has a color blindness view and exports to Tailwind, CSS, SCSS, JSON, Swift, Android, SVG, PNG, ASE and PDF. The site also has color converters, a contrast checker and palettes by industry. No account needed to generate, preview or export these formats.
+- Verifying needs an email address at hueflow.site and gives the listing priority.
 
-## More listings (checked 2026-11-19, during the pause on new pages)
+**AlternativeTo** (needs an account with a verified email; its terms say the queue is usually months long)
 
-These were researched on 2026-11-19 from the public pages and GitHub. Nothing was submitted. Fazier and Microlaunch terms come from third-party reviews, so confirm them on their own sites first. The owner submits everything.
+- Search for HueFlow first, so there is no duplicate.
+- Alternative to: Coolors, Adobe Color, Color Hunt, Paletton
+- Description: use the SaaSHub text.
 
-**Write these in your own words.** Some lists now reject anything that reads as AI-written, and Hacker News and Reddit readers spot it fast. Use the drafts in this file as notes, not as the final text.
+**GitHub lists:** awesome-a11y ("Colors and Contrast") and awesome-tailwindcss ("Tools") take pull requests. The Tailwind list bans pull requests written by AI, so write both by hand. Checked 2026-11-19.
 
-| Order | Where | How | Cost | Notes |
-|---|---|---|---|---|
-| 1 | **SaaSHub** (saashub.com/services/submit) | Form | Free | Add categories (Design Tools, Color Tools, Accessibility) and competitors (Coolors, Adobe Color, Color Hunt, Paletton). Without competitors the listing sits at the bottom of the queue, and verifying with an @hueflow.site email moves it up. They ask the owner to submit in person. |
-| 2 | **awesome-a11y** (github.com/brunopulis/awesome-a11y) | Pull request | Free | Section "Colors and Contrast". Alphabetical order, a short description, no duplicates. The last tool was merged Aug 3, 2026, so expect a slow review. |
-| 3 | **awesome-tailwindcss** (github.com/aniftyco/awesome-tailwindcss) | Pull request | Free | "Tools" section. Format `[HueFlow](https://hueflow.site) - Description.` (capital first letter, ends with a period, doesn't start with "A" or "The"), using the list's emoji tags (🎨 color, 🌍 online, 🔧 generator). **Its CONTRIBUTING.md bans PRs written or drafted by AI**, and the PR template asks you to confirm a human wrote it after using the tool. So write the line and the PR yourself, by hand. Tool PRs were merged on Oct 25 and 27, 2026. |
-| 4 | **A11y Project resources** (a11yproject.com/contribute) | PR to `src/_data/resources.json`, or contact them | Free | They review case by case: the content, how accessible the site itself is, and who made it. No UTM links. Run an accessibility check of hueflow.site before you submit. |
-| 5 | **Microlaunch** (microlaunch.net) | Form, free queue | Free (Pro about $39) | Link type not confirmed. |
-| 6 | **Fazier** (fazier.com/submit) | Form | The free plan needs a Fazier badge or link on hueflow.site; paid about $19–49 | Adding a badge is a site change, so decide that first. |
-| 7 | **Sidebar.io** (sidebar.io/submit) | Form after login | Free | Very selective (five links a day). Submit the launch article, not the homepage. |
-| — | DevHunt | — | Free listing is nofollow | Weak fit: developer tools only. |
-| — | Awesome-Design-Tools (goabstract) | — | — | Skip it: last push 2024-07-28, 222 open PRs. |
+## Likely questions
 
-No well-kept general "awesome color" list exists: the ones found are tiny or were last pushed in 2019. Peerlist, Indie Hackers and Codrops weren't checked (the pages blocked the research tool).
+Facts to answer from. Write the reply yourself.
 
-## After launch
-- Run `npm run indexnow -- --sitemap` after the deploy that's live for the launch.
-- Note referral visits and new referring domains for the Dec 18 review.
-- **Pantone 2027 (expected first week of December):** publish the prepared page within hours of the announcement and pitch it to writers (Qwoted, Featured.com, Source of Sources).
+- **Is it really free?** Yes. No paid plan.
+- **Do I need an account?** Not to generate, preview, check contrast or export. The exception is Figma tokens, which unlock at 200 points, and points need an account. Don't write "every export is free without an account".
+- **How is it different from Coolors?** Say what HueFlow does. Don't claim that Coolors lacks something unless you checked it that day.
+- **Does it handle APCA?** No, WCAG 2 contrast only.
+- **Tracking?** Google Analytics and an AdSense script.
+
+## Screenshots
+
+Taken from the live site on 2026-12-21 (1600×1000 at 2x), kept outside the repo in the session notes folder, `launch-screenshots-2026-12-21/`:
+
+1. `1-preview.png`: generator with the preview open
+2. `2-a11y.png`: contrast table
+3. `3-healthcare.png`: healthcare palette on a sample website
+4. `4-export-tailwind.png`: Tailwind export
+5. `5-color-codes.png`: color codes table
+6. `reddit-1-sample-website.png`, `reddit-2-generator-preview.png`: close crops that stay readable on a phone
+
+## After each post
+
+- Write the date, link and result here.
+- Look at GA4 for referral visits the next day.
+- Tell the session about bugs and good ideas from the comments.
+
+| Date | Place | Link | Result |
+|---|---|---|---|
+| | | | |
