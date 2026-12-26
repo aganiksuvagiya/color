@@ -24,6 +24,7 @@ type IndustryPaletteSet = {
 export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   "healthcare-websites": {
     palettePreview: {
+      business: "a healthcare practice",
       brand: "Northfield Health",
       nav: ["Services", "Doctors", "Locations"],
       badge: "Accepting new patients",
@@ -95,6 +96,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "dental-websites": {
     palettePreview: {
+      business: "a dental practice",
       brand: "Brightside Dental",
       nav: ["Treatments", "Team", "Pricing"],
       badge: "New patient special",
@@ -152,6 +154,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "education-websites": {
     palettePreview: {
+      business: "a school or education business",
       brand: "Westbrook Academy",
       nav: ["Programs", "Admissions", "Campus"],
       badge: "Applications open",
@@ -209,6 +212,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "fitness-websites": {
     palettePreview: {
+      business: "a gym or fitness studio",
       brand: "Forge Fitness",
       nav: ["Classes", "Coaches", "Pricing"],
       badge: "First week free",
@@ -266,6 +270,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "coffee-shop-websites": {
     palettePreview: {
+      business: "a coffee shop",
       brand: "Ember & Oak",
       nav: ["Menu", "Beans", "Visit"],
       badge: "Fresh roast",
@@ -323,6 +328,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "restaurant-websites": {
     palettePreview: {
+      business: "a restaurant",
       brand: "Olive & Ember",
       nav: ["Menu", "Reserve", "Events"],
       badge: "Chef's special",
@@ -380,6 +386,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "real-estate-websites": {
     palettePreview: {
+      business: "a real estate business",
       brand: "Harbor Realty",
       nav: ["Buy", "Sell", "Agents"],
       badge: "Just listed",
@@ -437,6 +444,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "law-firm-websites": {
     palettePreview: {
+      business: "a law firm",
       brand: "Hale & Morgan LLP",
       nav: ["Practice areas", "Attorneys", "Results"],
       badge: "Free consultation",
@@ -494,6 +502,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "luxury-brand-websites": {
     palettePreview: {
+      business: "a luxury brand",
       brand: "Maison Arlo",
       nav: ["Collections", "Atelier", "Journal"],
       badge: "New collection",
@@ -551,6 +560,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "corporate-websites": {
     palettePreview: {
+      business: "a corporate company",
       brand: "Arden Group",
       nav: ["Solutions", "Industries", "Investors"],
       badge: "2026 annual report",
@@ -608,6 +618,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "portfolio-websites": {
     palettePreview: {
+      business: "a creative portfolio",
       brand: "Ava Lin",
       nav: ["Work", "About", "Contact"],
       badge: "Available for projects",
@@ -725,6 +736,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   // The /guides/ai-website-color-strategy page (a guide URL, but laid out like the industry pages).
   "ai-website-color-strategy": {
     palettePreview: {
+      business: "an AI product",
       brand: "Fieldnote AI",
       nav: ["Product", "Pricing", "Docs"],
       badge: "New: team workspaces",
@@ -782,6 +794,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "finance-websites": {
     palettePreview: {
+      business: "a financial services company",
       brand: "Harbor & Oak Financial",
       nav: ["Accounts", "Loans", "Invest"],
       badge: "No monthly fees",
@@ -840,6 +853,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   // Keyed by the page's existing slug, which Google already has indexed.
   "ecommerce-conversions": {
     palettePreview: {
+      business: "an online store",
       brand: "Harbor Lane Goods",
       nav: ["Shop", "New in", "Sale"],
       badge: "20% off this week",
@@ -897,6 +911,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "saas-websites": {
     palettePreview: {
+      business: "a SaaS product",
       brand: "Fernbeam",
       nav: ["Product", "Pricing", "Docs"],
       badge: "New: shared dashboards",
@@ -954,6 +969,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "travel-websites": {
     palettePreview: {
+      business: "a travel business",
       brand: "Wayfern Travel",
       nav: ["Destinations", "Tours", "Stays"],
       badge: "Spring dates open",
@@ -1011,6 +1027,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "automotive-websites": {
     palettePreview: {
+      business: "an automotive business",
       brand: "Ridgeway & Pike Motors",
       nav: ["New", "Used", "Service"],
       badge: "New arrivals this week",
@@ -1068,6 +1085,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "pet-websites": {
     palettePreview: {
+      business: "a pet business",
       brand: "Thistle & Paw",
       nav: ["Vet care", "Grooming", "Shop"],
       badge: "New clients welcome",
@@ -1125,6 +1143,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "beauty-salon-websites": {
     palettePreview: {
+      business: "a beauty salon",
       brand: "Sable & Rowe Salon",
       nav: ["Services", "Stylists", "Gift cards"],
       badge: "New clients welcome",
@@ -1182,6 +1201,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "photography-websites": {
     palettePreview: {
+      business: "a photography business",
       brand: "Halden Ray Photography",
       nav: ["Weddings", "Portraits", "Journal"],
       badge: "Booking 2027 dates",
@@ -1239,6 +1259,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "wedding-websites": {
     palettePreview: {
+      business: "a wedding business",
       brand: "Maya & Theo",
       nav: ["Our story", "Travel", "Registry"],
       badge: "Saturday, June 12, 2027",
@@ -1296,6 +1317,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "yoga-and-wellness-studio-websites": {
     palettePreview: {
+      business: "a yoga and wellness studio",
       brand: "Hollowmere Yoga",
       nav: ["Schedule", "Teachers", "New here"],
       badge: "New student week",
@@ -1353,6 +1375,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "construction-websites": {
     palettePreview: {
+      business: "a construction company",
       brand: "Halvorsen & Tull Builders",
       nav: ["Projects", "Services", "Careers"],
       badge: "Now scheduling spring projects",
@@ -1410,6 +1433,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "moving-company-websites": {
     palettePreview: {
+      business: "a moving company",
       brand: "Larkfield & Cole Moving",
       nav: ["Local", "Long distance", "Storage"],
       badge: "Weekend dates open",
@@ -1467,6 +1491,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "daycare-websites": {
     palettePreview: {
+      business: "a daycare",
       brand: "Pebblewren Children's Center",
       nav: ["Programs", "Our day", "Visit"],
       badge: "Now enrolling for fall",
@@ -1524,6 +1549,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "insurance-websites": {
     palettePreview: {
+      business: "an insurance agency",
       brand: "Quarry Lane Insurance",
       nav: ["Auto", "Home", "Claims"],
       badge: "Talk to a local agent",
@@ -1581,6 +1607,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "nonprofit-websites": {
     palettePreview: {
+      business: "a nonprofit",
       brand: "Wrenfield Community Trust",
       nav: ["Our work", "Volunteer", "Stories"],
       badge: "Volunteers welcome",
@@ -1638,6 +1665,7 @@ export const industryPaletteSets: Record<string, IndustryPaletteSet> = {
   },
   "fintech-brands": {
     palettePreview: {
+      business: "a fintech company",
       brand: "Tallypine",
       nav: ["Card", "Send", "Business"],
       badge: "New: virtual cards",

@@ -16,6 +16,7 @@ export type ExploreTile = { name: string; href: string; count: number; strip: st
 
 const FILTERS: { key: Category; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "2027", label: "2027 Colors" },
   { key: "2026", label: "2026 Trends" },
   { key: "saas", label: "SaaS" },
   { key: "ecommerce", label: "E-commerce" },
@@ -24,6 +25,7 @@ const FILTERS: { key: Category; label: string }[] = [
 ];
 
 const LABEL: Record<PaletteCategory, string> = {
+  "2027": "2027 Colors",
   "2026": "2026 Trends",
   saas: "SaaS",
   ecommerce: "E-commerce",
@@ -32,11 +34,18 @@ const LABEL: Record<PaletteCategory, string> = {
 };
 
 const SUMMARY: Record<PaletteCategory, string> = {
+  "2027": "Built from the 2027 Colors of the Year.",
   "2026": "Emerging digital and editorial color direction.",
   saas: "Balanced for dashboards and polished product UI.",
   ecommerce: "Built for merchandising and conversion-focused experiences.",
   mobile: "Optimized for compact screens and quick scanning.",
   branding: "Great for identity systems and expressive launches.",
+};
+
+/** Palettes with something of their own to say, in place of the category line. */
+const NOTES: Record<string, string> = {
+  "Aqua Splash": "Around Pantone's 2027 Color of the Year. Pantone gives no hex for it, so #85CED1 is the usual estimate.",
+  "2027 Paint Picks": "Celery, Webster Green, Deep Rooted, Cottage Door and Grounded: the 2027 picks of five US paint brands.",
 };
 
 const TIPS = [
@@ -78,7 +87,10 @@ export function TrendsPage({ faq, explore }: { faq: Faq[]; explore: ExploreTile[
             ))}
           </span>
           <p className="hub-description text-[16px] text-[#1c1712]/60">
-            <span className="font-semibold text-[#1c1712]/80">{count} trending palettes across 5 categories.</span> Curated 2026 color direction plus fresh SaaS, e-commerce, mobile and branding systems you can open straight in the generator.
+            <span className="font-semibold text-[#1c1712]/80">{count} trending palettes across 6 categories.</span> The 2027 Colors of the Year, curated 2026 palettes and fresh SaaS, e-commerce, mobile and branding systems you can open straight in the generator.{" "}
+            <Link prefetch={false} href="/blog/color-of-the-year-2027" className="font-semibold text-[#c2410c] underline-offset-4 hover:underline">
+              See every 2027 pick
+            </Link>
           </p>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
@@ -127,7 +139,7 @@ export function TrendsPage({ faq, explore }: { faq: Faq[]; explore: ExploreTile[
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c2410c]">{LABEL[p.category]}</p>
                     <h3 className="mt-1.5 truncate text-[17px] font-semibold tracking-[-0.02em]">{p.label}</h3>
                     <p className="mt-1 truncate font-mono text-[11px] uppercase text-[#1c1712]/60">{hexes.map((h) => h.slice(1)).join(" · ")}</p>
-                    <p className="mt-2 text-[13px] leading-5 text-[#1c1712]/60">{SUMMARY[p.category]}</p>
+                    <p className="mt-2 text-[13px] leading-5 text-[#1c1712]/60">{NOTES[p.label] ?? SUMMARY[p.category]}</p>
                     <div className="mt-4 flex items-center gap-2">
                       <Link prefetch={false} href={`/generator${encodePalette(p)}`} className="rounded-full bg-[#1c1712] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#c2410c]">
                         Open in generator →

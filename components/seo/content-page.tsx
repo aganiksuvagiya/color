@@ -234,12 +234,12 @@ export function ContentPageView({
                 <h2 className={h2}>{entry.palettes.length} Ready-to-Use Color Palettes</h2>
                 <p className="mt-2 text-[15px] leading-7 text-[#1c1712]/60">
                   {entry.palettes.some((palette) => palette.roles)
-                    ? "Each palette is shown on a sample website, with the job of every color and its WCAG contrast. Click any swatch to copy its hex code."
+                    ? "Each palette is shown on a sample website, with the job of every color and its WCAG contrast. Click any swatch to copy its hex code, or press Use with AI for a prompt that builds a site in these colors with ChatGPT, Claude, Cursor or Lovable."
                     : "Click any swatch to copy its hex code."}
                 </p>
                 <div className="mt-8 space-y-6">
                   {entry.palettes.map((palette) => palette.roles ? (
-                    <IndustryPaletteCard key={palette.name} palette={palette} roles={palette.roles} copy={entry.palettePreview} />
+                    <IndustryPaletteCard key={palette.name} palette={palette} roles={palette.roles} copy={entry.palettePreview} pagePath={breadcrumbs[breadcrumbs.length - 1].href} />
                   ) : (
                     <div key={palette.name} className="rounded-2xl p-5 ring-1 ring-black/[0.07] sm:p-6">
                       <h3 className="text-[1.05rem] font-semibold">{palette.name}</h3>

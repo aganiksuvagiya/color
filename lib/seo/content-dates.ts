@@ -12,7 +12,7 @@ export const contentUpdatedOn: Record<string, string> = {
   // links last changed, leaving out spacing, accessibility and prefetch work. On 2026-10-17 every
   // page got its current layout, links and structured data, and the converters went live.
   // Pages git can't date are left out on purpose: the template /colors and /tailwind pages,
-  // /generator, /explore and /trends. Older guides are left out too.
+  // /generator and /explore. Older guides are left out too.
   ...Object.fromEntries(
     // /hex-to-rgba: full 0-100% hex opacity table added 2026-12-18.
     converterSlugList.map((slug) => [`/${slug}`, slug === "hex-to-rgba" ? "2026-12-18" : "2026-10-17"]),
@@ -52,7 +52,6 @@ export const contentUpdatedOn: Record<string, string> = {
   // v4 hex codes and the four new families, with v3 as an option.
   "/tailwind-colors": "2026-12-14",
   "/best-colors-for/healthcare-websites": "2026-10-23",
-  "/best-colors-for/dental-websites": "2026-10-23",
   "/best-colors-for/education-websites": "2026-10-23",
   "/best-colors-for/fitness-websites": "2026-10-23",
   "/best-colors-for/coffee-shop-websites": "2026-10-23",
@@ -170,6 +169,10 @@ export const contentUpdatedOn: Record<string, string> = {
       (path) => [path, "2026-12-19"],
     ),
   ),
+  // Quick facts and the sky-blue answer now use the page's own first palette (2026-12-25).
+  "/best-colors-for/dental-websites": "2026-12-25",
+  // Two palettes from the 2027 Colors of the Year, and the first FAQ rewritten for 2027.
+  "/trends": "2026-12-26",
 };
 
 /** The page's last real content update, or undefined when we don't know one. */

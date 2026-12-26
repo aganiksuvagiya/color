@@ -1,9 +1,11 @@
 import Link from "next/link";
 
 import { getContrastRatio } from "@/lib/accessibility";
+import { labelColor } from "@/lib/ai-theme-prompt";
 import type { PalettePreviewCopy, PaletteRoles, ReadyPalette } from "@/lib/seo/content";
 import { EmbedPaletteButton } from "@/components/embed-palette-button";
 import { PaletteColorStrip } from "@/components/seo/palette-color-strip";
+import { UseWithAiButton } from "@/components/use-with-ai-button";
 
 const defaultCopy: PalettePreviewCopy = {
   brand: "Your Brand",
@@ -25,13 +27,6 @@ const roleJobs: { role: keyof PaletteRoles; label: string; job: string }[] = [
   { role: "text", label: "Text", job: "Headings and body text" },
 ];
 
-/** Whichever of white, the palette's text color or its background reads best on a colored surface. */
-function labelColor(surface: string, roles: PaletteRoles) {
-  return ["#FFFFFF", roles.text, roles.background].reduce((best, candidate) =>
-    getContrastRatio(surface, candidate) > getContrastRatio(surface, best) ? candidate : best,
-  );
-}
-
 function wcagLevel(ratio: number) {
   if (ratio >= 7) return { label: "AAA", className: "bg-emerald-100 text-emerald-800" };
   if (ratio >= 4.5) return { label: "AA", className: "bg-emerald-50 text-emerald-700" };
@@ -47,14 +42,25 @@ function generatorHref(palette: ReadyPalette) {
  * A ready-to-use palette drawn as a small website (nav, hero, button, card) with every
  * color in its named role, plus the WCAG contrast of the pairs that carry text.
  */
-export function IndustryPaletteCard({ palette, roles, copy = defaultCopy }: { palette: ReadyPalette; roles: PaletteRoles; copy?: PalettePreviewCopy }) {
+export function IndustryPaletteCard({
+  palette,
+  roles,
+  copy = defaultCopy,
+  pagePath,
+}: {
+  palette: ReadyPalette;
+  roles: PaletteRoles;
+  copy?: PalettePreviewCopy;
+  /** Path of the page the card is on, named in the "Use with AI" prompt. */
+  pagePath: string;
+}) {
   const buttonLabel = labelColor(roles.primary, roles);
   const badgeLabel = labelColor(roles.accent, roles);
   const cardLabel = labelColor(roles.secondary, roles);
 
   const checks = [
     { label: "Body text on background", ratio: getContrastRatio(roles.text, roles.background) },
-    { label: "Button label on primary", ratio: getContrastRatio(buttonLabel, roles.primary) },
+    { label: `Button label ${buttonLabel} on primary`, ratio: getContrastRatio(buttonLabel, roles.primary) },
     { label: "Links on background", ratio: getContrastRatio(roles.primary, roles.background) },
   ];
 
@@ -65,15 +71,24 @@ export function IndustryPaletteCard({ palette, roles, copy = defaultCopy }: { pa
           <h3 className="text-[1.05rem] font-semibold">{palette.name}</h3>
           <p className="text-[14px] text-[#1c1712]/60">{palette.useCase}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <EmbedPaletteButton name={palette.name} colors={palette.colors} variant="text" />
           <Link
             prefetch={false}
             href={generatorHref(palette)}
-            className="rounded-full bg-[#1c1712] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#c2410c]"
+            className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#1c1712]/70 ring-1 ring-black/[0.12] transition hover:text-[#1c1712] hover:ring-black/25"
           >
-            Open in generator →
+            Open in generator
           </Link>
+          <UseWithAiButton
+            theme={{
+              name: palette.name,
+              roles,
+              on: { primary: buttonLabel, secondary: cardLabel, accent: badgeLabel },
+              business: copy.business,
+              pagePath,
+            }}
+          />
         </div>
       </div>
 
@@ -122,14 +137,14 @@ export function IndustryPaletteCard({ palette, roles, copy = defaultCopy }: { pa
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <ul className="space-y-2">
           {roleJobs.map(({ role, label, job }) => (
             <li key={role} className="flex items-center gap-3 text-[13px]">
               <span className="h-5 w-5 shrink-0 rounded-md ring-1 ring-black/[0.1]" style={{ backgroundColor: roles[role] }} />
               <span className="w-20 shrink-0 font-semibold">{label}</span>
               <span className="font-mono text-[12px] uppercase text-[#1c1712]/60">{roles[role]}</span>
-              <span className="min-w-0 truncate text-[#1c1712]/60">{job}</span>
+              <span className="min-w-0 text-[#1c1712]/60">{job}</span>
             </li>
           ))}
         </ul>

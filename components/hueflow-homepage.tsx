@@ -446,7 +446,10 @@ export function HueFlowHomePage() {
           </div>
         </section>
 
-        <DailyChallengeBanner />
+        {/* The profile page links here. */}
+        <div id="daily-challenge" className="w-full scroll-mt-28">
+          <DailyChallengeBanner />
+        </div>
 
         </div>{/* end min-h viewport wrapper */}
 

@@ -114,6 +114,8 @@ export type ReadyPalette = {
 
 /** Sample copy for the website preview drawn with each palette, written for the page's industry. */
 export type PalettePreviewCopy = {
+  /** What the site is for, with its article, for the "Use with AI" prompt: "a dental practice". */
+  business?: string;
   brand: string;
   nav: string[];
   badge: string;
@@ -5149,12 +5151,12 @@ const bestColorsFor: ContentEntry[] = [
       "dental brand colors",
       "family dentist website colors",
     ],
-    paletteColors: ["#0EA5E9", "#14B8A6", "#F1F5F9", "#FFFFFF", "#1C1712"],
+    paletteColors: ["#0369A1", "#38BDF8", "#E0F2FE", "#FFFFFF", "#0F172A"],
     quickFacts: [
-      { label: "Primary", value: "#0EA5E9 (sky blue) - navigation, headers, icons" },
-      { label: "Secondary", value: "#14B8A6 (mint/teal) - secondary actions, badges" },
-      { label: "Accent / CTA", value: "#0D9488 (deeper teal) - booking button" },
-      { label: "Contrast check", value: "Sky blue (#0EA5E9) on light gray (#F1F5F9) is only 2.53:1 - Fail. Use sky blue for icons, nav, and large headings, never for normal body text. Charcoal text on white is 17.79:1 (AAA); the teal CTA on white is 3.74:1, acceptable for a large button label but not for small text" },
+      { label: "Primary", value: "#0369A1 (deep sky blue) - booking button and links; white text on it is 5.93:1" },
+      { label: "Secondary", value: "#38BDF8 (sky blue) - cards and icons, with dark #0F172A text (8.33:1)" },
+      { label: "Accent", value: "#E0F2FE (pale blue) - badges and section backgrounds" },
+      { label: "Contrast check", value: "Sky blue #38BDF8 on white is only 2.14:1, so keep it off text. Dark #0F172A on white is 17.85:1 (AAA). For a teal booking button, #0F766E with white text reaches 5.47:1" },
     ],
     sections: [
       {
@@ -5197,7 +5199,7 @@ const bestColorsFor: ContentEntry[] = [
       {
         question: "Is sky blue text accessible on a dental website?",
         answer:
-          "Not on light backgrounds - sky blue (#0EA5E9) on a light gray background measures 2.53:1, well below the 4.5:1 WCAG AA minimum for normal text. Use it for icons, navigation, and large headings only, and use a darker charcoal or slate for body copy.",
+          "Not on light backgrounds - sky blue (#38BDF8) on white measures 2.14:1, well below the 4.5:1 WCAG AA minimum for normal text. Use it for card backgrounds and decorative icons, and use a darker charcoal or slate for body copy.",
       },
       {
         question: "How is a dental color palette different from a general healthcare palette?",
