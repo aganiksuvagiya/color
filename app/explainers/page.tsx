@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 
-import { buildPageMetadata, renderHub } from "@/lib/seo/page-utils";
+import { buildHubMetadata, renderHub } from "@/lib/seo/page-utils";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Explainers",
-  description: "Short, citation-friendly explainers for color strategy, trust, and conversion questions.",
-  path: "/explainers",
-});
+export const metadata: Metadata = buildHubMetadata("/explainers");
 export const revalidate = false;
 
 export default function ExplainersPage() {

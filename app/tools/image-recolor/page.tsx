@@ -20,13 +20,13 @@ export default function Page() {
   return (
     <>
       <StructuredData data={buildWebPageSchema({ title: page.title, description: page.description, url })} />
-      <StructuredData data={buildHowToSchema({ title: `How to use the ${page.title}`, description: page.description, steps: page.howToSteps })} />
+      <StructuredData data={buildHowToSchema({ title: "How to change the colors of an SVG", description: page.description, steps: page.howToSteps })} />
       <StructuredData data={buildFaqSchema(page.faq)} />
       <StructuredData
         data={buildBreadcrumbSchema([
           { name: "Home", item: siteConfig.domain },
-          { name: "Tools", item: `${siteConfig.domain}/tools/image-recolor` },
-          { name: page.title, item: url },
+          { name: "Tools", item: `${siteConfig.domain}/tools` },
+          { name: "SVG Color Changer", item: url },
         ])}
       />
       <SvgImageRecolor />
