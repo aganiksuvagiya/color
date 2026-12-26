@@ -3,9 +3,11 @@ import { findClosestColorName } from "./color-names";
 import { getContrastText, hslToHex } from "./color-utils";
 import type { Palette, PaletteColor } from "./types";
 
-export type PaletteCategory = "saas" | "ecommerce" | "mobile" | "branding" | "2026";
+export type PaletteCategory = "saas" | "ecommerce" | "mobile" | "branding" | "2026" | "2027";
 
-const CATEGORY_CONFIG: Record<Exclude<PaletteCategory, "2026">, { label: string; hueRanges: [number, number][] }> = {
+type DailyCategory = Exclude<PaletteCategory, "2026" | "2027">;
+
+const CATEGORY_CONFIG: Record<DailyCategory, { label: string; hueRanges: [number, number][] }> = {
   saas: { label: "SaaS", hueRanges: [[220, 260], [260, 300]] },
   ecommerce: { label: "Commerce", hueRanges: [[10, 40], [350, 380]] },
   mobile: { label: "Mobile", hueRanges: [[190, 230], [270, 320]] },
@@ -16,11 +18,35 @@ function makeColor(name: string, role: PaletteColor["role"], hex: string): Palet
   return { name, hex, role, text: getContrastText(hex) };
 }
 
-// Hand-curated, not procedurally generated: reflects real 2026 color-trend reporting
+// Hand-curated, not procedurally generated. The 2027 colors come from lib/blog/color-of-the-year-2027.ts:
+// Pantone publishes no screen value for Aqua Splash, so its hex is the usual estimate, and the page says so.
+// The rest reflects 2026 color-trend reporting
 // (Pantone Color of the Year "Cloud Dancer", tech-inspired futuristic tones, nostalgic
 // soft shades, and AI-inspired holographic pastels), not exact licensed Pantone hex specs.
 export function getCuratedTrendPalettes(): (Palette & { category: PaletteCategory })[] {
   return [
+    {
+      label: "Aqua Splash",
+      category: "2027",
+      colors: [
+        makeColor("Shell White", "neutral", "#F6F3EC"),
+        makeColor("Aqua Splash (estimate)", "primary", "#85CED1"),
+        makeColor("Soft Coral", "accent", "#F2A48C"),
+        makeColor("Lagoon", "success", "#1F6F78"),
+        makeColor("Deep Water", "warning", "#17323A"),
+      ],
+    },
+    {
+      label: "2027 Paint Picks",
+      category: "2027",
+      colors: [
+        makeColor("Celery, Sherwin-Williams", "neutral", "#E0DDBD"),
+        makeColor("Webster Green, Benjamin Moore", "primary", "#64806C"),
+        makeColor("Deep Rooted, Dutch Boy", "accent", "#A6613C"),
+        makeColor("Cottage Door, Valspar", "success", "#7A8F97"),
+        makeColor("Grounded, Behr", "warning", "#615E50"),
+      ],
+    },
     {
       label: "Cloud Dancer Neutral",
       category: "2026",
@@ -76,7 +102,7 @@ export function dayIndex(): number {
 
 export function generateTrendingPalettes(seed: number = dayIndex(), perCategory = 2): (Palette & { category: PaletteCategory })[] {
   const random = mulberry32(seed);
-  const categories = Object.keys(CATEGORY_CONFIG) as Exclude<PaletteCategory, "2026">[];
+  const categories = Object.keys(CATEGORY_CONFIG) as DailyCategory[];
   const result: (Palette & { category: PaletteCategory })[] = [];
 
   for (const category of categories) {
